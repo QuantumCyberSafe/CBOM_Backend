@@ -1,0 +1,116 @@
+{
+ "license.activate.ok": {
+  "body": {
+   "json": {
+    "expires_at": "<expires_at>",
+    "features": [
+     "ai_recommendations",
+     "api_access",
+     "cbom_export",
+     "html_reports",
+     "provider:application",
+     "provider:aws",
+     "provider:azure",
+     "provider:database",
+     "provider:gcp",
+     "provider:host",
+     "provider:kubernetes",
+     "provider:network",
+     "provider:snowflake",
+     "scheduled_scans"
+    ],
+    "license_id": "<license_id>",
+    "licensee": "Example Org",
+    "limits": {
+     "max_scans_per_month": 100,
+     "max_targets_per_scan": 50,
+     "max_users": 10
+    },
+    "plan": "annual",
+    "status": "active"
+   },
+   "kind": "json"
+  },
+  "headers": {
+   "cache-control": "no-store",
+   "content-security-policy": "default-src 'none'; frame-ancestors 'none'",
+   "content-type": "application/json",
+   "referrer-policy": "no-referrer",
+   "x-content-type-options": "nosniff",
+   "x-frame-options": "DENY",
+   "x-request-id": "<present>"
+  },
+  "status": 200
+ },
+ "license.get.active": {
+  "body": {
+   "json": {
+    "expires_at": "<expires_at>",
+    "features": [
+     "ai_recommendations",
+     "api_access",
+     "cbom_export",
+     "html_reports",
+     "provider:application",
+     "provider:aws",
+     "provider:azure",
+     "provider:database",
+     "provider:gcp",
+     "provider:host",
+     "provider:kubernetes",
+     "provider:network",
+     "provider:snowflake",
+     "scheduled_scans"
+    ],
+    "license_id": "<license_id>",
+    "licensee": "Example Org",
+    "limits": {
+     "max_scans_per_month": 100,
+     "max_targets_per_scan": 50,
+     "max_users": 10
+    },
+    "plan": "annual",
+    "status": "active"
+   },
+   "kind": "json"
+  },
+  "headers": {
+   "cache-control": "no-store",
+   "content-security-policy": "default-src 'none'; frame-ancestors 'none'",
+   "content-type": "application/json",
+   "referrer-policy": "no-referrer",
+   "x-content-type-options": "nosniff",
+   "x-frame-options": "DENY",
+   "x-request-id": "<present>"
+  },
+  "status": 200
+ },
+ "license.get.not_activated": {
+  "body": {
+   "json": {
+    "expires_at": "<expires_at>",
+    "features": [],
+    "license_id": null,
+    "licensee": null,
+    "limits": {
+     "max_scans_per_month": null,
+     "max_targets_per_scan": null,
+     "max_users": null
+    },
+    "plan": null,
+    "status": "not_activated"
+   },
+   "kind": "json"
+  },
+  "headers": {
+   "cache-control": "no-store",
+   "content-security-policy": "default-src 'none'; frame-ancestors 'none'",
+   "content-type": "application/json",
+   "referrer-policy": "no-referrer",
+   "x-content-type-options": "nosniff",
+   "x-frame-options": "DENY",
+   "x-request-id": "<present>"
+  },
+  "status": 200
+ }
+}

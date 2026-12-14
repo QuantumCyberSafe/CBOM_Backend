@@ -1,0 +1,27 @@
+# Provider SDKs for live collectors (all used read-only). Install only the ones you need;
+# a missing SDK makes that provider report "sdk_missing" instead of failing the scan.
+-r requirements.txt
+# AWS
+boto3~=1.44.22
+# Azure
+azure-identity~=1.27.1
+azure-keyvault-keys~=4.12.0
+azure-keyvault-certificates~=4.12.0
+azure-keyvault-secrets~=4.12.0
+azure-mgmt-keyvault~=14.1.0
+azure-mgmt-storage~=25.3.0
+azure-mgmt-web~=11.0.1
+azure-mgmt-sql~=4.0.0
+azure-mgmt-network~=33.2.0
+azure-mgmt-resource~=26.0.0
+azure-mgmt-subscription~=3.1.1
+# GCP
+google-cloud-kms~=3.19.0
+# Kubernetes
+kubernetes~=37.0.3
+# Snowflake
+snowflake-connector-python~=5.3.0
+# Databases (PostgreSQL uses psycopg from requirements.txt)
+PyMySQL~=1.2.4
+# Host collector over SSH
+paramiko~=5.1.0

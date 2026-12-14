@@ -1,0 +1,138 @@
+{
+  "queries": {
+    "SELECT CURRENT_ACCOUNT()": {
+      "columns": [
+        "CURRENT_ACCOUNT()",
+        "CURRENT_REGION()",
+        "CURRENT_ROLE()",
+        "CURRENT_USER()"
+      ],
+      "rows": [
+        [
+          "QSAFE_DEMO",
+          "AWS_US_EAST_1",
+          "SECURITY_AUDITOR",
+          "CBOM_SCANNER"
+        ]
+      ]
+    },
+    "SHOW PARAMETERS IN ACCOUNT": {
+      "columns": [
+        "key",
+        "value",
+        "default",
+        "level",
+        "description",
+        "type"
+      ],
+      "rows": [
+        [
+          "CLIENT_ENCRYPTION_KEY_SIZE",
+          "128",
+          "128",
+          "",
+          "Size of the AES key for client-side encryption of staged files",
+          "NUMBER"
+        ],
+        [
+          "PERIODIC_DATA_REKEYING",
+          "false",
+          "false",
+          "",
+          "Re-encrypt data older than one year",
+          "BOOLEAN"
+        ],
+        [
+          "NETWORK_POLICY",
+          "corp_only",
+          "",
+          "ACCOUNT",
+          "Network policy",
+          "STRING"
+        ],
+        [
+          "REQUIRE_STORAGE_INTEGRATION_FOR_STAGE_CREATION",
+          "false",
+          "false",
+          "",
+          "",
+          "BOOLEAN"
+        ]
+      ]
+    },
+    "SYSTEM$GET_CMK_INFO()": {
+      "columns": [
+        "SYSTEM$GET_CMK_INFO()"
+      ],
+      "rows": [
+        [
+          "This account has not been pre-registered with a customer-managed key (Tri-Secret Secure)."
+        ]
+      ]
+    },
+    "SHOW STAGES IN ACCOUNT": {
+      "columns": [
+        "created_on",
+        "name",
+        "database_name",
+        "schema_name",
+        "url",
+        "has_credentials",
+        "has_encryption_key",
+        "owner",
+        "comment",
+        "region",
+        "type",
+        "cloud",
+        "storage_integration"
+      ],
+      "rows": [
+        [
+          "2025-04-01 10:00:00",
+          "ORDERS_LOAD",
+          "ANALYTICS",
+          "RAW",
+          "",
+          "N",
+          "N",
+          "LOADER",
+          "",
+          null,
+          "INTERNAL",
+          null,
+          null
+        ],
+        [
+          "2025-05-12 09:30:00",
+          "PARTNER_EXPORT_S3",
+          "ANALYTICS",
+          "EXPORTS",
+          "s3://qsafe-demo-partner-exports/",
+          "N",
+          "Y",
+          "LOADER",
+          "",
+          "us-east-1",
+          "EXTERNAL",
+          "AWS",
+          "S3_PARTNER_INT"
+        ],
+        [
+          "2025-06-01 08:00:00",
+          "TMP_UPLOADS",
+          "STAGING",
+          "PUBLIC",
+          "",
+          "N",
+          "N",
+          "ETL",
+          "",
+          null,
+          "INTERNAL TEMPORARY",
+          null,
+          null
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+# local configuration and secrets - never commit
+.env
+.env.*
+!.env.example
+vendor-keys/
+*.db
+samples/output/tmp/
+# credential material and ad-hoc validation payloads (may contain private keys)
+*.p8
+*.bak
+*-validation.json
+*.local.json

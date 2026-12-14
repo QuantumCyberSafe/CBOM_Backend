@@ -1,0 +1,58 @@
+{
+  "queries": {
+    "SELECT VERSION()": {
+      "columns": [
+        "version"
+      ],
+      "rows": [
+        [
+          "PostgreSQL 16.4 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 11.4.1, 64-bit"
+        ]
+      ]
+    },
+    "FROM PG_SETTINGS": {
+      "columns": [
+        "name",
+        "setting"
+      ],
+      "rows": [
+        [
+          "ssl",
+          "on"
+        ],
+        [
+          "ssl_min_protocol_version",
+          "TLSv1.2"
+        ],
+        [
+          "ssl_max_protocol_version",
+          ""
+        ],
+        [
+          "ssl_ciphers",
+          "HIGH:MEDIUM:+3DES:!aNULL"
+        ],
+        [
+          "password_encryption",
+          "md5"
+        ]
+      ]
+    },
+    "FROM PG_STAT_SSL": {
+      "columns": [
+        "ssl",
+        "version",
+        "cipher",
+        "bits"
+      ],
+      "rows": [
+        [
+          true,
+          "TLSv1.3",
+          "TLS_AES_256_GCM_SHA384",
+          256
+        ]
+      ]
+    }
+  }
+}

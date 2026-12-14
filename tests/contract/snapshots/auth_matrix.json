@@ -1,0 +1,223 @@
+{
+ "DELETE /api/v1/scans/configurations/{configuration_id}": {
+  "analyst": 204,
+  "invalid_token": 401,
+  "no_token": 401,
+  "other_tenant_admin": 404,
+  "viewer": 403
+ },
+ "DELETE /api/v1/scans/{scan_id}": {
+  "analyst": 403,
+  "invalid_token": 401,
+  "no_token": 401,
+  "other_tenant_admin": 404,
+  "viewer": 403
+ },
+ "DELETE /api/v1/users/{user_id}": {
+  "analyst": 403,
+  "invalid_token": 401,
+  "no_token": 401,
+  "other_tenant_admin": 404,
+  "viewer": 403
+ },
+ "GET /api/v1/auth/me": {
+  "analyst": 200,
+  "invalid_token": 401,
+  "no_token": 401,
+  "viewer": 200
+ },
+ "GET /api/v1/license": {
+  "analyst": 200,
+  "invalid_token": 401,
+  "no_token": 401,
+  "viewer": 200
+ },
+ "GET /api/v1/openapi.json": {
+  "public": true
+ },
+ "GET /api/v1/scans": {
+  "analyst": 200,
+  "invalid_token": 401,
+  "no_token": 401,
+  "viewer": 200
+ },
+ "GET /api/v1/scans/configurations": {
+  "analyst": 200,
+  "invalid_token": 401,
+  "no_token": 401,
+  "viewer": 200
+ },
+ "GET /api/v1/scans/configurations/{configuration_id}": {
+  "analyst": 200,
+  "invalid_token": 401,
+  "no_token": 401,
+  "other_tenant_admin": 404,
+  "viewer": 200
+ },
+ "GET /api/v1/scans/{scan_id}": {
+  "analyst": 200,
+  "invalid_token": 401,
+  "no_token": 401,
+  "other_tenant_admin": 404,
+  "viewer": 200
+ },
+ "GET /api/v1/scans/{scan_id}/assets": {
+  "analyst": 200,
+  "invalid_token": 401,
+  "no_token": 401,
+  "other_tenant_admin": 404,
+  "viewer": 200
+ },
+ "GET /api/v1/scans/{scan_id}/assets/{asset_id}": {
+  "analyst": 200,
+  "invalid_token": 401,
+  "no_token": 401,
+  "other_tenant_admin": 404,
+  "viewer": 200
+ },
+ "GET /api/v1/scans/{scan_id}/cbom": {
+  "analyst": 200,
+  "invalid_token": 401,
+  "no_token": 401,
+  "other_tenant_admin": 404,
+  "viewer": 200
+ },
+ "GET /api/v1/scans/{scan_id}/findings": {
+  "analyst": 200,
+  "invalid_token": 401,
+  "no_token": 401,
+  "other_tenant_admin": 404,
+  "viewer": 200
+ },
+ "GET /api/v1/scans/{scan_id}/findings/{finding_id}": {
+  "analyst": 200,
+  "invalid_token": 401,
+  "no_token": 401,
+  "other_tenant_admin": 404,
+  "viewer": 200
+ },
+ "GET /api/v1/scans/{scan_id}/pq-readiness": {
+  "analyst": 200,
+  "invalid_token": 401,
+  "no_token": 401,
+  "other_tenant_admin": 404,
+  "viewer": 200
+ },
+ "GET /api/v1/scans/{scan_id}/recommendations": {
+  "analyst": 200,
+  "invalid_token": 401,
+  "no_token": 401,
+  "other_tenant_admin": 404,
+  "viewer": 200
+ },
+ "GET /api/v1/scans/{scan_id}/reports/findings.csv": {
+  "analyst": 200,
+  "invalid_token": 401,
+  "no_token": 401,
+  "other_tenant_admin": 404,
+  "viewer": 200
+ },
+ "GET /api/v1/scans/{scan_id}/reports/findings.json": {
+  "analyst": 200,
+  "invalid_token": 401,
+  "no_token": 401,
+  "other_tenant_admin": 404,
+  "viewer": 200
+ },
+ "GET /api/v1/scans/{scan_id}/reports/html": {
+  "analyst": 200,
+  "invalid_token": 401,
+  "no_token": 401,
+  "other_tenant_admin": 404,
+  "viewer": 200
+ },
+ "GET /api/v1/scans/{scan_id}/reports/summary": {
+  "analyst": 200,
+  "invalid_token": 401,
+  "no_token": 401,
+  "other_tenant_admin": 404,
+  "viewer": 200
+ },
+ "GET /api/v1/scans/{scan_id}/status": {
+  "analyst": 200,
+  "invalid_token": 401,
+  "no_token": 401,
+  "other_tenant_admin": 404,
+  "viewer": 200
+ },
+ "GET /api/v1/users": {
+  "analyst": 403,
+  "invalid_token": 401,
+  "no_token": 401,
+  "viewer": 403
+ },
+ "GET /docs": {
+  "public": true
+ },
+ "GET /health": {
+  "public": true
+ },
+ "POST /api/v1/auth/login": {
+  "public": true
+ },
+ "POST /api/v1/auth/register": {
+  "public": true
+ },
+ "POST /api/v1/license/activate": {
+  "analyst": 403,
+  "invalid_token": 401,
+  "no_token": 401,
+  "viewer": 403
+ },
+ "POST /api/v1/scans": {
+  "analyst": 202,
+  "invalid_token": 401,
+  "no_token": 401,
+  "viewer": 403
+ },
+ "POST /api/v1/scans [other tenant configuration_id]": {
+  "other_tenant_admin": 404
+ },
+ "POST /api/v1/scans/configurations": {
+  "analyst": 201,
+  "invalid_token": 401,
+  "no_token": 401,
+  "viewer": 403
+ },
+ "POST /api/v1/scans/validate-credentials": {
+  "analyst": 200,
+  "invalid_token": 401,
+  "no_token": 401,
+  "viewer": 403
+ },
+ "POST /api/v1/scans/validate-credentials [other tenant stored config]": {
+  "other_tenant_admin": 404
+ },
+ "POST /api/v1/scans/{scan_id}/cancel": {
+  "analyst": 409,
+  "invalid_token": 401,
+  "no_token": 401,
+  "other_tenant_admin": 404,
+  "viewer": 403
+ },
+ "POST /api/v1/scans/{scan_id}/recommendations/generate": {
+  "analyst": 200,
+  "invalid_token": 401,
+  "no_token": 401,
+  "other_tenant_admin": 404,
+  "viewer": 403
+ },
+ "POST /api/v1/users": {
+  "analyst": 403,
+  "invalid_token": 401,
+  "no_token": 401,
+  "viewer": 403
+ },
+ "PUT /api/v1/scans/configurations/{configuration_id}": {
+  "analyst": 200,
+  "invalid_token": 401,
+  "no_token": 401,
+  "other_tenant_admin": 404,
+  "viewer": 403
+ }
+}

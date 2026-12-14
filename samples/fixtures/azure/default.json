@@ -1,0 +1,609 @@
+{
+  "subscription_client": {
+    "*": {
+      "subscriptions.list": [
+        {
+          "subscription_id": "00000000-1111-2222-3333-444444444444",
+          "display_name": "Prod"
+        }
+      ]
+    }
+  },
+  "keyvault_mgmt": {
+    "00000000-1111-2222-3333-444444444444": {
+      "vaults.list_by_subscription": [
+        {
+          "id": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-prod-security/providers/Microsoft.KeyVault/vaults/kv-prod-payments",
+          "name": "kv-prod-payments",
+          "location": "eastus",
+          "properties": {
+            "vault_uri": "https://kv-prod-payments.vault.azure.net/",
+            "enable_soft_delete": true,
+            "enable_purge_protection": true,
+            "public_network_access": "Disabled",
+            "network_acls": {
+              "default_action": "Deny"
+            },
+            "enable_rbac_authorization": true,
+            "sku": {
+              "name": "premium"
+            }
+          }
+        },
+        {
+          "id": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.KeyVault/vaults/kv-legacy-apps",
+          "name": "kv-legacy-apps",
+          "location": "westeurope",
+          "vault_uri": "https://kv-legacy-apps.vault.azure.net/",
+          "enable_soft_delete": true,
+          "enable_purge_protection": null,
+          "public_network_access": "Enabled",
+          "network_acls": {
+            "default_action": "Allow"
+          },
+          "enable_rbac_authorization": false,
+          "sku": {
+            "name": "standard"
+          }
+        }
+      ],
+      "managed_hsms.list_by_subscription": [
+        {
+          "id": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-prod-security/providers/Microsoft.KeyVault/managedHSMs/hsm-prod-01",
+          "name": "hsm-prod-01",
+          "location": "eastus",
+          "properties": {
+            "hsm_uri": "https://hsm-prod-01.managedhsm.azure.net/",
+            "enable_soft_delete": true,
+            "enable_purge_protection": true,
+            "public_network_access": "Disabled",
+            "network_acls": {
+              "default_action": "Deny"
+            },
+            "sku": {
+              "name": "Standard_B1"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "key_client": {
+    "https://kv-prod-payments.vault.azure.net": {
+      "list_properties_of_keys": [
+        {
+          "name": "payments-cmk",
+          "enabled": true
+        },
+        {
+          "name": "jwt-signing-ec",
+          "enabled": true
+        },
+        {
+          "name": "legacy-signing-rsa1024",
+          "enabled": true
+        }
+      ],
+      "get_key": {
+        "__by_arg__": {
+          "payments-cmk": {
+            "id": "https://kv-prod-payments.vault.azure.net/keys/payments-cmk/0123456789abcdef0123456789abcdef",
+            "name": "payments-cmk",
+            "key_type": "RSA-HSM",
+            "key": {
+              "kty": "RSA",
+              "n": "0-3V3mjlzAkXbKFp-myP-Up0CG5ZRX-O29B4rjh1OoV7VtJ30__tScLIy78qmNJKdoPVoB0g5VWnU-I1ujwHvOQFhNG75di8-e-3bwUkzAFpVfo6XNz5dEmpKN59ZGVo92lcm8rUbDHu2C_l6D_i9kPTyhfb8wz3uwpvNzA6JjyVUtXJ0WTvQvxoxY6XiqGf-kQqEJxNZNfsayE1bf_HlN2mgI7tlO0mns633VRlLf4SPUefvT0dDqzfnBu9VnpSwSC9ZcdHiW437SYNxrN1paQP91aCSUska7sU7i1Kfv__ZSUT2MDZHQ4Heoq_wZhj2dDmXcIWG7OBcz-UJ3m4kKTOCIC2uCXIdQL9C3r_YpUEMjcrXLOUzqtIfiMDynaYEuU20qeDBNhpOZq1p1Duxq80lZZklaW_7Mtdt92GUjMiT6CpPDfIc-uEY85_dZJka1sJd0Ajs-B9Zn4y_28tkGbQ3wByk8Gbd9Lm5VpLa4nvt9k7vUWauQz0LvwWfBypVLSSRE9Vo97WS2yUs-khiUjU0c9rOK_Mt08zwk2MQfS8LETsrsRWJfGyCE28kGpPY8SBovqdZ30ckiSDevLrBRmGJLteOkvNaTWhDyXg-OUwpD_0sj3fs0QFpX6jrUQXEEYMoSq9cfHPESjrVptIMVnZ_oL6Wfn6hU6EdrVMLyc",
+              "e": "AQAB"
+            },
+            "key_operations": [
+              "wrapKey",
+              "unwrapKey"
+            ],
+            "properties": {
+              "enabled": true,
+              "created_on": "2025-03-01T00:00:00+00:00",
+              "expires_on": "2028-03-01T00:00:00+00:00",
+              "name": "payments-cmk"
+            }
+          },
+          "jwt-signing-ec": {
+            "id": "https://kv-prod-payments.vault.azure.net/keys/jwt-signing-ec/0123456789abcdef0123456789abcdef",
+            "name": "jwt-signing-ec",
+            "key_type": "EC-HSM",
+            "key": {
+              "kty": "EC-HSM",
+              "crv": "P-256"
+            },
+            "key_operations": [
+              "sign",
+              "verify"
+            ],
+            "properties": {
+              "enabled": true,
+              "created_on": "2025-03-01T00:00:00+00:00",
+              "expires_on": null,
+              "name": "jwt-signing-ec"
+            }
+          },
+          "legacy-signing-rsa1024": {
+            "id": "https://kv-prod-payments.vault.azure.net/keys/legacy-signing-rsa1024/0123456789abcdef0123456789abcdef",
+            "name": "legacy-signing-rsa1024",
+            "key_type": "RSA",
+            "key": {
+              "kty": "RSA",
+              "n": "ug5pEOT6i1QIvEqcJxgpc2vVha50Yfega4mFX_Q1pbRv8KGLnMzCbYJfeu9E0jhJn7ddvvawv1uDiNErrxd_l1uVlmuWZRrWm4bkOuGGMs4W3Tq4ChDJfhuvJQInWKj8ziyF6u2erwqEr3HmzfTZRO7jl8P3MvFpp94gVRd4BH0",
+              "e": "AQAB"
+            },
+            "key_operations": [
+              "sign",
+              "verify"
+            ],
+            "properties": {
+              "enabled": true,
+              "created_on": "2019-05-01T00:00:00+00:00",
+              "expires_on": null,
+              "name": "legacy-signing-rsa1024"
+            }
+          }
+        }
+      },
+      "get_key_rotation_policy": {
+        "__by_arg__": {
+          "payments-cmk": {
+            "lifetime_actions": [
+              {
+                "action": "Rotate",
+                "time_after_create": "P90D"
+              },
+              {
+                "action": "Notify",
+                "time_before_expiry": "P30D"
+              }
+            ],
+            "expires_in": "P2Y"
+          },
+          "jwt-signing-ec": {
+            "lifetime_actions": [
+              {
+                "action": "Notify",
+                "time_before_expiry": "P30D"
+              }
+            ],
+            "expires_in": null
+          },
+          "legacy-signing-rsa1024": {
+            "lifetime_actions": []
+          }
+        }
+      }
+    },
+    "https://kv-legacy-apps.vault.azure.net": {
+      "list_properties_of_keys": [
+        {
+          "name": "app-encryption"
+        },
+        {
+          "name": "old-backup-key"
+        }
+      ],
+      "get_key": {
+        "__by_arg__": {
+          "app-encryption": {
+            "id": "https://kv-legacy-apps.vault.azure.net/keys/app-encryption/0123456789abcdef0123456789abcdef",
+            "name": "app-encryption",
+            "key_type": "RSA",
+            "key": {
+              "kty": "RSA",
+              "n": "4ZMH5f0-GK_v8_QVTKIcqE_HXd-BNN67FH-b90sgnAqTIteION2ZdEp1U0GlWQ7YlqkDbjrOdwdtPmehXeJQcmzA6uHzIzVTkml9bVd5k1x01MVpY6qlL-brQHXvnv8tBnnkRDYVw_4eQdcTLIOyj-dptbeDt0oQeX3zFJCTqdxT6xsXn93lbksiegqoZTFsIZTC3Rn_i1Mq4maWq7LJVk7Rw3SM3sh4MUN9cieCZGU1H1frN_HU3GU-wWGHiYmFw22kJARHlFvYnPPK-0dDY5Y1sP5nUJU_xYo8r-jv-8JRLehiRpoxgy4H842Or6etyS69GAaUu2axHWXRqZTYOQ",
+              "e": "AQAB"
+            },
+            "key_operations": [
+              "encrypt",
+              "decrypt"
+            ],
+            "properties": {
+              "enabled": true,
+              "created_on": "2025-03-01T00:00:00+00:00",
+              "expires_on": null,
+              "name": "app-encryption"
+            }
+          },
+          "old-backup-key": {
+            "id": "https://kv-legacy-apps.vault.azure.net/keys/old-backup-key/0123456789abcdef0123456789abcdef",
+            "name": "old-backup-key",
+            "key_type": "RSA",
+            "key": {
+              "kty": "RSA",
+              "n": "4ZMH5f0-GK_v8_QVTKIcqE_HXd-BNN67FH-b90sgnAqTIteION2ZdEp1U0GlWQ7YlqkDbjrOdwdtPmehXeJQcmzA6uHzIzVTkml9bVd5k1x01MVpY6qlL-brQHXvnv8tBnnkRDYVw_4eQdcTLIOyj-dptbeDt0oQeX3zFJCTqdxT6xsXn93lbksiegqoZTFsIZTC3Rn_i1Mq4maWq7LJVk7Rw3SM3sh4MUN9cieCZGU1H1frN_HU3GU-wWGHiYmFw22kJARHlFvYnPPK-0dDY5Y1sP5nUJU_xYo8r-jv-8JRLehiRpoxgy4H842Or6etyS69GAaUu2axHWXRqZTYOQ",
+              "e": "AQAB"
+            },
+            "key_operations": [
+              "wrapKey",
+              "unwrapKey"
+            ],
+            "properties": {
+              "enabled": false,
+              "created_on": "2020-01-15T00:00:00+00:00",
+              "expires_on": null,
+              "name": "old-backup-key"
+            }
+          }
+        }
+      },
+      "get_key_rotation_policy": {
+        "__raise__": {
+          "message": "Forbidden: caller is not authorized to perform action on resource (rotationpolicy/read)",
+          "status_code": 403,
+          "code": "Forbidden"
+        }
+      }
+    },
+    "https://hsm-prod-01.managedhsm.azure.net": {
+      "list_properties_of_keys": [
+        {
+          "name": "storage-cmk-aes"
+        },
+        {
+          "name": "tls-sign-p384"
+        }
+      ],
+      "get_key": {
+        "__by_arg__": {
+          "storage-cmk-aes": {
+            "id": "https://hsm-prod-01.managedhsm.azure.net/keys/storage-cmk-aes/0123456789abcdef0123456789abcdef",
+            "name": "storage-cmk-aes",
+            "key_type": "oct-HSM",
+            "key": {
+              "kty": "oct-HSM"
+            },
+            "key_operations": [
+              "wrapKey",
+              "unwrapKey",
+              "encrypt",
+              "decrypt"
+            ],
+            "properties": {
+              "enabled": true,
+              "created_on": "2025-03-01T00:00:00+00:00",
+              "expires_on": null,
+              "name": "storage-cmk-aes"
+            }
+          },
+          "tls-sign-p384": {
+            "id": "https://hsm-prod-01.managedhsm.azure.net/keys/tls-sign-p384/0123456789abcdef0123456789abcdef",
+            "name": "tls-sign-p384",
+            "key_type": "EC-HSM",
+            "key": {
+              "kty": "EC-HSM",
+              "crv": "P-384"
+            },
+            "key_operations": [
+              "sign",
+              "verify"
+            ],
+            "properties": {
+              "enabled": true,
+              "created_on": "2025-03-01T00:00:00+00:00",
+              "expires_on": null,
+              "name": "tls-sign-p384"
+            }
+          }
+        }
+      },
+      "get_key_rotation_policy": {
+        "__by_arg__": {
+          "storage-cmk-aes": {
+            "lifetime_actions": [
+              {
+                "action": "Rotate",
+                "time_after_create": "P1Y"
+              }
+            ]
+          },
+          "tls-sign-p384": {
+            "lifetime_actions": []
+          }
+        }
+      }
+    }
+  },
+  "certificate_client": {
+    "https://kv-prod-payments.vault.azure.net": {
+      "list_properties_of_certificates": [
+        {
+          "name": "payments-api-tls"
+        },
+        {
+          "name": "portal-tls"
+        },
+        {
+          "name": "legacy-partner"
+        }
+      ],
+      "get_certificate": {
+        "__by_arg__": {
+          "payments-api-tls": {
+            "cer": "MIIDLTCCArOgAwIBAgICIAMwCgYIKoZIzj0EAwMwTTELMAkGA1UEBhMCVVMxGDAWBgNVBAoMD1FTYWZlIERlbW8gQ29ycDEkMCIGA1UEAwwbUVNhZmUgRGVtbyBJbnRlcm5hbCBSb290IENBMB4XDTI2MDMwMTAwMDAwMFoXDTI3MDMwMTAwMDAwMFowTTELMAkGA1UEBhMCVVMxGDAWBgNVBAoMD1FTYWZlIERlbW8gQ29ycDEkMCIGA1UEAwwbcGF5bWVudHMucXNhZmUtZGVtby5leGFtcGxlMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAqj9SrteHnDBwlOHlhK4nTL83j5pt/hDTKSe6EpAdjqfbgutHnktxZruZBEJDtT+G9QKCcblFCn+lbAJHvFd29bBujnp0jzsO2gfuBQFcRJX0lzKWdGQ0Ao5jMVjssVh67YbTgRjxZcAz9fWf+TLA1Lr+xgxT/YtJK+T2UzKr1JNI2ZXLJggfleiO89jS8dQCR0z1la225/Ze8RHDS6GfonWE7B3pHfop15/92uWh7bfVrPT3aqat+JPvg+Tr+smiv7qBYdDGQoegsTArxVj0gH26fXVzr5WzMWoDkmP3VzRlbhQ0gQBy7PvOutx/MB58RXnyCb4LU1SlmpwTgk2trvo1Zt+dYZthDP0yQgIC0pMjtsiZAclChvP8uOH8uUnn5mk0L/YaQFGVtH2VOerSIs/bTpIRocZtd9zHHVBtirBghCrDQ0A9xSszIBOAZ1hcGd04hk84IHU8gZonogq/WDT8eTpVfunng4/ojYRNRl6unN4gYvNHropHEN8gYPwTAgMBAAGjODA2MAwGA1UdEwEB/wQCMAAwJgYDVR0RBB8wHYIbcGF5bWVudHMucXNhZmUtZGVtby5leGFtcGxlMAoGCCqGSM49BAMDA2gAMGUCMQCSsqf+BBj9++v977v+6nMZz8o9WttT7gRPLlFmBe6T+OzVhbY1KRPPdYFS7zzTS14CMHN9EVryx54UgSPQgtbBeN3nh5S8MpenS+WkcfzOXFNnzwXhJgAZlrt3h7Eut9ADIw==",
+            "policy": {
+              "issuer_name": "DigiCert-Demo"
+            },
+            "properties": {
+              "enabled": true
+            }
+          },
+          "portal-tls": {
+            "cer": "MIICqjCCAi+gAwIBAgICIAIwCgYIKoZIzj0EAwIwTTELMAkGA1UEBhMCVVMxGDAWBgNVBAoMD1FTYWZlIERlbW8gQ29ycDEkMCIGA1UEAwwbUVNhZmUgRGVtbyBJbnRlcm5hbCBSb290IENBMB4XDTI1MTIyODAwMDAwMFoXDTI2MTIyODAwMDAwMFowSzELMAkGA1UEBhMCVVMxGDAWBgNVBAoMD1FTYWZlIERlbW8gQ29ycDEiMCAGA1UEAwwZcG9ydGFsLnFzYWZlLWRlbW8uZXhhbXBsZTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAOGTB+X9Phiv7/P0FUyiHKhPx13fgTTeuxR/m/dLIJwKkyLXiDjdmXRKdVNBpVkO2JapA246zncHbT5noV3iUHJswOrh8yM1U5JpfW1XeZNcdNTFaWOqpS/m60B1757/LQZ55EQ2FcP+HkHXEyyDso/nabW3g7dKEHl98xSQk6ncU+sbF5/d5W5LInoKqGUxbCGUwt0Z/4tTKuJmlquyyVZO0cN0jN7IeDFDfXIngmRlNR9X6zfx1NxlPsFhh4mJhcNtpCQER5Rb2JzzyvtHQ2OWNbD+Z1CVP8WKPK/o7/vCUS3oYkaaMYMuB/ONjq+nrckuvRgGlLtmsR1l0amU2DkCAwEAAaM2MDQwDAYDVR0TAQH/BAIwADAkBgNVHREEHTAbghlwb3J0YWwucXNhZmUtZGVtby5leGFtcGxlMAoGCCqGSM49BAMCA2kAMGYCMQDbyJZdv5x30ONQcZly3QrcRlYJhRA2Xthd11Xv5IrZLQ+zNK3XXQ83tv/602qOrsMCMQD8xt/7zXTjcJkV0BvgIVA2sFckvhSUtTDRfGwkJ34D6OOkLX0rC+MWh/PNi22sWBc=",
+            "policy": {
+              "issuer_name": "Unknown"
+            },
+            "properties": {
+              "enabled": true
+            }
+          },
+          "legacy-partner": {
+            "cer": "MIICWzCCAcSgAwIBAgICMAEwDQYJKoZIhvcNAQEFBQAwUzELMAkGA1UEBhMCVVMxGDAWBgNVBAoMD1FTYWZlIERlbW8gQ29ycDEqMCgGA1UEAwwhbGVnYWN5LXBhcnRuZXIucXNhZmUtZGVtby5leGFtcGxlMB4XDTE5MDMwMTAwMDAwMFoXDTIyMDMwMTAwMDAwMFowUzELMAkGA1UEBhMCVVMxGDAWBgNVBAoMD1FTYWZlIERlbW8gQ29ycDEqMCgGA1UEAwwhbGVnYWN5LXBhcnRuZXIucXNhZmUtZGVtby5leGFtcGxlMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQC6DmkQ5PqLVAi8SpwnGClza9WFrnRh96BriYVf9DWltG/woYuczMJtgl9670TSOEmft12+9rC/W4OI0SuvF3+XW5WWa5ZlGtabhuQ64YYyzhbdOrgKEMl+G68lAidYqPzOLIXq7Z6vCoSvcebN9NlE7uOXw/cy8Wmn3iBVF3gEfQIDAQABoz4wPDAMBgNVHRMBAf8EAjAAMCwGA1UdEQQlMCOCIWxlZ2FjeS1wYXJ0bmVyLnFzYWZlLWRlbW8uZXhhbXBsZTANBgkqhkiG9w0BAQUFAAOBgQChvOf5t2hMYC0DaRIKdGcSz1B68KFjPOgO2XH/gSTvd7m5mdAFH4uremGBEUswSFFYFOKWPRBBK+AKNq1iGdMhkghzci2hInvBH+IkithAFiuy1GCh+d0j7pD89f7I2w3WLfj4iempQ8WrT48tGrxh02DepF747Mg4MiAlYH1oGg==",
+            "policy": {
+              "issuer_name": "Self"
+            },
+            "properties": {
+              "enabled": true
+            }
+          }
+        }
+      }
+    },
+    "https://kv-legacy-apps.vault.azure.net": {
+      "list_properties_of_certificates": [
+        {
+          "name": "api-ec-tls"
+        }
+      ],
+      "get_certificate": {
+        "__by_arg__": {
+          "api-ec-tls": {
+            "cer": "MIIB+jCCAX+gAwIBAgICIAEwCgYIKoZIzj0EAwIwTTELMAkGA1UEBhMCVVMxGDAWBgNVBAoMD1FTYWZlIERlbW8gQ29ycDEkMCIGA1UEAwwbUVNhZmUgRGVtbyBJbnRlcm5hbCBSb290IENBMB4XDTI2MDYwMTAwMDAwMFoXDTI3MDYwMTAwMDAwMFowSDELMAkGA1UEBhMCVVMxGDAWBgNVBAoMD1FTYWZlIERlbW8gQ29ycDEfMB0GA1UEAwwWYXBpLnFzYWZlLWRlbW8uZXhhbXBsZTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABLxBHO4bd9kJOJcPUsu4QCnUsKqDcAkuyVvpIiwePnhzySW8AHxmQg/1II0J3+M9xZUI6WAsgQOLeN4JY4CSynijVDBSMAwGA1UdEwEB/wQCMAAwQgYDVR0RBDswOYIWYXBpLnFzYWZlLWRlbW8uZXhhbXBsZYIfYXBpLWludGVybmFsLnFzYWZlLWRlbW8uZXhhbXBsZTAKBggqhkjOPQQDAgNpADBmAjEAhwg2IqaaPfkDxlH2p/6I8dcyMHEt//KKl9QktDmsH68AnRxrRZbBinZjP2wYfLkyAjEAhyADpoCgrPpCmy8h3BQwiYL5s/m/JE6FOvJ677v1VaqiF34oJu4hkke1FA2TDOQO",
+            "policy": {
+              "issuer_name": "Unknown"
+            },
+            "properties": {
+              "enabled": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "secret_client": {
+    "https://kv-prod-payments.vault.azure.net": {
+      "list_properties_of_secrets": [
+        {
+          "name": "orders-db-connection",
+          "content_type": "text/plain",
+          "enabled": true,
+          "expires_on": "2027-06-30T00:00:00+00:00"
+        },
+        {
+          "name": "partner-api-token",
+          "content_type": null,
+          "enabled": true,
+          "expires_on": null
+        },
+        {
+          "name": "payments-api-tls",
+          "content_type": "application/x-pkcs12",
+          "managed": true
+        }
+      ]
+    },
+    "https://kv-legacy-apps.vault.azure.net": {
+      "__raise__": {
+        "message": "Forbidden: The user, group or application does not have secrets list permission on key vault 'kv-legacy-apps'",
+        "status_code": 403,
+        "code": "Forbidden"
+      }
+    }
+  },
+  "storage_mgmt": {
+    "00000000-1111-2222-3333-444444444444": {
+      "storage_accounts.list": [
+        {
+          "id": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-prod-security/providers/Microsoft.Storage/storageAccounts/stprodpayments",
+          "name": "stprodpayments",
+          "location": "eastus",
+          "minimum_tls_version": "TLS1_2",
+          "enable_https_traffic_only": true,
+          "public_network_access": "Disabled",
+          "network_rule_set": {
+            "default_action": "Deny"
+          },
+          "encryption": {
+            "key_source": "Microsoft.Keyvault",
+            "require_infrastructure_encryption": true
+          }
+        },
+        {
+          "id": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Storage/storageAccounts/stlegacyexports",
+          "name": "stlegacyexports",
+          "location": "westeurope",
+          "minimum_tls_version": "TLS1_0",
+          "enable_https_traffic_only": false,
+          "public_network_access": "Enabled",
+          "network_rule_set": {
+            "default_action": "Allow"
+          },
+          "encryption": {
+            "key_source": "Microsoft.Storage",
+            "require_infrastructure_encryption": false
+          }
+        }
+      ]
+    }
+  },
+  "web_mgmt": {
+    "00000000-1111-2222-3333-444444444444": {
+      "web_apps.list": [
+        {
+          "id": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-prod-security/providers/Microsoft.Web/sites/payments-portal",
+          "name": "payments-portal",
+          "location": "eastus",
+          "default_host_name": "payments-portal.azurewebsites.net",
+          "https_only": true,
+          "public_network_access": "Enabled"
+        },
+        {
+          "id": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Web/sites/legacy-intranet",
+          "name": "legacy-intranet",
+          "location": "westeurope",
+          "default_host_name": "legacy-intranet.azurewebsites.net",
+          "https_only": false,
+          "public_network_access": "Enabled"
+        }
+      ],
+      "web_apps.get_configuration": {
+        "__by_arg__": {
+          "rg-prod-security": {
+            "min_tls_version": "1.2",
+            "ftps_state": "Disabled"
+          },
+          "rg-legacy-apps": {
+            "min_tls_version": "1.0",
+            "ftps_state": "AllAllowed"
+          }
+        }
+      }
+    }
+  },
+  "sql_mgmt": {
+    "00000000-1111-2222-3333-444444444444": {
+      "servers.list": [
+        {
+          "id": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-prod-security/providers/Microsoft.Sql/servers/sql-prod-orders",
+          "name": "sql-prod-orders",
+          "location": "eastus",
+          "fully_qualified_domain_name": "sql-prod-orders.database.windows.net",
+          "minimal_tls_version": "1.2",
+          "public_network_access": "Disabled"
+        },
+        {
+          "id": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Sql/servers/sql-legacy-reporting",
+          "name": "sql-legacy-reporting",
+          "location": "westeurope",
+          "fully_qualified_domain_name": "sql-legacy-reporting.database.windows.net",
+          "minimal_tls_version": "1.0",
+          "public_network_access": "Enabled"
+        }
+      ],
+      "encryption_protectors.get": {
+        "__by_arg__": {
+          "rg-prod-security": {
+            "server_key_type": "AzureKeyVault",
+            "server_key_name": "kv-prod-payments_payments-cmk"
+          },
+          "rg-legacy-apps": {
+            "server_key_type": "ServiceManaged"
+          }
+        }
+      },
+      "databases.list_by_server": {
+        "__by_arg__": {
+          "rg-prod-security": [
+            {
+              "name": "master"
+            },
+            {
+              "name": "orders",
+              "id": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-prod-security/providers/Microsoft.Sql/servers/sql-prod-orders/databases/orders"
+            }
+          ],
+          "rg-legacy-apps": [
+            {
+              "name": "master"
+            },
+            {
+              "name": "reporting",
+              "id": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Sql/servers/sql-legacy-reporting/databases/reporting"
+            }
+          ]
+        }
+      },
+      "transparent_data_encryptions.get": {
+        "__by_arg__": {
+          "rg-prod-security": {
+            "state": "Enabled"
+          },
+          "rg-legacy-apps": {
+            "state": "Disabled"
+          }
+        }
+      }
+    }
+  },
+  "network_mgmt": {
+    "00000000-1111-2222-3333-444444444444": {
+      "application_gateways.list_all": [
+        {
+          "id": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Network/applicationGateways/agw-legacy",
+          "name": "agw-legacy",
+          "location": "westeurope",
+          "http_listeners": [
+            {
+              "name": "https-443",
+              "protocol": "Https"
+            },
+            {
+              "name": "http-80",
+              "protocol": "Http"
+            }
+          ],
+          "ssl_policy": {
+            "policy_type": "Custom",
+            "min_protocol_version": "TLSv1_0",
+            "cipher_suites": [
+              "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+              "TLS_RSA_WITH_AES_128_CBC_SHA",
+              "TLS_RSA_WITH_3DES_EDE_CBC_SHA"
+            ]
+          }
+        },
+        {
+          "id": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-prod-security/providers/Microsoft.Network/applicationGateways/agw-prod",
+          "name": "agw-prod",
+          "location": "eastus",
+          "http_listeners": [
+            {
+              "name": "https-443",
+              "protocol": "Https"
+            }
+          ],
+          "ssl_policy": {
+            "policy_type": "Predefined",
+            "policy_name": "AppGwSslPolicy20220101S"
+          }
+        },
+        {
+          "id": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-prod-security/providers/Microsoft.Network/applicationGateways/agw-internal",
+          "name": "agw-internal",
+          "location": "eastus",
+          "http_listeners": [
+            {
+              "name": "https-8443",
+              "protocol": "Https"
+            }
+          ],
+          "ssl_policy": null
+        },
+        {
+          "id": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-prod-security/providers/Microsoft.Network/applicationGateways/agw-http-only",
+          "name": "agw-http-only",
+          "location": "eastus",
+          "http_listeners": [
+            {
+              "name": "http",
+              "protocol": "Http"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

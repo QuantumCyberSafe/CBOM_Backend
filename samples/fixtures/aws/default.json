@@ -1,0 +1,585 @@
+{
+  "client": {
+    "sts": {
+      "get_caller_identity": {
+        "Account": "123456789012",
+        "Arn": "arn:aws:sts::123456789012:assumed-role/qsafe-readonly/scan",
+        "UserId": "AROAEXAMPLEFIXTURE:scan"
+      }
+    },
+    "kms|us-east-1": {
+      "paginate.list_keys": [
+        {
+          "Keys": [
+            {
+              "KeyId": "00000001-1111-4222-8333-000000000001",
+              "KeyArn": "arn:aws:kms:us-east-1:123456789012:key/00000001-1111-4222-8333-000000000001"
+            },
+            {
+              "KeyId": "00000002-1111-4222-8333-000000000002",
+              "KeyArn": "arn:aws:kms:us-east-1:123456789012:key/00000002-1111-4222-8333-000000000002"
+            },
+            {
+              "KeyId": "00000003-1111-4222-8333-000000000003",
+              "KeyArn": "arn:aws:kms:us-east-1:123456789012:key/00000003-1111-4222-8333-000000000003"
+            },
+            {
+              "KeyId": "00000004-1111-4222-8333-000000000004",
+              "KeyArn": "arn:aws:kms:us-east-1:123456789012:key/00000004-1111-4222-8333-000000000004"
+            },
+            {
+              "KeyId": "00000005-1111-4222-8333-000000000005",
+              "KeyArn": "arn:aws:kms:us-east-1:123456789012:key/00000005-1111-4222-8333-000000000005"
+            },
+            {
+              "KeyId": "00000006-1111-4222-8333-000000000006",
+              "KeyArn": "arn:aws:kms:us-east-1:123456789012:key/00000006-1111-4222-8333-000000000006"
+            }
+          ]
+        },
+        {
+          "Keys": [
+            {
+              "KeyId": "00000007-1111-4222-8333-000000000007",
+              "KeyArn": "arn:aws:kms:us-east-1:123456789012:key/00000007-1111-4222-8333-000000000007"
+            },
+            {
+              "KeyId": "00000008-1111-4222-8333-000000000008",
+              "KeyArn": "arn:aws:kms:us-east-1:123456789012:key/00000008-1111-4222-8333-000000000008"
+            },
+            {
+              "KeyId": "00000009-1111-4222-8333-000000000009",
+              "KeyArn": "arn:aws:kms:us-east-1:123456789012:key/00000009-1111-4222-8333-000000000009"
+            },
+            {
+              "KeyId": "0000000a-1111-4222-8333-00000000000a",
+              "KeyArn": "arn:aws:kms:us-east-1:123456789012:key/0000000a-1111-4222-8333-00000000000a"
+            }
+          ]
+        }
+      ],
+      "describe_key": {
+        "__by_arg__": {
+          "00000001-1111-4222-8333-000000000001": {
+            "KeyMetadata": {
+              "AWSAccountId": "123456789012",
+              "KeyId": "00000001-1111-4222-8333-000000000001",
+              "Arn": "arn:aws:kms:us-east-1:123456789012:key/00000001-1111-4222-8333-000000000001",
+              "CreationDate": "2024-02-01T10:00:00+00:00",
+              "Enabled": true,
+              "Description": "orders-db CMK (rotation disabled)",
+              "KeyUsage": "ENCRYPT_DECRYPT",
+              "KeyState": "Enabled",
+              "Origin": "AWS_KMS",
+              "KeyManager": "CUSTOMER",
+              "KeySpec": "SYMMETRIC_DEFAULT",
+              "CustomerMasterKeySpec": "SYMMETRIC_DEFAULT",
+              "MultiRegion": false
+            }
+          },
+          "00000002-1111-4222-8333-000000000002": {
+            "KeyMetadata": {
+              "AWSAccountId": "123456789012",
+              "KeyId": "00000002-1111-4222-8333-000000000002",
+              "Arn": "arn:aws:kms:us-east-1:123456789012:key/00000002-1111-4222-8333-000000000002",
+              "CreationDate": "2024-02-01T10:00:00+00:00",
+              "Enabled": true,
+              "Description": "s3-data-lake CMK",
+              "KeyUsage": "ENCRYPT_DECRYPT",
+              "KeyState": "Enabled",
+              "Origin": "AWS_KMS",
+              "KeyManager": "CUSTOMER",
+              "KeySpec": "SYMMETRIC_DEFAULT",
+              "CustomerMasterKeySpec": "SYMMETRIC_DEFAULT",
+              "MultiRegion": false
+            }
+          },
+          "00000003-1111-4222-8333-000000000003": {
+            "KeyMetadata": {
+              "AWSAccountId": "123456789012",
+              "KeyId": "00000003-1111-4222-8333-000000000003",
+              "Arn": "arn:aws:kms:us-east-1:123456789012:key/00000003-1111-4222-8333-000000000003",
+              "CreationDate": "2024-02-01T10:00:00+00:00",
+              "Enabled": true,
+              "Description": "Default key that protects my EBS volumes",
+              "KeyUsage": "ENCRYPT_DECRYPT",
+              "KeyState": "Enabled",
+              "Origin": "AWS_KMS",
+              "KeyManager": "AWS",
+              "KeySpec": "SYMMETRIC_DEFAULT",
+              "CustomerMasterKeySpec": "SYMMETRIC_DEFAULT",
+              "MultiRegion": false
+            }
+          },
+          "00000004-1111-4222-8333-000000000004": {
+            "KeyMetadata": {
+              "AWSAccountId": "123456789012",
+              "KeyId": "00000004-1111-4222-8333-000000000004",
+              "Arn": "arn:aws:kms:us-east-1:123456789012:key/00000004-1111-4222-8333-000000000004",
+              "CreationDate": "2024-02-01T10:00:00+00:00",
+              "Enabled": true,
+              "Description": "code-signing RSA",
+              "KeyUsage": "SIGN_VERIFY",
+              "KeyState": "Enabled",
+              "Origin": "AWS_KMS",
+              "KeyManager": "CUSTOMER",
+              "KeySpec": "RSA_2048",
+              "CustomerMasterKeySpec": "RSA_2048",
+              "MultiRegion": false
+            }
+          },
+          "00000005-1111-4222-8333-000000000005": {
+            "KeyMetadata": {
+              "AWSAccountId": "123456789012",
+              "KeyId": "00000005-1111-4222-8333-000000000005",
+              "Arn": "arn:aws:kms:us-east-1:123456789012:key/00000005-1111-4222-8333-000000000005",
+              "CreationDate": "2024-02-01T10:00:00+00:00",
+              "Enabled": true,
+              "Description": "jwt-signing ECC",
+              "KeyUsage": "SIGN_VERIFY",
+              "KeyState": "Enabled",
+              "Origin": "AWS_KMS",
+              "KeyManager": "CUSTOMER",
+              "KeySpec": "ECC_NIST_P256",
+              "CustomerMasterKeySpec": "ECC_NIST_P256",
+              "MultiRegion": false
+            }
+          },
+          "00000006-1111-4222-8333-000000000006": {
+            "KeyMetadata": {
+              "AWSAccountId": "123456789012",
+              "KeyId": "00000006-1111-4222-8333-000000000006",
+              "Arn": "arn:aws:kms:us-east-1:123456789012:key/00000006-1111-4222-8333-000000000006",
+              "CreationDate": "2024-02-01T10:00:00+00:00",
+              "Enabled": true,
+              "Description": "pq-firmware-signing ML-DSA",
+              "KeyUsage": "SIGN_VERIFY",
+              "KeyState": "Enabled",
+              "Origin": "AWS_KMS",
+              "KeyManager": "CUSTOMER",
+              "KeySpec": "ML_DSA_65",
+              "CustomerMasterKeySpec": "ML_DSA_65",
+              "MultiRegion": false
+            }
+          },
+          "00000007-1111-4222-8333-000000000007": {
+            "KeyMetadata": {
+              "AWSAccountId": "123456789012",
+              "KeyId": "00000007-1111-4222-8333-000000000007",
+              "Arn": "arn:aws:kms:us-east-1:123456789012:key/00000007-1111-4222-8333-000000000007",
+              "CreationDate": "2024-02-01T10:00:00+00:00",
+              "Enabled": true,
+              "Description": "webhook HMAC",
+              "KeyUsage": "GENERATE_VERIFY_MAC",
+              "KeyState": "Enabled",
+              "Origin": "AWS_KMS",
+              "KeyManager": "CUSTOMER",
+              "KeySpec": "HMAC_256",
+              "CustomerMasterKeySpec": "HMAC_256",
+              "MultiRegion": false
+            }
+          },
+          "00000008-1111-4222-8333-000000000008": {
+            "KeyMetadata": {
+              "AWSAccountId": "123456789012",
+              "KeyId": "00000008-1111-4222-8333-000000000008",
+              "Arn": "arn:aws:kms:us-east-1:123456789012:key/00000008-1111-4222-8333-000000000008",
+              "CreationDate": "2024-02-01T10:00:00+00:00",
+              "Enabled": false,
+              "Description": "decommissioned key",
+              "KeyUsage": "ENCRYPT_DECRYPT",
+              "KeyState": "PendingDeletion",
+              "Origin": "AWS_KMS",
+              "KeyManager": "CUSTOMER",
+              "KeySpec": "SYMMETRIC_DEFAULT",
+              "CustomerMasterKeySpec": "SYMMETRIC_DEFAULT",
+              "MultiRegion": false
+            }
+          },
+          "00000009-1111-4222-8333-000000000009": {
+            "KeyMetadata": {
+              "AWSAccountId": "123456789012",
+              "KeyId": "00000009-1111-4222-8333-000000000009",
+              "Arn": "arn:aws:kms:us-east-1:123456789012:key/00000009-1111-4222-8333-000000000009",
+              "CreationDate": "2024-02-01T10:00:00+00:00",
+              "Enabled": true,
+              "Description": "imported BYOK key",
+              "KeyUsage": "ENCRYPT_DECRYPT",
+              "KeyState": "Enabled",
+              "Origin": "EXTERNAL",
+              "KeyManager": "CUSTOMER",
+              "KeySpec": "SYMMETRIC_DEFAULT",
+              "CustomerMasterKeySpec": "SYMMETRIC_DEFAULT",
+              "MultiRegion": false
+            }
+          },
+          "0000000a-1111-4222-8333-00000000000a": {
+            "KeyMetadata": {
+              "AWSAccountId": "123456789012",
+              "KeyId": "0000000a-1111-4222-8333-00000000000a",
+              "Arn": "arn:aws:kms:us-east-1:123456789012:key/0000000a-1111-4222-8333-00000000000a",
+              "CreationDate": "2024-02-01T10:00:00+00:00",
+              "Enabled": true,
+              "Description": "partner ECDH key agreement",
+              "KeyUsage": "KEY_AGREEMENT",
+              "KeyState": "Enabled",
+              "Origin": "AWS_KMS",
+              "KeyManager": "CUSTOMER",
+              "KeySpec": "ECC_NIST_P384",
+              "CustomerMasterKeySpec": "ECC_NIST_P384",
+              "MultiRegion": false
+            }
+          }
+        }
+      },
+      "get_key_rotation_status": {
+        "__by_arg__": {
+          "00000001-1111-4222-8333-000000000001": {
+            "KeyRotationEnabled": false
+          },
+          "00000002-1111-4222-8333-000000000002": {
+            "KeyRotationEnabled": true,
+            "RotationPeriodInDays": 365,
+            "NextRotationDate": "2027-02-01T10:00:00+00:00"
+          }
+        }
+      }
+    },
+    "acm|us-east-1": {
+      "paginate.list_certificates": [
+        {
+          "CertificateSummaryList": [
+            {
+              "CertificateArn": "arn:aws:acm:us-east-1:123456789012:certificate/aaaaaaaa-0000-4000-8000-000000000001",
+              "DomainName": "portal.qsafe-demo.example"
+            },
+            {
+              "CertificateArn": "arn:aws:acm:us-east-1:123456789012:certificate/aaaaaaaa-0000-4000-8000-000000000002",
+              "DomainName": "api.qsafe-demo.example"
+            },
+            {
+              "CertificateArn": "arn:aws:acm:us-east-1:123456789012:certificate/aaaaaaaa-0000-4000-8000-000000000003",
+              "DomainName": "legacy-partner.qsafe-demo.example"
+            }
+          ]
+        }
+      ],
+      "describe_certificate": {
+        "__by_arg__": {
+          "arn:aws:acm:us-east-1:123456789012:certificate/aaaaaaaa-0000-4000-8000-000000000001": {
+            "Certificate": {
+              "CertificateArn": "arn:aws:acm:us-east-1:123456789012:certificate/aaaaaaaa-0000-4000-8000-000000000001",
+              "DomainName": "portal.qsafe-demo.example",
+              "SubjectAlternativeNames": [
+                "portal.qsafe-demo.example",
+                "www.qsafe-demo.example"
+              ],
+              "Subject": "CN=portal.qsafe-demo.example",
+              "Issuer": "Amazon RSA 2048 M02",
+              "Serial": "0a:1b:2c:3d:4e:5f",
+              "NotBefore": "2025-12-28T00:00:00+00:00",
+              "NotAfter": "2026-12-28T00:00:00+00:00",
+              "KeyAlgorithm": "RSA_2048",
+              "SignatureAlgorithm": "SHA256WITHRSA",
+              "Status": "ISSUED",
+              "Type": "IMPORTED",
+              "InUseBy": [
+                "arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/app/web-public/abc123"
+              ],
+              "RenewalEligibility": "INELIGIBLE"
+            }
+          },
+          "arn:aws:acm:us-east-1:123456789012:certificate/aaaaaaaa-0000-4000-8000-000000000002": {
+            "Certificate": {
+              "CertificateArn": "arn:aws:acm:us-east-1:123456789012:certificate/aaaaaaaa-0000-4000-8000-000000000002",
+              "DomainName": "api.qsafe-demo.example",
+              "SubjectAlternativeNames": [
+                "api.qsafe-demo.example"
+              ],
+              "Subject": "CN=api.qsafe-demo.example",
+              "Issuer": "Amazon ECDSA 256 M01",
+              "Serial": "0b:2c:3d",
+              "NotBefore": "2026-06-01T00:00:00+00:00",
+              "NotAfter": "2027-07-01T23:59:59+00:00",
+              "KeyAlgorithm": "EC_prime256v1",
+              "SignatureAlgorithm": "SHA256WITHECDSA",
+              "Status": "ISSUED",
+              "Type": "AMAZON_ISSUED",
+              "InUseBy": [
+                "arn:aws:cloudfront::123456789012:distribution/E2PROD000001"
+              ],
+              "RenewalEligibility": "ELIGIBLE"
+            }
+          },
+          "arn:aws:acm:us-east-1:123456789012:certificate/aaaaaaaa-0000-4000-8000-000000000003": {
+            "Certificate": {
+              "CertificateArn": "arn:aws:acm:us-east-1:123456789012:certificate/aaaaaaaa-0000-4000-8000-000000000003",
+              "DomainName": "legacy-partner.qsafe-demo.example",
+              "Subject": "CN=legacy-partner.qsafe-demo.example",
+              "Issuer": "CN=legacy-partner.qsafe-demo.example",
+              "Serial": "30:01",
+              "NotBefore": "2019-03-01T00:00:00+00:00",
+              "NotAfter": "2022-03-01T00:00:00+00:00",
+              "KeyAlgorithm": "RSA_1024",
+              "SignatureAlgorithm": "SHA1WITHRSA",
+              "Status": "EXPIRED",
+              "Type": "IMPORTED",
+              "InUseBy": []
+            }
+          }
+        }
+      }
+    },
+    "elbv2|us-east-1": {
+      "paginate.describe_load_balancers": [
+        {
+          "LoadBalancers": [
+            {
+              "LoadBalancerArn": "arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/app/web-public/abc123",
+              "LoadBalancerName": "web-public",
+              "Scheme": "internet-facing",
+              "DNSName": "web-public-1234567890.us-east-1.elb.amazonaws.com",
+              "Type": "application"
+            },
+            {
+              "LoadBalancerArn": "arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/net/svc-internal/def456",
+              "LoadBalancerName": "svc-internal",
+              "Scheme": "internal",
+              "DNSName": "svc-internal-abcdef.elb.us-east-1.amazonaws.com",
+              "Type": "network"
+            }
+          ]
+        }
+      ],
+      "paginate.describe_listeners": {
+        "__by_arg__": {
+          "arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/app/web-public/abc123": [
+            {
+              "Listeners": [
+                {
+                  "ListenerArn": "arn:aws:elasticloadbalancing:us-east-1:123456789012:listener/app/web-public/abc123/l-443",
+                  "Port": 443,
+                  "Protocol": "HTTPS",
+                  "SslPolicy": "ELBSecurityPolicy-2016-08"
+                },
+                {
+                  "ListenerArn": "arn:aws:elasticloadbalancing:us-east-1:123456789012:listener/app/web-public/abc123/l-80",
+                  "Port": 80,
+                  "Protocol": "HTTP"
+                }
+              ]
+            }
+          ],
+          "arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/net/svc-internal/def456": [
+            {
+              "Listeners": [
+                {
+                  "ListenerArn": "arn:aws:elasticloadbalancing:us-east-1:123456789012:listener/net/svc-internal/def456/l-8443",
+                  "Port": 8443,
+                  "Protocol": "TLS",
+                  "SslPolicy": "ELBSecurityPolicy-TLS13-1-2-2021-06"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "describe_ssl_policies": {
+        "__by_arg__": {
+          "['ELBSecurityPolicy-2016-08']": {
+            "SslPolicies": [
+              {
+                "Name": "ELBSecurityPolicy-2016-08",
+                "SslProtocols": [
+                  "TLSv1",
+                  "TLSv1.1",
+                  "TLSv1.2"
+                ],
+                "Ciphers": [
+                  {
+                    "Name": "ECDHE-ECDSA-AES128-GCM-SHA256",
+                    "Priority": 1
+                  },
+                  {
+                    "Name": "ECDHE-RSA-AES128-GCM-SHA256",
+                    "Priority": 2
+                  },
+                  {
+                    "Name": "ECDHE-RSA-AES128-SHA256",
+                    "Priority": 3
+                  },
+                  {
+                    "Name": "ECDHE-RSA-AES128-SHA",
+                    "Priority": 4
+                  },
+                  {
+                    "Name": "AES128-GCM-SHA256",
+                    "Priority": 5
+                  },
+                  {
+                    "Name": "AES128-SHA256",
+                    "Priority": 6
+                  },
+                  {
+                    "Name": "AES128-SHA",
+                    "Priority": 7
+                  },
+                  {
+                    "Name": "AES256-SHA",
+                    "Priority": 8
+                  },
+                  {
+                    "Name": "DES-CBC3-SHA",
+                    "Priority": 9
+                  }
+                ]
+              }
+            ]
+          },
+          "['ELBSecurityPolicy-TLS13-1-2-2021-06']": {
+            "SslPolicies": [
+              {
+                "Name": "ELBSecurityPolicy-TLS13-1-2-2021-06",
+                "SslProtocols": [
+                  "TLSv1.2",
+                  "TLSv1.3"
+                ],
+                "Ciphers": [
+                  {
+                    "Name": "TLS_AES_128_GCM_SHA256",
+                    "Priority": 1
+                  },
+                  {
+                    "Name": "TLS_AES_256_GCM_SHA384",
+                    "Priority": 2
+                  },
+                  {
+                    "Name": "TLS_CHACHA20_POLY1305_SHA256",
+                    "Priority": 3
+                  },
+                  {
+                    "Name": "ECDHE-ECDSA-AES128-GCM-SHA256",
+                    "Priority": 4
+                  },
+                  {
+                    "Name": "ECDHE-RSA-AES128-GCM-SHA256",
+                    "Priority": 5
+                  },
+                  {
+                    "Name": "ECDHE-ECDSA-AES256-GCM-SHA384",
+                    "Priority": 6
+                  },
+                  {
+                    "Name": "ECDHE-RSA-AES256-GCM-SHA384",
+                    "Priority": 7
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "kms|eu-west-1": {
+      "paginate.list_keys": {
+        "__raise__": {
+          "message": "AccessDeniedException: User arn:aws:sts::123456789012:assumed-role/qsafe-readonly/scan is not authorized to perform this action in eu-west-1 (explicit deny in a service control policy)",
+          "status_code": 403,
+          "code": "AccessDeniedException"
+        }
+      }
+    },
+    "acm|eu-west-1": {
+      "paginate.list_certificates": [
+        {
+          "CertificateSummaryList": []
+        }
+      ]
+    },
+    "elbv2|eu-west-1": {
+      "paginate.describe_load_balancers": [
+        {
+          "LoadBalancers": []
+        }
+      ]
+    },
+    "cloudfront": {
+      "paginate.list_distributions": [
+        {
+          "DistributionList": {
+            "Items": [
+              {
+                "Id": "E1LEGACY00001",
+                "ARN": "arn:aws:cloudfront::123456789012:distribution/E1LEGACY00001",
+                "DomainName": "d111111abcdef8.cloudfront.net",
+                "ViewerCertificate": {
+                  "CloudFrontDefaultCertificate": false,
+                  "ACMCertificateArn": "arn:aws:acm:us-east-1:123456789012:certificate/aaaaaaaa-0000-4000-8000-000000000001",
+                  "SSLSupportMethod": "sni-only",
+                  "MinimumProtocolVersion": "TLSv1"
+                }
+              },
+              {
+                "Id": "E2PROD000001",
+                "ARN": "arn:aws:cloudfront::123456789012:distribution/E2PROD000001",
+                "DomainName": "d222222abcdef8.cloudfront.net",
+                "ViewerCertificate": {
+                  "CloudFrontDefaultCertificate": false,
+                  "ACMCertificateArn": "arn:aws:acm:us-east-1:123456789012:certificate/aaaaaaaa-0000-4000-8000-000000000002",
+                  "SSLSupportMethod": "sni-only",
+                  "MinimumProtocolVersion": "TLSv1.2_2021"
+                }
+              },
+              {
+                "Id": "E3DEFAULT0001",
+                "ARN": "arn:aws:cloudfront::123456789012:distribution/E3DEFAULT0001",
+                "DomainName": "d333333abcdef8.cloudfront.net",
+                "ViewerCertificate": {
+                  "CloudFrontDefaultCertificate": true,
+                  "MinimumProtocolVersion": "TLSv1"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "iam": {
+      "paginate.list_server_certificates": [
+        {
+          "ServerCertificateMetadataList": [
+            {
+              "ServerCertificateName": "legacy-partner-2019",
+              "ServerCertificateId": "ASCAFIXTURE0000000001",
+              "Arn": "arn:aws:iam::123456789012:server-certificate/legacy-partner-2019",
+              "Path": "/",
+              "Expiration": "2022-03-01T00:00:00+00:00"
+            },
+            {
+              "ServerCertificateName": "payments-2026",
+              "ServerCertificateId": "ASCAFIXTURE0000000002",
+              "Arn": "arn:aws:iam::123456789012:server-certificate/payments-2026",
+              "Path": "/",
+              "Expiration": "2027-03-01T00:00:00+00:00"
+            }
+          ]
+        }
+      ],
+      "get_server_certificate": {
+        "__by_arg__": {
+          "legacy-partner-2019": {
+            "ServerCertificate": {
+              "CertificateBody": "-----BEGIN CERTIFICATE-----\nMIICWzCCAcSgAwIBAgICMAEwDQYJKoZIhvcNAQEFBQAwUzELMAkGA1UEBhMCVVMx\nGDAWBgNVBAoMD1FTYWZlIERlbW8gQ29ycDEqMCgGA1UEAwwhbGVnYWN5LXBhcnRu\nZXIucXNhZmUtZGVtby5leGFtcGxlMB4XDTE5MDMwMTAwMDAwMFoXDTIyMDMwMTAw\nMDAwMFowUzELMAkGA1UEBhMCVVMxGDAWBgNVBAoMD1FTYWZlIERlbW8gQ29ycDEq\nMCgGA1UEAwwhbGVnYWN5LXBhcnRuZXIucXNhZmUtZGVtby5leGFtcGxlMIGfMA0G\nCSqGSIb3DQEBAQUAA4GNADCBiQKBgQC6DmkQ5PqLVAi8SpwnGClza9WFrnRh96Br\niYVf9DWltG/woYuczMJtgl9670TSOEmft12+9rC/W4OI0SuvF3+XW5WWa5ZlGtab\nhuQ64YYyzhbdOrgKEMl+G68lAidYqPzOLIXq7Z6vCoSvcebN9NlE7uOXw/cy8Wmn\n3iBVF3gEfQIDAQABoz4wPDAMBgNVHRMBAf8EAjAAMCwGA1UdEQQlMCOCIWxlZ2Fj\neS1wYXJ0bmVyLnFzYWZlLWRlbW8uZXhhbXBsZTANBgkqhkiG9w0BAQUFAAOBgQCh\nvOf5t2hMYC0DaRIKdGcSz1B68KFjPOgO2XH/gSTvd7m5mdAFH4uremGBEUswSFFY\nFOKWPRBBK+AKNq1iGdMhkghzci2hInvBH+IkithAFiuy1GCh+d0j7pD89f7I2w3W\nLfj4iempQ8WrT48tGrxh02DepF747Mg4MiAlYH1oGg==\n-----END CERTIFICATE-----\n"
+            }
+          },
+          "payments-2026": {
+            "ServerCertificate": {
+              "CertificateBody": "-----BEGIN CERTIFICATE-----\nMIIDLTCCArOgAwIBAgICIAMwCgYIKoZIzj0EAwMwTTELMAkGA1UEBhMCVVMxGDAW\nBgNVBAoMD1FTYWZlIERlbW8gQ29ycDEkMCIGA1UEAwwbUVNhZmUgRGVtbyBJbnRl\ncm5hbCBSb290IENBMB4XDTI2MDMwMTAwMDAwMFoXDTI3MDMwMTAwMDAwMFowTTEL\nMAkGA1UEBhMCVVMxGDAWBgNVBAoMD1FTYWZlIERlbW8gQ29ycDEkMCIGA1UEAwwb\ncGF5bWVudHMucXNhZmUtZGVtby5leGFtcGxlMIIBojANBgkqhkiG9w0BAQEFAAOC\nAY8AMIIBigKCAYEAqj9SrteHnDBwlOHlhK4nTL83j5pt/hDTKSe6EpAdjqfbgutH\nnktxZruZBEJDtT+G9QKCcblFCn+lbAJHvFd29bBujnp0jzsO2gfuBQFcRJX0lzKW\ndGQ0Ao5jMVjssVh67YbTgRjxZcAz9fWf+TLA1Lr+xgxT/YtJK+T2UzKr1JNI2ZXL\nJggfleiO89jS8dQCR0z1la225/Ze8RHDS6GfonWE7B3pHfop15/92uWh7bfVrPT3\naqat+JPvg+Tr+smiv7qBYdDGQoegsTArxVj0gH26fXVzr5WzMWoDkmP3VzRlbhQ0\ngQBy7PvOutx/MB58RXnyCb4LU1SlmpwTgk2trvo1Zt+dYZthDP0yQgIC0pMjtsiZ\nAclChvP8uOH8uUnn5mk0L/YaQFGVtH2VOerSIs/bTpIRocZtd9zHHVBtirBghCrD\nQ0A9xSszIBOAZ1hcGd04hk84IHU8gZonogq/WDT8eTpVfunng4/ojYRNRl6unN4g\nYvNHropHEN8gYPwTAgMBAAGjODA2MAwGA1UdEwEB/wQCMAAwJgYDVR0RBB8wHYIb\ncGF5bWVudHMucXNhZmUtZGVtby5leGFtcGxlMAoGCCqGSM49BAMDA2gAMGUCMQCS\nsqf+BBj9++v977v+6nMZz8o9WttT7gRPLlFmBe6T+OzVhbY1KRPPdYFS7zzTS14C\nMHN9EVryx54UgSPQgtbBeN3nh5S8MpenS+WkcfzOXFNnzwXhJgAZlrt3h7Eut9AD\nIw==\n-----END CERTIFICATE-----\n",
+              "CertificateChain": "-----BEGIN CERTIFICATE-----\nMIIB2TCCAWCgAwIBAgICEAAwCgYIKoZIzj0EAwMwTTELMAkGA1UEBhMCVVMxGDAW\nBgNVBAoMD1FTYWZlIERlbW8gQ29ycDEkMCIGA1UEAwwbUVNhZmUgRGVtbyBJbnRl\ncm5hbCBSb290IENBMB4XDTI0MDEwMTAwMDAwMFoXDTM0MDEwMTAwMDAwMFowTTEL\nMAkGA1UEBhMCVVMxGDAWBgNVBAoMD1FTYWZlIERlbW8gQ29ycDEkMCIGA1UEAwwb\nUVNhZmUgRGVtbyBJbnRlcm5hbCBSb290IENBMHYwEAYHKoZIzj0CAQYFK4EEACID\nYgAEDbB439Nl1ri7FnHvapB+uObmfl03Q7q2N6RmIhsVbjXGka/9ukmBkw4JdGXK\nZzW6cFHyDxKs0xi30B0US2jIcplTTIhaeGTfUrJHEvB7ztCy8H4F5boyv655rgE+\nHiNJoxMwETAPBgNVHRMBAf8EBTADAQH/MAoGCCqGSM49BAMDA2cAMGQCMHFMchBi\nNuBypN2u2A2dTBDPfhHQnmHK5MSTI2LntU2VjD3Z/RvxqmtjuqO985ncAAIwDIwA\n5SXPeLVLnVlho3p3rc4h3zmaG0HWCY313FiAmodvycdQYzqlcHOdw2lP+Axt\n-----END CERTIFICATE-----\n"
+            }
+          }
+        }
+      }
+    }
+  }
+}

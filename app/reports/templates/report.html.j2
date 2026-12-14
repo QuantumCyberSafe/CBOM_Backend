@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="{{ tool_name }} {{ tool_version }}">
+<title>CBOM Security Report — {{ summary.scan.name or summary.scan.scan_id }}</title>
+<style>
+.viz-root{color-scheme:light;
+ --surface-0:#f6f7f9;--surface-1:#ffffff;--surface-2:#f0f2f5;--border:#dfe3e8;--grid:#e8ebef;
+ --text-primary:#191919;--text-secondary:#666666;--accent:#1757ac;
+ --series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--series-4:#f2a600;--series-5:#ee7fac;
+ --sev-critical:#dc3c3d;--sev-high:#f18a59;--sev-medium:#fbb315;--sev-low:#84b9f3;--sev-informational:#b6d5f8;--sev-unknown:#bdbdbd;
+ --neutral:#9e9e9e}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;
+ --surface-0:#111111;--surface-1:#191919;--surface-2:#222222;--border:#333333;--grid:#2a2a2a;
+ --text-primary:#efefef;--text-secondary:#9c9c9c;--accent:#6aabf1;
+ --series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--series-4:#d28e05;--series-5:#e24d8b;
+ --sev-low:#338ced;--sev-informational:#1b64be;--sev-unknown:#5a5a5a}}
+:root[data-theme="dark"] .viz-root{color-scheme:dark;
+ --surface-0:#111111;--surface-1:#191919;--surface-2:#222222;--border:#333333;--grid:#2a2a2a;
+ --text-primary:#efefef;--text-secondary:#9c9c9c;--accent:#6aabf1;
+ --series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--series-4:#d28e05;--series-5:#e24d8b;
+ --sev-low:#338ced;--sev-informational:#1b64be;--sev-unknown:#5a5a5a}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.viz-root{background:var(--surface-0);color:var(--text-primary);min-height:100vh}
+header.top{background:var(--surface-1);border-bottom:1px solid var(--border);padding:16px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header.top h1{font-size:20px;margin:0}
+.muted{color:var(--text-secondary)}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--surface-1);border-bottom:1px solid var(--border);padding:8px 24px;display:flex;gap:16px;flex-wrap:wrap;font-size:13px}
+nav.toc a{color:var(--accent);text-decoration:none}
+main{max-width:1400px;margin:0 auto;padding:16px 24px 48px}
+section{background:var(--surface-1);border:1px solid var(--border);border-radius:8px;padding:16px 20px;margin:16px 0}
+section h2{font-size:17px;margin:0 0 12px}
+section h3{font-size:14px;margin:16px 0 8px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:12px}
+.tile{background:var(--surface-2);border-radius:6px;padding:10px 12px}
+.tile .v{font-size:22px;font-weight:600}
+.tile .l{font-size:12px;color:var(--text-secondary)}
+.banner{border-left:4px solid var(--sev-medium);background:var(--surface-2);padding:10px 12px;border-radius:4px;margin:12px 0}
+.banner.ok{border-color:var(--series-3)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px}
+.chart h3{margin-top:0}
+.bars{display:flex;flex-direction:column;gap:2px}
+.bar-row{display:grid;grid-template-columns:minmax(90px,38%) 1fr 48px;align-items:center;gap:8px;font-size:12px;padding:2px 0;border-radius:4px}
+.bar-row:hover{background:var(--surface-2)}
+.bar-row .lab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-track{height:14px;position:relative}
+.bar-fill{height:100%;border-radius:0 4px 4px 0;background:var(--series-1);min-width:2px}
+.bar-row .num{text-align:right;font-variant-numeric:tabular-nums}
+.stack{display:flex;height:22px;gap:2px;margin:8px 0}
+.stack div{height:100%}
+.stack div:first-child{border-radius:4px 0 0 4px}.stack div:last-child{border-radius:0 4px 4px 0}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.sev{display:inline-flex;align-items:center;gap:4px;font-weight:600;font-size:12px;white-space:nowrap}
+.sev::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--grid);vertical-align:top}
+th{background:var(--surface-2);position:sticky;top:0;cursor:pointer;user-select:none;white-space:nowrap}
+th[aria-sort="ascending"]::after{content:" ▲"}th[aria-sort="descending"]::after{content:" ▼"}
+tbody tr.f:hover{background:var(--surface-2);cursor:pointer}
+tbody tr.sel{outline:2px solid var(--accent)}
+.tablewrap{max-height:560px;overflow:auto;border:1px solid var(--border);border-radius:6px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.filters input,.filters select,button{font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface-1);color:var(--text-primary)}
+button{cursor:pointer}
+.detail dl{display:grid;grid-template-columns:180px 1fr;gap:6px 12px;margin:0}
+.detail dt{color:var(--text-secondary)}
+.detail dd{margin:0;word-break:break-word}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--surface-2);padding:8px;border-radius:4px;margin:0;font-size:12px}
+.tip{position:fixed;pointer-events:none;background:var(--surface-1);color:var(--text-primary);border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.18);padding:6px 8px;border-radius:6px;font-size:12px;display:none;z-index:20}
+details summary{cursor:pointer;color:var(--accent);font-size:12px;margin-top:6px}
+footer{font-size:12px;color:var(--text-secondary);text-align:center;padding:16px}
+@media (max-width:640px){main{padding:8px}.detail dl{grid-template-columns:1fr}.bar-row{grid-template-columns:96px minmax(0,1fr) 36px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tiles>*,.grid2>*,section,main{min-width:0}.tablewrap{max-width:100%}header,h1,.sub,dd,.tile .v{overflow-wrap:anywhere}td{overflow-wrap:break-word}#ftable,#atable{min-width:880px}
+@media print{nav.toc,.filters,#themeBtn{display:none}.tablewrap{max-height:none;overflow:visible}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="viz-root" id="root">
+<header class="top">
+ <div><h1>Cryptographic Bill of Materials — Security Report</h1>
+ <div class="muted">Scan {{ summary.scan.scan_id }}{% if summary.scan.name %} · {{ summary.scan.name }}{% endif %} · status <strong>{{ summary.scan.status }}</strong></div></div>
+ <div><button id="themeBtn" type="button" aria-label="Toggle light or dark theme">Toggle theme</button></div>
+</header>
+<nav class="toc" aria-label="Report sections">
+ <a href="#exec">A. Executive summary</a><a href="#dash">B. Dashboard</a><a href="#findings">C. Findings</a>
+ <a href="#detail">D. Finding details</a><a href="#inventory">E. Asset inventory</a><a href="#pq">F. Post-quantum readiness</a>
+ <a href="#coverage">G. Coverage &amp; limitations</a>
+</nav>
+<main>
+
+<section id="exec"><h2>A. Executive summary</h2>
+{% set s = summary %}{% set sev = s.totals.findings_by_severity %}
+{% if s.zero_findings_explanation %}<div class="banner {% if 'incomplete' not in s.zero_findings_explanation %}ok{% endif %}">{{ s.zero_findings_explanation }}</div>{% endif %}
+{% if s.scan.status in ('partial','failed','cancelled') %}<div class="banner">The scan finished with status <strong>{{ s.scan.status }}</strong>. Results are incomplete; resources that were not inspected are listed in section G and must not be treated as secure.</div>{% endif %}
+<div class="tiles">
+ <div class="tile"><div class="v">{{ s.totals.assets }}</div><div class="l">Cryptographic assets</div></div>
+ <div class="tile"><div class="v">{{ s.totals.findings }}</div><div class="l">Findings</div></div>
+ {% for k in ['critical','high','medium','low','informational','unknown'] %}
+ <div class="tile"><div class="v">{{ sev[k] }}</div><div class="l"><span class="sev" style="--c:var(--sev-{{k}})">{{ k|capitalize }}</span></div></div>
+ {% endfor %}
+ <div class="tile"><div class="v">{{ s.algorithms.detected_count }}</div><div class="l">Algorithms detected</div></div>
+ <div class="tile"><div class="v">{{ s.algorithms.quantum_vulnerable|length }}</div><div class="l">Quantum-vulnerable algorithms</div></div>
+ <div class="tile"><div class="v">{{ s.algorithms.post_quantum|length }}</div><div class="l">Post-quantum algorithms</div></div>
+ <div class="tile"><div class="v">{% if s.pq_readiness.status == 'assessed' and s.pq_readiness.pq_migration_readiness_pct is not none %}{{ s.pq_readiness.pq_migration_readiness_pct }}%{% else %}{{ s.pq_readiness.label or 'Not assessed' }}{% endif %}</div><div class="l">PQ migration readiness</div></div>
+ <div class="tile"><div class="v">{{ pct(s.pq_readiness.discovery_coverage_pct) }}</div><div class="l">Discovery coverage</div></div>
+ <div class="tile"><div class="v">{{ pct(s.pq_readiness.classification_coverage_pct) }}</div><div class="l">Classification coverage</div></div>
+ <div class="tile"><div class="v" style="font-size:15px">{{ fmt_dt(s.scan.started_at) }}</div><div class="l">Scan date (UTC)</div></div>
+ <div class="tile"><div class="v">{{ duration(s.scan.duration_seconds) }}</div><div class="l">Scan duration</div></div>
+ <div class="tile"><div class="v">{{ s.coverage.providers_succeeded|length }}/{{ s.coverage.provider_runs|length }}</div><div class="l">Providers fully scanned</div></div>
+ <div class="tile"><div class="v">{{ s.totals.collection_errors }}</div><div class="l">Collection errors</div></div>
+</div>
+</section>
+
+<section id="dash"><h2>B. Security findings dashboard</h2>
+<div class="grid2">
+ <div class="chart"><h3>Findings by severity</h3><div class="bars" data-chart="severity"></div></div>
+ <div class="chart"><h3>Findings by provider</h3><div class="bars" data-chart="provider"></div></div>
+ <div class="chart"><h3>Findings by layer</h3><div class="bars" data-chart="layer"></div></div>
+ <div class="chart"><h3>Findings by category</h3><div class="bars" data-chart="category"></div></div>
+ <div class="chart"><h3>Findings by attack / threat scenario</h3><div class="bars" data-chart="attack"></div></div>
+ <div class="chart"><h3>Cryptographic assets by type</h3><div class="bars" data-chart="assettype"></div></div>
+ <div class="chart"><h3>Resource assessment coverage</h3><div class="bars" data-chart="coverage"></div></div>
+</div>
+<details><summary>View dashboard data as a table</summary><div id="dashTables"></div></details>
+</section>
+
+<section id="findings"><h2>C. Detailed findings</h2>
+<div class="filters" role="search">
+ <input id="q" type="search" placeholder="Search findings…" aria-label="Search findings">
+ <select id="fSev" aria-label="Filter by severity"><option value="">All severities</option></select>
+ <select id="fStatus" aria-label="Filter by status"><option value="">All statuses</option></select>
+ <select id="fLayer" aria-label="Filter by layer"><option value="">All layers</option></select>
+ <select id="fProvider" aria-label="Filter by provider"><option value="">All providers</option></select>
+ <select id="fCat" aria-label="Filter by category"><option value="">All categories</option></select>
+ <span class="muted" id="count" aria-live="polite"></span>
+</div>
+<div class="tablewrap"><table id="ftable"><thead><tr>
+ <th data-k="finding_id">Finding ID</th><th data-k="finding_name">Finding name</th><th data-k="attack_name">Attack name</th>
+ <th data-k="affected_layer">Layer</th><th data-k="_loc">Location</th><th data-k="_asset">Affected asset</th>
+ <th data-k="_sevrank" aria-sort="descending">Severity</th><th data-k="status">Status</th></tr></thead><tbody></tbody></table></div>
+{% if not findings %}<p class="muted">No findings. {{ summary.zero_findings_explanation or '' }}</p>{% endif %}
+</section>
+
+<section id="detail" class="detail"><h2>D. Finding details</h2>
+<div id="detailBody" class="muted">Select a finding in the table to view its details.</div>
+</section>
+
+<section id="inventory"><h2>E. Cryptographic asset inventory</h2>
+<div class="filters"><input id="aq" type="search" placeholder="Search assets…" aria-label="Search assets">
+<select id="aType" aria-label="Filter by asset type"><option value="">All types</option></select>
+<select id="aQ" aria-label="Filter by quantum classification"><option value="">All quantum classifications</option></select>
+<span class="muted" id="acount"></span></div>
+<div class="tablewrap"><table id="atable"><thead><tr>
+ <th data-k="asset_name">Asset name</th><th data-k="asset_type">Type</th><th data-k="algorithm">Algorithm</th>
+ <th data-k="key_size">Key size</th><th data-k="cryptographic_purpose">Purpose</th><th data-k="_loc">Location</th>
+ <th data-k="source_collector">Collector</th><th data-k="quantum_classification">Quantum classification</th>
+ <th data-k="evidence_status">Evidence</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="pq"><h2>F. Post-quantum readiness</h2>
+{% set o = pq.overall %}{% set at = pq.assets %}
+<div class="banner {% if o.status == 'assessed' %}ok{% endif %}"><strong>Overall assessment: {{ o.label }}</strong>
+{% if o.status == 'assessed' %} — PQ migration readiness {{ pct(o.pq_migration_readiness_pct) }} of public-key usages; {{ pct(o.quantum_resistant_share_pct) }} of classified assets are not exposed to Shor's algorithm.{% endif %}
+{% for r in o.reasons %}<div class="muted">{{ r }}</div>{% endfor %}</div>
+<div class="tiles">
+ <div class="tile"><div class="v">{{ at.confirmed_post_quantum }}</div><div class="l">Confirmed post-quantum</div></div>
+ <div class="tile"><div class="v">{{ at.known_classical }}</div><div class="l">Classical (not Shor-vulnerable)</div></div>
+ <div class="tile"><div class="v">{{ at.known_quantum_vulnerable }}</div><div class="l">Quantum-vulnerable</div></div>
+ <div class="tile"><div class="v">{{ at.unknown_classification }}</div><div class="l">Unknown classification</div></div>
+ <div class="tile"><div class="v">{{ at.not_assessed_assets }}</div><div class="l">Not assessed</div></div>
+ <div class="tile"><div class="v">{{ pct(pq.discovery_coverage.coverage_pct) }}</div><div class="l">Discovery coverage</div></div>
+ <div class="tile"><div class="v">{{ pct(o.classification_coverage_pct) }}</div><div class="l">Classification coverage</div></div>
+ <div class="tile"><div class="v">{{ pq.out_of_scope_assets }}</div><div class="l">Out of PQ scope (containers, libraries, metadata)</div></div>
+</div>
+<h3>Quantum classification of in-scope assets ({{ at.in_scope_assets }})</h3>
+<div class="stack" id="pqStack" role="img" aria-label="Stacked bar of quantum classification counts"></div>
+<div class="legend" id="pqLegend"></div>
+{% if pq.top_quantum_vulnerable_algorithms %}<h3>Most frequent quantum-vulnerable algorithms</h3>
+<div class="tablewrap"><table><thead><tr><th>Algorithm</th><th>Assets</th></tr></thead><tbody>
+{% for r in pq.top_quantum_vulnerable_algorithms %}<tr><td>{{ r.algorithm }}</td><td>{{ r.count }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+{% if pq.by_layer %}<h3>By layer</h3><div class="tablewrap"><table><thead><tr><th>Layer</th><th>In-scope assets</th><th>Classification coverage</th><th>PQ readiness</th><th>Result</th></tr></thead><tbody>
+{% for k, b in pq.by_layer.items() %}<tr><td>{{ k }}</td><td>{{ b.in_scope_assets }}</td><td>{{ pct(b.classification_coverage_pct) }}</td><td>{{ pct(b.pq_migration_readiness_pct) }}</td><td>{{ b.label }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+<p class="muted">Formulas ({{ pq.formula_version }}): discovery coverage = (inspected + partial) / (inspected + partial + inaccessible) resources; classification coverage = classified in-scope assets / in-scope assets; PQ migration readiness = post-quantum / (post-quantum + quantum-vulnerable). Readiness is shown only when discovery and classification coverage are at least {{ pq.thresholds.min_discovery_coverage_pct }}% / {{ pq.thresholds.min_classification_coverage_pct }}%. Quantum-vulnerable does not mean currently broken.</p>
+</section>
+
+<section id="coverage"><h2>G. Scan coverage and limitations</h2>
+<h3>Providers</h3>
+<div class="tablewrap"><table><thead><tr><th>Provider</th><th>Status</th><th>Discovered</th><th>Inspected</th><th>Partial</th><th>Inaccessible</th><th>Unsupported</th><th>Assets</th><th>Message</th></tr></thead><tbody>
+{% for p in summary.coverage.provider_runs %}<tr><td>{{ p.label or p.provider }}</td><td>{{ p.status }}</td><td>{{ p.resources_discovered }}</td><td>{{ p.resources_inspected }}</td><td>{{ p.resources_partial }}</td><td>{{ p.resources_inaccessible }}</td><td>{{ p.resources_unsupported }}</td><td>{{ p.assets_found }}</td><td>{{ p.message or '' }}</td></tr>
+{% else %}<tr><td colspan="9" class="muted">No providers were run.</td></tr>{% endfor %}</tbody></table></div>
+<h3>Resources not fully assessed ({{ unassessed|length }})</h3>
+{% if unassessed %}<div class="tablewrap" style="max-height:300px"><table><thead><tr><th>Provider</th><th>Type</th><th>Resource</th><th>Status</th><th>Detail</th></tr></thead><tbody>
+{% for r in unassessed %}<tr><td>{{ r.provider }}</td><td>{{ r.resource_type }}</td><td>{{ r.name or r.resource_id }}</td><td>{{ r.status }}</td><td>{{ r.detail or '' }}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}<p class="muted">All discovered resources were inspected.</p>{% endif %}
+<h3>Collection errors ({{ errors|length }})</h3>
+{% if errors %}<div class="tablewrap" style="max-height:300px"><table><thead><tr><th>Provider</th><th>Operation</th><th>Type</th><th>Resource</th><th>Message</th></tr></thead><tbody>
+{% for e in errors %}<tr><td>{{ e.provider }}</td><td>{{ e.operation }}</td><td>{{ e.error_type }}</td><td>{{ e.resource_id or '' }}</td><td>{{ e.message }}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}<p class="muted">No collection errors.</p>{% endif %}
+<h3>Known limitations</h3>
+<ul>{% for l in summary.limitations %}<li>{{ l }}</li>{% else %}<li class="muted">None reported.</li>{% endfor %}
+<li>Findings are based on read-only observation, configuration declarations and static analysis; no attack was executed against any system.</li></ul>
+{% if summary.cbom %}<p class="muted">CycloneDX 1.6 CBOM validation: <strong>{{ 'valid' if summary.cbom.valid else 'invalid' }}</strong>{% if summary.cbom.validator %} ({{ summary.cbom.validator }}){% endif %}.</p>{% endif %}
+</section>
+</main>
+<footer>Generated {{ fmt_dt(summary.generated_at) }} UTC by {{ tool_name }} {{ tool_version }}. Read-only assessment. Confidential — prepared for {{ organization or 'the scanned organisation' }}.</footer>
+<div class="tip" id="tip" role="tooltip"></div>
+</div>
+<script id="data" type="application/json">{{ payload|tojson }}</script>
+<script>
+(function(){
+"use strict";
+var D=JSON.parse(document.getElementById("data").textContent);
+var F=D.findings,A=D.assets,S=D.summary;
+var SEV=["critical","high","medium","low","informational","unknown"];
+var SEVRANK={critical:5,high:4,medium:3,low:2,informational:1,unknown:0};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function loc(l){if(!l)return"";var keys=["account","subscription","project","region","resource_group","vault","key_ring","database","schema","table","account_parameter","repository","file_path","line_number","host","ip_address","port","endpoint","cluster","namespace","kubernetes_resource","service","resource_name","resource"];var out=[];keys.forEach(function(k){if(l[k]!=null&&l[k]!=="")out.push(k+"="+l[k]);});return out.join(", ");}
+F.forEach(function(f){f._loc=loc(f.location);f._asset=(f.affected_asset&&(f.affected_asset.asset_name||f.affected_asset.asset_id))||"";f._sevrank=SEVRANK[f.severity];});
+A.forEach(function(a){a._loc=loc(a.location);});
+var root=document.documentElement;
+document.getElementById("themeBtn").onclick=function(){var dark=root.getAttribute("data-theme")==="dark"||(!root.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme: dark)").matches);root.setAttribute("data-theme",dark?"light":"dark");};
+var tip=document.getElementById("tip");
+function showTip(e,html){tip.innerHTML=html;tip.style.display="block";var x=e.clientX+14,y=e.clientY+14;var r=tip.getBoundingClientRect();if(x+r.width>innerWidth-8)x=e.clientX-r.width-14;if(y+r.height>innerHeight-8)y=e.clientY-r.height-14;tip.style.left=x+"px";tip.style.top=y+"px";}
+function hideTip(){tip.style.display="none";}
+function bars(el,rows,colorFn,total){
+ if(!rows.length){el.innerHTML='<div class="muted">No data</div>';return;}
+ var max=Math.max.apply(null,rows.map(function(r){return r[1];}))||1;
+ el.innerHTML=rows.map(function(r){var w=Math.max(0.5,100*r[1]/max);var c=colorFn?colorFn(r[0]):"var(--series-1)";
+  return '<div class="bar-row" tabindex="0" data-l="'+esc(r[0])+'" data-v="'+r[1]+'"><span class="lab" title="'+esc(r[0])+'">'+esc(r[0])+'</span><span class="bar-track"><span class="bar-fill" style="display:block;width:'+w+'%;background:'+c+'"></span></span><span class="num">'+r[1]+'</span></div>';}).join("");
+ el.querySelectorAll(".bar-row").forEach(function(row){row.addEventListener("mousemove",function(e){var v=+row.dataset.v;showTip(e,"<strong>"+esc(row.dataset.l)+"</strong><br>"+v+(total?" ("+(100*v/total).toFixed(1)+"%)":""));});row.addEventListener("mouseleave",hideTip);});
+}
+function entries(o){return Object.keys(o||{}).map(function(k){return[k,o[k]];}).sort(function(a,b){return b[1]-a[1];});}
+var dist=S.distribution,nF=F.length;
+var charts={
+ severity:[SEV.map(function(k){return[k,S.totals.findings_by_severity[k]||0];}),function(k){return"var(--sev-"+k+")";},nF],
+ provider:[entries(dist.findings_by_provider),null,nF],layer:[entries(dist.findings_by_layer),null,nF],
+ category:[entries(dist.findings_by_category),null,nF],attack:[entries(dist.findings_by_attack).slice(0,12),null,nF],
+ assettype:[entries(dist.assets_by_type),null,A.length],
+ coverage:[["inspected","partial","inaccessible","unsupported","skipped"].map(function(k){return[k,S.coverage.resources[k]||0];}),null,null]
+};
+var tables="";
+Object.keys(charts).forEach(function(k){var c=charts[k];var el=document.querySelector('[data-chart="'+k+'"]');bars(el,c[0],c[1],c[2]);
+ tables+='<h3>'+esc(el.parentNode.querySelector("h3").textContent)+'</h3><table><thead><tr><th>Item</th><th>Count</th></tr></thead><tbody>'+c[0].map(function(r){return"<tr><td>"+esc(r[0])+"</td><td>"+r[1]+"</td></tr>";}).join("")+"</tbody></table>";});
+document.getElementById("dashTables").innerHTML=tables;
+// PQ stacked bar
+var qc=D.pq.overall.counts||{},qkeys=[["post_quantum","Post-quantum","var(--series-3)"],["classical","Classical","var(--series-1)"],["quantum_vulnerable","Quantum-vulnerable","var(--series-2)"],["unknown","Unknown","var(--series-4)"],["not_assessed","Not assessed","var(--neutral)"]];
+var qt=qkeys.reduce(function(s,k){return s+(qc[k[0]]||0);},0),st=document.getElementById("pqStack");
+if(qt){st.innerHTML=qkeys.filter(function(k){return qc[k[0]];}).map(function(k){return'<div data-l="'+k[1]+'" data-v="'+qc[k[0]]+'" style="flex:'+qc[k[0]]+';background:'+k[2]+'"></div>';}).join("");
+ st.querySelectorAll("div").forEach(function(d){d.addEventListener("mousemove",function(e){showTip(e,"<strong>"+d.dataset.l+"</strong><br>"+d.dataset.v+" ("+(100*d.dataset.v/qt).toFixed(1)+"%)");});d.addEventListener("mouseleave",hideTip);});}
+else st.outerHTML='<div class="muted">No in-scope assets.</div>';
+document.getElementById("pqLegend").innerHTML=qkeys.map(function(k){return'<span><i style="background:'+k[2]+'"></i>'+k[1]+": "+(qc[k[0]]||0)+"</span>";}).join("");
+// generic sortable/filterable table
+function setupTable(tableId,rows,renderRow,filters,countEl,defaultKey,defaultDir){
+ var t=document.getElementById(tableId),tb=t.querySelector("tbody"),key=defaultKey,dir=defaultDir;
+ function draw(){var vis=rows.filter(function(r){return filters.every(function(f){return f(r);});});
+  vis.sort(function(a,b){var x=a[key],y=b[key];if(x==null)x="";if(y==null)y="";if(typeof x==="number"&&typeof y==="number")return dir*(x-y);return dir*String(x).localeCompare(String(y),undefined,{numeric:true});});
+  tb.innerHTML=vis.map(renderRow).join("");document.getElementById(countEl).textContent=vis.length+" of "+rows.length;return vis;}
+ t.querySelectorAll("th").forEach(function(th){th.addEventListener("click",function(){var k=th.dataset.k;dir=(k===key)?-dir:1;key=k;t.querySelectorAll("th").forEach(function(h){h.removeAttribute("aria-sort");});th.setAttribute("aria-sort",dir>0?"ascending":"descending");draw();});});
+ return draw;}
+function fillSelect(id,vals){var s=document.getElementById(id);Array.from(new Set(vals)).filter(Boolean).sort().forEach(function(v){var o=document.createElement("option");o.value=v;o.textContent=v;s.appendChild(o);});}
+fillSelect("fSev",SEV.filter(function(k){return F.some(function(f){return f.severity===k;});}));
+fillSelect("fStatus",F.map(function(f){return f.status;}));fillSelect("fLayer",F.map(function(f){return f.affected_layer;}));
+fillSelect("fProvider",F.map(function(f){return f.provider;}));fillSelect("fCat",F.map(function(f){return f.category;}));
+function val(id){return document.getElementById(id).value;}
+var fFilters=[function(f){var q=val("q").toLowerCase();return!q||[f.finding_id,f.finding_name,f.attack_name,f._loc,f._asset,f.description].join(" ").toLowerCase().indexOf(q)>=0;},
+ function(f){return!val("fSev")||f.severity===val("fSev");},function(f){return!val("fStatus")||f.status===val("fStatus");},
+ function(f){return!val("fLayer")||f.affected_layer===val("fLayer");},function(f){return!val("fProvider")||f.provider===val("fProvider");},
+ function(f){return!val("fCat")||f.category===val("fCat");}];
+var drawF=setupTable("ftable",F,function(f){return'<tr class="f" tabindex="0" data-id="'+esc(f.finding_id)+'"><td>'+esc(f.finding_id)+"</td><td>"+esc(f.finding_name)+"</td><td>"+esc(f.attack_name)+"</td><td>"+esc(f.affected_layer)+"</td><td>"+esc(f._loc)+"</td><td>"+esc(f._asset)+'</td><td><span class="sev" style="--c:var(--sev-'+esc(f.severity)+')">'+esc(f.severity)+"</span></td><td>"+esc(f.status)+"</td></tr>";},fFilters,"count","_sevrank",-1);
+["q","fSev","fStatus","fLayer","fProvider","fCat"].forEach(function(id){document.getElementById(id).addEventListener("input",drawF);});
+drawF();
+function kv(o){return"<pre>"+esc(typeof o==="string"?o:JSON.stringify(o,null,2))+"</pre>";}
+function detail(id){var f=F.find(function(x){return x.finding_id===id;});if(!f)return;
+ document.querySelectorAll("#ftable tr.sel").forEach(function(r){r.classList.remove("sel");});var tr=document.querySelector('#ftable tr[data-id="'+id+'"]');if(tr)tr.classList.add("sel");
+ var ev=f.evidence||{},a=f.affected_asset||{};
+ var refs=(f.references||[]).map(function(r){return r.url?'<li><a href="'+esc(r.url)+'" rel="noopener noreferrer" target="_blank">'+esc(r.title)+"</a></li>":"<li>"+esc(r.title)+"</li>";}).join("");
+ var loc2={};Object.keys(f.location||{}).forEach(function(k){if(f.location[k]!=null)loc2[k]=f.location[k];});
+ document.getElementById("detailBody").className="";
+ document.getElementById("detailBody").innerHTML="<h3>"+esc(f.finding_name)+'</h3><dl><dt>Finding ID</dt><dd>'+esc(f.finding_id)+"</dd><dt>Category</dt><dd>"+esc(f.category)+"</dd><dt>Attack name</dt><dd>"+esc(f.attack_name)+"</dd><dt>Threat scenario</dt><dd>"+esc(f.threat_scenario)+"</dd><dt>Description</dt><dd>"+esc(f.description)+'</dd><dt>Severity</dt><dd><span class="sev" style="--c:var(--sev-'+esc(f.severity)+')">'+esc(f.severity)+"</span></dd><dt>Status</dt><dd>"+esc(f.status)+"</dd><dt>Affected layer</dt><dd>"+esc(f.affected_layer)+" ("+esc(f.provider)+")</dd><dt>Exact location</dt><dd>"+kv(loc2)+"</dd><dt>Affected asset</dt><dd>"+kv(a)+"</dd><dt>Evidence</dt><dd>"+kv({collector:ev.collector_name,source:ev.source,observed_value:ev.observed_value,expected_value:ev.expected_value,collection_time:ev.collection_time,related_resource:ev.related_resource,collection_status:ev.collection_status,evidence_id:ev.evidence_id})+"</dd><dt>Evidence confidence</dt><dd>"+esc(ev.confidence)+"</dd><dt>Security impact</dt><dd>"+esc(f.security_impact)+"</dd><dt>Recommendation</dt><dd>"+esc(f.recommendation)+"</dd><dt>CWE</dt><dd>"+esc((f.cwe||[]).join(", "))+"</dd><dt>References</dt><dd><ul>"+(refs||"<li>None</li>")+"</ul></dd></dl>";
+}
+document.querySelector("#ftable tbody").addEventListener("click",function(e){var tr=e.target.closest("tr");if(tr){detail(tr.dataset.id);document.getElementById("detail").scrollIntoView({behavior:"smooth"});}});
+document.querySelector("#ftable tbody").addEventListener("keydown",function(e){if(e.key==="Enter"){var tr=e.target.closest("tr");if(tr){detail(tr.dataset.id);document.getElementById("detail").scrollIntoView();}}});
+fillSelect("aType",A.map(function(a){return a.asset_type;}));fillSelect("aQ",A.map(function(a){return a.quantum_classification;}));
+var aFilters=[function(a){var q=val("aq").toLowerCase();return!q||[a.asset_name,a.algorithm,a._loc,a.source_collector].join(" ").toLowerCase().indexOf(q)>=0;},function(a){return!val("aType")||a.asset_type===val("aType");},function(a){return!val("aQ")||a.quantum_classification===val("aQ");}];
+var drawA=setupTable("atable",A,function(a){return"<tr><td>"+esc(a.asset_name)+"</td><td>"+esc(a.asset_type)+"</td><td>"+esc(a.algorithm)+"</td><td>"+esc(a.key_size)+"</td><td>"+esc(a.cryptographic_purpose)+"</td><td>"+esc(a._loc)+"</td><td>"+esc(a.source_collector)+"</td><td>"+esc(a.quantum_classification)+"</td><td>"+esc(a.evidence_status)+"</td></tr>";},aFilters,"acount","asset_name",1);
+["aq","aType","aQ"].forEach(function(id){document.getElementById(id).addEventListener("input",drawA);});drawA();
+})();
+</script>
+</body>
+</html>

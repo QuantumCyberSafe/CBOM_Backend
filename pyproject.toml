@@ -1,0 +1,26 @@
+[project]
+name = "quantumcybersafe-cbom"
+version = "1.0.0"
+description = "QuantumCyberSafe CBOM Platform - read-only cryptographic inventory, findings and post-quantum readiness backend"
+requires-python = ">=3.11"
+license = { text = "Proprietary - see LICENSE" }
+readme = "README.md"
+# Runtime dependencies are pinned in requirements.txt / requirements-providers.txt.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+  "live: tests that contact real cloud providers / services (skipped unless QSAFE_LIVE_TESTS=1)",
+]
+filterwarnings = [
+  "ignore::DeprecationWarning:starlette.*",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.coverage.run]
+source = ["app"]
+omit = ["app/workers/celery_app.py"]

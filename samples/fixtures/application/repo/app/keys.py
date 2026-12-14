@@ -1,0 +1,4 @@
+"""A developer once pasted a key here (fake, truncated body)."""
+DEV_PRIVATE_KEY = """-----BEGIN RSA PRIVATE KEY-----
+FAKEFIXTUREKEYMATERIALDONOTUSEFAKEFIXTUREKEYMATERIALDONOTUSE
+-----END RSA PRIVATE KEY-----"""

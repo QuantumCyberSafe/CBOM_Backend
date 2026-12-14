@@ -1,0 +1,19 @@
+# Core API / worker runtime (versions verified in this project's .venv)
+fastapi~=0.166.0
+uvicorn[standard]~=0.56.0
+pydantic[email]~=2.14.4
+email-validator~=2.4.0
+pydantic-settings~=2.16.4
+python-multipart~=0.0.34
+SQLAlchemy~=2.1.10
+alembic~=1.20.1
+psycopg[binary]~=3.3.10
+celery[redis]~=5.7.0
+redis~=8.2.0
+httpx~=0.29.0
+Jinja2~=3.1.6
+cryptography~=51.0.1
+cyclonedx-python-lib[json-validation]~=11.14.0
+jsonschema~=4.26.0
+PyJWT~=2.15.1
+PyYAML~=6.0.4

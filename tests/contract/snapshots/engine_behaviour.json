@@ -1,0 +1,534 @@
+{
+ "algorithms": {
+  "3DES|None|None": {
+   "classical_bits": 112,
+   "classical_status": "deprecated",
+   "family": "3DES",
+   "name": "3DES",
+   "nist_quantum_level": null,
+   "primitive": "block-cipher",
+   "quantum": "classical",
+   "recognized": true
+  },
+  "AES-128-ECB|None|None": {
+   "classical_bits": 128,
+   "classical_status": "weak",
+   "family": "AES",
+   "name": "AES-128-ECB",
+   "nist_quantum_level": 1,
+   "primitive": "block-cipher",
+   "quantum": "classical",
+   "recognized": true
+  },
+  "AES-128-GCM|None|None": {
+   "classical_bits": 128,
+   "classical_status": "recommended",
+   "family": "AES",
+   "name": "AES-128-GCM",
+   "nist_quantum_level": 1,
+   "primitive": "ae",
+   "quantum": "classical",
+   "recognized": true
+  },
+  "AES-256-CBC|None|None": {
+   "classical_bits": 256,
+   "classical_status": "acceptable",
+   "family": "AES",
+   "name": "AES-256-CBC",
+   "nist_quantum_level": 5,
+   "primitive": "block-cipher",
+   "quantum": "classical",
+   "recognized": true
+  },
+  "AES-256-GCM|None|None": {
+   "classical_bits": 256,
+   "classical_status": "recommended",
+   "family": "AES",
+   "name": "AES-256-GCM",
+   "nist_quantum_level": 5,
+   "primitive": "ae",
+   "quantum": "classical",
+   "recognized": true
+  },
+  "Blowfish|None|None": {
+   "classical_bits": null,
+   "classical_status": "deprecated",
+   "family": "Blowfish",
+   "name": "Blowfish",
+   "nist_quantum_level": null,
+   "primitive": "block-cipher",
+   "quantum": "classical",
+   "recognized": true
+  },
+  "ChaCha20-Poly1305|None|None": {
+   "classical_bits": 256,
+   "classical_status": "recommended",
+   "family": "ChaCha20",
+   "name": "ChaCha20-Poly1305",
+   "nist_quantum_level": 5,
+   "primitive": "ae",
+   "quantum": "classical",
+   "recognized": true
+  },
+  "DES|None|None": {
+   "classical_bits": 56,
+   "classical_status": "broken",
+   "family": "DES",
+   "name": "DES",
+   "nist_quantum_level": null,
+   "primitive": "block-cipher",
+   "quantum": "classical",
+   "recognized": true
+  },
+  "DH|1024|None": {
+   "classical_bits": 80,
+   "classical_status": "weak",
+   "family": "DH",
+   "name": "FFDH-1024",
+   "nist_quantum_level": 0,
+   "primitive": "key-agree",
+   "quantum": "quantum_vulnerable",
+   "recognized": true
+  },
+  "DH|2048|None": {
+   "classical_bits": 112,
+   "classical_status": "acceptable",
+   "family": "DH",
+   "name": "FFDH-2048",
+   "nist_quantum_level": 0,
+   "primitive": "key-agree",
+   "quantum": "quantum_vulnerable",
+   "recognized": true
+  },
+  "DSA|2048|None": {
+   "classical_bits": 112,
+   "classical_status": "deprecated",
+   "family": "DSA",
+   "name": "DSA-2048",
+   "nist_quantum_level": 0,
+   "primitive": "signature",
+   "quantum": "quantum_vulnerable",
+   "recognized": true
+  },
+  "ECDH|None|secp224r1": {
+   "classical_bits": 112,
+   "classical_status": "recommended",
+   "family": "EC",
+   "name": "ECDH-P-224",
+   "nist_quantum_level": 0,
+   "primitive": "key-agree",
+   "quantum": "quantum_vulnerable",
+   "recognized": true
+  },
+  "ECDSA|None|P-256": {
+   "classical_bits": 128,
+   "classical_status": "recommended",
+   "family": "EC",
+   "name": "ECDSA-P-256",
+   "nist_quantum_level": 0,
+   "primitive": "signature",
+   "quantum": "quantum_vulnerable",
+   "recognized": true
+  },
+  "ECDSA|None|P-384": {
+   "classical_bits": 192,
+   "classical_status": "recommended",
+   "family": "EC",
+   "name": "ECDSA-P-384",
+   "nist_quantum_level": 0,
+   "primitive": "signature",
+   "quantum": "quantum_vulnerable",
+   "recognized": true
+  },
+  "Ed25519|None|None": {
+   "classical_bits": 128,
+   "classical_status": "recommended",
+   "family": "EC",
+   "name": "Ed25519",
+   "nist_quantum_level": 0,
+   "primitive": "signature",
+   "quantum": "quantum_vulnerable",
+   "recognized": true
+  },
+  "HMAC-SHA1|None|None": {
+   "classical_bits": null,
+   "classical_status": "legacy",
+   "family": "HMAC",
+   "name": "HMAC-SHA-1",
+   "nist_quantum_level": null,
+   "primitive": "mac",
+   "quantum": "classical",
+   "recognized": true
+  },
+  "HMAC-SHA256|None|None": {
+   "classical_bits": null,
+   "classical_status": "recommended",
+   "family": "HMAC",
+   "name": "HMAC-SHA-256",
+   "nist_quantum_level": 2,
+   "primitive": "mac",
+   "quantum": "classical",
+   "recognized": true
+  },
+  "MD5|None|None": {
+   "classical_bits": null,
+   "classical_status": "broken",
+   "family": "MD",
+   "name": "MD5",
+   "nist_quantum_level": null,
+   "primitive": "hash",
+   "quantum": "classical",
+   "recognized": true
+  },
+  "ML-DSA-65|None|None": {
+   "classical_bits": 192,
+   "classical_status": "recommended",
+   "family": "ML-DSA",
+   "name": "ML-DSA-65",
+   "nist_quantum_level": 3,
+   "primitive": "signature",
+   "quantum": "post_quantum",
+   "recognized": true
+  },
+  "ML-KEM-1024|None|None": {
+   "classical_bits": 256,
+   "classical_status": "recommended",
+   "family": "ML-KEM",
+   "name": "ML-KEM-1024",
+   "nist_quantum_level": 5,
+   "primitive": "kem",
+   "quantum": "post_quantum",
+   "recognized": true
+  },
+  "ML-KEM-768|None|None": {
+   "classical_bits": 192,
+   "classical_status": "recommended",
+   "family": "ML-KEM",
+   "name": "ML-KEM-768",
+   "nist_quantum_level": 3,
+   "primitive": "kem",
+   "quantum": "post_quantum",
+   "recognized": true
+  },
+  "PBKDF2|None|None": {
+   "classical_bits": null,
+   "classical_status": "acceptable",
+   "family": "PBKDF2",
+   "name": "PBKDF2",
+   "nist_quantum_level": null,
+   "primitive": "kdf",
+   "quantum": "classical",
+   "recognized": true
+  },
+  "RC4|None|None": {
+   "classical_bits": null,
+   "classical_status": "broken",
+   "family": "RC4",
+   "name": "RC4",
+   "nist_quantum_level": null,
+   "primitive": "stream-cipher",
+   "quantum": "classical",
+   "recognized": true
+  },
+  "RSA|1024|None": {
+   "classical_bits": 80,
+   "classical_status": "weak",
+   "family": "RSA",
+   "name": "RSA-1024",
+   "nist_quantum_level": 0,
+   "primitive": "pke",
+   "quantum": "quantum_vulnerable",
+   "recognized": true
+  },
+  "RSA|2048|None": {
+   "classical_bits": 112,
+   "classical_status": "acceptable",
+   "family": "RSA",
+   "name": "RSA-2048",
+   "nist_quantum_level": 0,
+   "primitive": "pke",
+   "quantum": "quantum_vulnerable",
+   "recognized": true
+  },
+  "RSA|3072|None": {
+   "classical_bits": 128,
+   "classical_status": "recommended",
+   "family": "RSA",
+   "name": "RSA-3072",
+   "nist_quantum_level": 0,
+   "primitive": "pke",
+   "quantum": "quantum_vulnerable",
+   "recognized": true
+  },
+  "RSA|4096|None": {
+   "classical_bits": 128,
+   "classical_status": "recommended",
+   "family": "RSA",
+   "name": "RSA-4096",
+   "nist_quantum_level": 0,
+   "primitive": "pke",
+   "quantum": "quantum_vulnerable",
+   "recognized": true
+  },
+  "SHA-1|None|None": {
+   "classical_bits": 63,
+   "classical_status": "deprecated",
+   "family": "SHA-1",
+   "name": "SHA-1",
+   "nist_quantum_level": null,
+   "primitive": "hash",
+   "quantum": "classical",
+   "recognized": true
+  },
+  "SHA-256|None|None": {
+   "classical_bits": 128,
+   "classical_status": "recommended",
+   "family": "SHA-2",
+   "name": "SHA-256",
+   "nist_quantum_level": 2,
+   "primitive": "hash",
+   "quantum": "classical",
+   "recognized": true
+  },
+  "SHA3-256|None|None": {
+   "classical_bits": 128,
+   "classical_status": "recommended",
+   "family": "SHA-3",
+   "name": "SHA3-256",
+   "nist_quantum_level": 2,
+   "primitive": "hash",
+   "quantum": "classical",
+   "recognized": true
+  },
+  "SLH-DSA-SHA2-128s|None|None": {
+   "classical_bits": 128,
+   "classical_status": "recommended",
+   "family": "SLH-DSA",
+   "name": "SLH-DSA",
+   "nist_quantum_level": 1,
+   "primitive": "signature",
+   "quantum": "post_quantum",
+   "recognized": true
+  },
+  "X25519MLKEM768|None|None": {
+   "classical_bits": 192,
+   "classical_status": "recommended",
+   "family": "Hybrid-PQ",
+   "name": "X25519MLKEM768",
+   "nist_quantum_level": 3,
+   "primitive": "kem",
+   "quantum": "post_quantum",
+   "recognized": true
+  },
+  "X25519|None|None": {
+   "classical_bits": 128,
+   "classical_status": "recommended",
+   "family": "EC",
+   "name": "X25519",
+   "nist_quantum_level": 0,
+   "primitive": "key-agree",
+   "quantum": "quantum_vulnerable",
+   "recognized": true
+  },
+  "bcrypt|None|None": {
+   "classical_bits": null,
+   "classical_status": "recommended",
+   "family": "BCRYPT",
+   "name": "Bcrypt",
+   "nist_quantum_level": null,
+   "primitive": "kdf",
+   "quantum": "classical",
+   "recognized": true
+  },
+  "ecdsa-with-SHA384|None|None": {
+   "classical_bits": null,
+   "classical_status": "recommended",
+   "family": "EC",
+   "name": "SHA384withECDSA",
+   "nist_quantum_level": 0,
+   "primitive": "signature",
+   "quantum": "quantum_vulnerable",
+   "recognized": true
+  },
+  "sha256WithRSAEncryption|None|None": {
+   "classical_bits": null,
+   "classical_status": "unknown",
+   "family": "RSA",
+   "name": "SHA256withRSA",
+   "nist_quantum_level": 0,
+   "primitive": "signature",
+   "quantum": "quantum_vulnerable",
+   "recognized": true
+  },
+  "totally-unknown-cipher|None|None": {
+   "classical_bits": null,
+   "classical_status": "unknown",
+   "family": "unknown",
+   "name": "totally-unknown-cipher",
+   "nist_quantum_level": null,
+   "primitive": "unknown",
+   "quantum": "unknown",
+   "recognized": false
+  }
+ },
+ "cipher_suites": {
+  "ADH-AES128-SHA": {
+   "authentication": "ANON",
+   "cipher": "AES-128-CBC",
+   "flags": [
+    "anonymous",
+    "cbc"
+   ],
+   "forward_secrecy": false,
+   "key_exchange": "DH",
+   "mac": "SHA-1"
+  },
+  "AES128-SHA": {
+   "authentication": "RSA",
+   "cipher": "AES-128-CBC",
+   "flags": [
+    "cbc"
+   ],
+   "forward_secrecy": false,
+   "key_exchange": "RSA",
+   "mac": "SHA-1"
+  },
+  "DES-CBC3-SHA": {
+   "authentication": "RSA",
+   "cipher": "3DES",
+   "flags": [
+    "3des"
+   ],
+   "forward_secrecy": false,
+   "key_exchange": "RSA",
+   "mac": "SHA-1"
+  },
+  "ECDHE-ECDSA-AES256-GCM-SHA384": {
+   "authentication": "ECDSA",
+   "cipher": "AES-256-GCM",
+   "flags": [],
+   "forward_secrecy": true,
+   "key_exchange": "ECDHE",
+   "mac": "SHA-384"
+  },
+  "ECDHE-RSA-AES128-GCM-SHA256": {
+   "authentication": "RSA",
+   "cipher": "AES-128-GCM",
+   "flags": [],
+   "forward_secrecy": true,
+   "key_exchange": "ECDHE",
+   "mac": "SHA-256"
+  },
+  "ECDHE-RSA-AES256-SHA384": {
+   "authentication": "RSA",
+   "cipher": "AES-256-CBC",
+   "flags": [
+    "cbc"
+   ],
+   "forward_secrecy": true,
+   "key_exchange": "ECDHE",
+   "mac": "SHA-384"
+  },
+  "EXP-RC4-MD5": {
+   "authentication": "RSA",
+   "cipher": "RC4",
+   "flags": [
+    "export",
+    "rc4",
+    "md5_mac"
+   ],
+   "forward_secrecy": false,
+   "key_exchange": "RSA",
+   "mac": "MD5"
+  },
+  "NULL-MD5": {
+   "authentication": "RSA",
+   "cipher": "NULL",
+   "flags": [
+    "null_cipher",
+    "md5_mac"
+   ],
+   "forward_secrecy": false,
+   "key_exchange": "RSA",
+   "mac": "MD5"
+  },
+  "RC4-SHA": {
+   "authentication": "RSA",
+   "cipher": "RC4",
+   "flags": [
+    "rc4"
+   ],
+   "forward_secrecy": false,
+   "key_exchange": "RSA",
+   "mac": "SHA-1"
+  },
+  "TLS_AES_256_GCM_SHA384": {
+   "authentication": null,
+   "cipher": "AES-256-GCM",
+   "flags": [],
+   "forward_secrecy": true,
+   "key_exchange": "TLS13",
+   "mac": null
+  },
+  "TLS_CHACHA20_POLY1305_SHA256": {
+   "authentication": null,
+   "cipher": "ChaCha20-Poly1305",
+   "flags": [],
+   "forward_secrecy": true,
+   "key_exchange": "TLS13",
+   "mac": null
+  },
+  "TLS_DHE_RSA_WITH_AES_256_GCM_SHA384": {
+   "authentication": "RSA",
+   "cipher": "AES-256-GCM",
+   "flags": [],
+   "forward_secrecy": true,
+   "key_exchange": "DHE",
+   "mac": "SHA-384"
+  },
+  "TLS_RSA_WITH_AES_128_CBC_SHA": {
+   "authentication": "RSA",
+   "cipher": "AES-128-CBC",
+   "flags": [
+    "cbc"
+   ],
+   "forward_secrecy": false,
+   "key_exchange": "RSA",
+   "mac": "SHA-1"
+  }
+ },
+ "tls_versions": {
+  "SSLv2": {
+   "normalized": "SSL2.0",
+   "status": "broken"
+  },
+  "SSLv3": {
+   "normalized": "SSL3.0",
+   "status": "broken"
+  },
+  "TLS 1.3": {
+   "normalized": "TLS1.3",
+   "status": "recommended"
+  },
+  "TLS1.0": {
+   "normalized": "TLS1.0",
+   "status": "deprecated"
+  },
+  "TLSv1": {
+   "normalized": "TLS1.0",
+   "status": "deprecated"
+  },
+  "TLSv1.1": {
+   "normalized": "TLS1.1",
+   "status": "deprecated"
+  },
+  "TLSv1.2": {
+   "normalized": "TLS1.2",
+   "status": "acceptable"
+  },
+  "TLSv1.3": {
+   "normalized": "TLS1.3",
+   "status": "recommended"
+  }
+ }
+}

@@ -1,0 +1,4276 @@
+{
+ "components": {
+  "schemas": {
+   "ApplicationCredentials": {
+    "additionalProperties": false,
+    "properties": {
+     "git_token": {
+      "anyOf": [
+       {
+        "format": "password",
+        "type": "string",
+        "writeOnly": true
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Git Token"
+     }
+    },
+    "title": "ApplicationCredentials",
+    "type": "object"
+   },
+   "ApplicationProviderConfig": {
+    "additionalProperties": false,
+    "properties": {
+     "auth_method": {
+      "default": "none",
+      "enum": [
+       "none",
+       "git_token",
+       "fixture"
+      ],
+      "title": "Auth Method",
+      "type": "string"
+     },
+     "credentials": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ApplicationCredentials"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "enabled": {
+      "default": true,
+      "title": "Enabled",
+      "type": "boolean"
+     },
+     "label": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Label"
+     },
+     "provider": {
+      "const": "application",
+      "title": "Provider",
+      "type": "string"
+     },
+     "settings": {
+      "$ref": "#/components/schemas/ApplicationSettings"
+     }
+    },
+    "required": [
+     "provider"
+    ],
+    "title": "ApplicationProviderConfig",
+    "type": "object"
+   },
+   "ApplicationSettings": {
+    "additionalProperties": false,
+    "properties": {
+     "fixture_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fixture Name"
+     },
+     "git_repositories": {
+      "items": {
+       "$ref": "#/components/schemas/GitRepository"
+      },
+      "title": "Git Repositories",
+      "type": "array"
+     },
+     "local_paths": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Local Paths",
+      "type": "array"
+     },
+     "max_file_bytes": {
+      "default": 1000000,
+      "maximum": 10000000.0,
+      "minimum": 1024.0,
+      "title": "Max File Bytes",
+      "type": "integer"
+     },
+     "max_files": {
+      "default": 50000,
+      "maximum": 1000000.0,
+      "minimum": 1.0,
+      "title": "Max Files",
+      "type": "integer"
+     }
+    },
+    "title": "ApplicationSettings",
+    "type": "object"
+   },
+   "AwsCredentials": {
+    "additionalProperties": false,
+    "properties": {
+     "access_key_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Access Key Id"
+     },
+     "external_id": {
+      "anyOf": [
+       {
+        "format": "password",
+        "type": "string",
+        "writeOnly": true
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "External Id"
+     },
+     "secret_access_key": {
+      "anyOf": [
+       {
+        "format": "password",
+        "type": "string",
+        "writeOnly": true
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Secret Access Key"
+     },
+     "session_token": {
+      "anyOf": [
+       {
+        "format": "password",
+        "type": "string",
+        "writeOnly": true
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Session Token"
+     }
+    },
+    "title": "AwsCredentials",
+    "type": "object"
+   },
+   "AwsProviderConfig": {
+    "additionalProperties": false,
+    "properties": {
+     "auth_method": {
+      "enum": [
+       "access_keys",
+       "profile",
+       "default_chain",
+       "assume_role",
+       "fixture"
+      ],
+      "title": "Auth Method",
+      "type": "string"
+     },
+     "credentials": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/AwsCredentials"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "enabled": {
+      "default": true,
+      "title": "Enabled",
+      "type": "boolean"
+     },
+     "label": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Label"
+     },
+     "provider": {
+      "const": "aws",
+      "title": "Provider",
+      "type": "string"
+     },
+     "settings": {
+      "$ref": "#/components/schemas/AwsSettings"
+     }
+    },
+    "required": [
+     "provider",
+     "auth_method"
+    ],
+    "title": "AwsProviderConfig",
+    "type": "object"
+   },
+   "AwsSettings": {
+    "additionalProperties": false,
+    "properties": {
+     "components": {
+      "items": {
+       "enum": [
+        "kms",
+        "acm",
+        "elbv2",
+        "cloudfront",
+        "iam_server_certificates"
+       ],
+       "type": "string"
+      },
+      "title": "Components",
+      "type": "array"
+     },
+     "fixture_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fixture Name"
+     },
+     "profile_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Profile Name"
+     },
+     "regions": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Regions",
+      "type": "array"
+     },
+     "role_arn": {
+      "anyOf": [
+       {
+        "pattern": "^arn:aws[a-z-]*:iam::\\d{12}:role/[\\w+=,.@/-]+$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Role Arn"
+     },
+     "role_session_name": {
+      "default": "qsafe-cbom-readonly",
+      "title": "Role Session Name",
+      "type": "string"
+     }
+    },
+    "title": "AwsSettings",
+    "type": "object"
+   },
+   "AzureCredentials": {
+    "additionalProperties": false,
+    "properties": {
+     "client_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Client Id"
+     },
+     "client_secret": {
+      "anyOf": [
+       {
+        "format": "password",
+        "type": "string",
+        "writeOnly": true
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Client Secret"
+     },
+     "tenant_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tenant Id"
+     }
+    },
+    "title": "AzureCredentials",
+    "type": "object"
+   },
+   "AzureProviderConfig": {
+    "additionalProperties": false,
+    "properties": {
+     "auth_method": {
+      "enum": [
+       "service_principal",
+       "azure_cli",
+       "managed_identity",
+       "default",
+       "fixture"
+      ],
+      "title": "Auth Method",
+      "type": "string"
+     },
+     "credentials": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/AzureCredentials"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "enabled": {
+      "default": true,
+      "title": "Enabled",
+      "type": "boolean"
+     },
+     "label": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Label"
+     },
+     "provider": {
+      "const": "azure",
+      "title": "Provider",
+      "type": "string"
+     },
+     "settings": {
+      "$ref": "#/components/schemas/AzureSettings"
+     }
+    },
+    "required": [
+     "provider",
+     "auth_method"
+    ],
+    "title": "AzureProviderConfig",
+    "type": "object"
+   },
+   "AzureSettings": {
+    "additionalProperties": false,
+    "properties": {
+     "components": {
+      "items": {
+       "enum": [
+        "key_vault",
+        "managed_hsm",
+        "storage",
+        "app_service",
+        "sql",
+        "application_gateway"
+       ],
+       "type": "string"
+      },
+      "title": "Components",
+      "type": "array"
+     },
+     "fixture_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fixture Name"
+     },
+     "include_secret_metadata": {
+      "default": true,
+      "title": "Include Secret Metadata",
+      "type": "boolean"
+     },
+     "key_vault_names": {
+      "description": "Optional explicit vault names (data-plane only scan when no subscription access)",
+      "items": {
+       "type": "string"
+      },
+      "title": "Key Vault Names",
+      "type": "array"
+     },
+     "max_items_per_vault": {
+      "default": 5000,
+      "maximum": 100000.0,
+      "minimum": 1.0,
+      "title": "Max Items Per Vault",
+      "type": "integer"
+     },
+     "resource_groups": {
+      "description": "Optional resource-group filter",
+      "items": {
+       "type": "string"
+      },
+      "title": "Resource Groups",
+      "type": "array"
+     },
+     "subscription_ids": {
+      "description": "Empty = all subscriptions visible to the identity",
+      "items": {
+       "type": "string"
+      },
+      "title": "Subscription Ids",
+      "type": "array"
+     }
+    },
+    "title": "AzureSettings",
+    "type": "object"
+   },
+   "ConfigurationIn": {
+    "additionalProperties": false,
+    "properties": {
+     "description": {
+      "anyOf": [
+       {
+        "maxLength": 2000,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Description"
+     },
+     "name": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+     },
+     "options": {
+      "additionalProperties": true,
+      "title": "Options",
+      "type": "object"
+     },
+     "providers": {
+      "items": {
+       "discriminator": {
+        "mapping": {
+         "application": "#/components/schemas/ApplicationProviderConfig",
+         "aws": "#/components/schemas/AwsProviderConfig",
+         "azure": "#/components/schemas/AzureProviderConfig",
+         "database": "#/components/schemas/DatabaseProviderConfig",
+         "gcp": "#/components/schemas/GcpProviderConfig",
+         "host": "#/components/schemas/HostProviderConfig",
+         "kubernetes": "#/components/schemas/KubernetesProviderConfig",
+         "network": "#/components/schemas/NetworkProviderConfig",
+         "snowflake": "#/components/schemas/SnowflakeProviderConfig"
+        },
+        "propertyName": "provider"
+       },
+       "oneOf": [
+        {
+         "$ref": "#/components/schemas/AzureProviderConfig"
+        },
+        {
+         "$ref": "#/components/schemas/AwsProviderConfig"
+        },
+        {
+         "$ref": "#/components/schemas/GcpProviderConfig"
+        },
+        {
+         "$ref": "#/components/schemas/SnowflakeProviderConfig"
+        },
+        {
+         "$ref": "#/components/schemas/NetworkProviderConfig"
+        },
+        {
+         "$ref": "#/components/schemas/HostProviderConfig"
+        },
+        {
+         "$ref": "#/components/schemas/ApplicationProviderConfig"
+        },
+        {
+         "$ref": "#/components/schemas/KubernetesProviderConfig"
+        },
+        {
+         "$ref": "#/components/schemas/DatabaseProviderConfig"
+        }
+       ]
+      },
+      "maxItems": 50,
+      "minItems": 1,
+      "title": "Providers",
+      "type": "array"
+     }
+    },
+    "required": [
+     "name",
+     "providers"
+    ],
+    "title": "ConfigurationIn",
+    "type": "object"
+   },
+   "ConfigurationOut": {
+    "properties": {
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "description": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Description"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "options": {
+      "additionalProperties": true,
+      "title": "Options",
+      "type": "object"
+     },
+     "providers": {
+      "items": {
+       "$ref": "#/components/schemas/ProviderConfigOut"
+      },
+      "title": "Providers",
+      "type": "array"
+     },
+     "updated_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Updated At"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "description",
+     "options",
+     "providers",
+     "created_at",
+     "updated_at"
+    ],
+    "title": "ConfigurationOut",
+    "type": "object"
+   },
+   "DatabaseCredentials": {
+    "additionalProperties": false,
+    "properties": {
+     "password": {
+      "anyOf": [
+       {
+        "format": "password",
+        "type": "string",
+        "writeOnly": true
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Password"
+     }
+    },
+    "title": "DatabaseCredentials",
+    "type": "object"
+   },
+   "DatabaseProviderConfig": {
+    "additionalProperties": false,
+    "properties": {
+     "auth_method": {
+      "default": "password",
+      "enum": [
+       "password",
+       "fixture"
+      ],
+      "title": "Auth Method",
+      "type": "string"
+     },
+     "credentials": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/DatabaseCredentials"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "enabled": {
+      "default": true,
+      "title": "Enabled",
+      "type": "boolean"
+     },
+     "label": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Label"
+     },
+     "provider": {
+      "const": "database",
+      "title": "Provider",
+      "type": "string"
+     },
+     "settings": {
+      "$ref": "#/components/schemas/DatabaseSettings"
+     }
+    },
+    "required": [
+     "provider",
+     "settings"
+    ],
+    "title": "DatabaseProviderConfig",
+    "type": "object"
+   },
+   "DatabaseSettings": {
+    "additionalProperties": false,
+    "properties": {
+     "database": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Database"
+     },
+     "engine": {
+      "enum": [
+       "postgresql",
+       "mysql"
+      ],
+      "title": "Engine",
+      "type": "string"
+     },
+     "fixture_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fixture Name"
+     },
+     "host": {
+      "title": "Host",
+      "type": "string"
+     },
+     "port": {
+      "anyOf": [
+       {
+        "exclusiveMaximum": 65536.0,
+        "exclusiveMinimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Port"
+     },
+     "require_tls_for_scan": {
+      "default": true,
+      "title": "Require Tls For Scan",
+      "type": "boolean"
+     },
+     "username": {
+      "title": "Username",
+      "type": "string"
+     }
+    },
+    "required": [
+     "engine",
+     "host",
+     "username"
+    ],
+    "title": "DatabaseSettings",
+    "type": "object"
+   },
+   "GcpCredentials": {
+    "additionalProperties": false,
+    "properties": {
+     "service_account_json": {
+      "anyOf": [
+       {
+        "format": "password",
+        "type": "string",
+        "writeOnly": true
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Service Account Json"
+     }
+    },
+    "title": "GcpCredentials",
+    "type": "object"
+   },
+   "GcpProviderConfig": {
+    "additionalProperties": false,
+    "properties": {
+     "auth_method": {
+      "enum": [
+       "service_account",
+       "application_default",
+       "fixture"
+      ],
+      "title": "Auth Method",
+      "type": "string"
+     },
+     "credentials": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/GcpCredentials"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "enabled": {
+      "default": true,
+      "title": "Enabled",
+      "type": "boolean"
+     },
+     "label": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Label"
+     },
+     "provider": {
+      "const": "gcp",
+      "title": "Provider",
+      "type": "string"
+     },
+     "settings": {
+      "$ref": "#/components/schemas/GcpSettings"
+     }
+    },
+    "required": [
+     "provider",
+     "auth_method"
+    ],
+    "title": "GcpProviderConfig",
+    "type": "object"
+   },
+   "GcpSettings": {
+    "additionalProperties": false,
+    "properties": {
+     "fixture_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fixture Name"
+     },
+     "locations": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Locations",
+      "type": "array"
+     },
+     "project_ids": {
+      "items": {
+       "type": "string"
+      },
+      "minItems": 0,
+      "title": "Project Ids",
+      "type": "array"
+     }
+    },
+    "title": "GcpSettings",
+    "type": "object"
+   },
+   "GenerateRecommendationsIn": {
+    "additionalProperties": false,
+    "properties": {
+     "finding_ids": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "maxItems": 500,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Finding Ids"
+     }
+    },
+    "title": "GenerateRecommendationsIn",
+    "type": "object"
+   },
+   "GitRepository": {
+    "additionalProperties": false,
+    "properties": {
+     "ref": {
+      "anyOf": [
+       {
+        "pattern": "^[\\w.\\-/]+$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ref"
+     },
+     "url": {
+      "pattern": "^https://[\\w.\\-]+(:\\d+)?/[\\w.\\-~/%]+$",
+      "title": "Url",
+      "type": "string"
+     }
+    },
+    "required": [
+     "url"
+    ],
+    "title": "GitRepository",
+    "type": "object"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "title": "Detail",
+      "type": "array"
+     }
+    },
+    "title": "HTTPValidationError",
+    "type": "object"
+   },
+   "HostCredentials": {
+    "additionalProperties": false,
+    "properties": {
+     "ssh_password": {
+      "anyOf": [
+       {
+        "format": "password",
+        "type": "string",
+        "writeOnly": true
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ssh Password"
+     },
+     "ssh_private_key": {
+      "anyOf": [
+       {
+        "format": "password",
+        "type": "string",
+        "writeOnly": true
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ssh Private Key"
+     },
+     "ssh_private_key_passphrase": {
+      "anyOf": [
+       {
+        "format": "password",
+        "type": "string",
+        "writeOnly": true
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ssh Private Key Passphrase"
+     }
+    },
+    "title": "HostCredentials",
+    "type": "object"
+   },
+   "HostProviderConfig": {
+    "additionalProperties": false,
+    "properties": {
+     "auth_method": {
+      "default": "local",
+      "enum": [
+       "local",
+       "ssh_key",
+       "ssh_password",
+       "fixture"
+      ],
+      "title": "Auth Method",
+      "type": "string"
+     },
+     "credentials": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/HostCredentials"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "enabled": {
+      "default": true,
+      "title": "Enabled",
+      "type": "boolean"
+     },
+     "label": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Label"
+     },
+     "provider": {
+      "const": "host",
+      "title": "Provider",
+      "type": "string"
+     },
+     "settings": {
+      "$ref": "#/components/schemas/HostSettings"
+     }
+    },
+    "required": [
+     "provider"
+    ],
+    "title": "HostProviderConfig",
+    "type": "object"
+   },
+   "HostSettings": {
+    "additionalProperties": false,
+    "properties": {
+     "fixture_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fixture Name"
+     },
+     "host": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Remote host for SFTP scanning; omit for local paths",
+      "title": "Host"
+     },
+     "known_host_key": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Expected host key 'ssh-ed25519 AAAA…' (otherwise system known_hosts is required)",
+      "title": "Known Host Key"
+     },
+     "max_files": {
+      "default": 20000,
+      "maximum": 500000.0,
+      "minimum": 1.0,
+      "title": "Max Files",
+      "type": "integer"
+     },
+     "paths": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Paths",
+      "type": "array"
+     },
+     "port": {
+      "default": 22,
+      "exclusiveMaximum": 65536.0,
+      "exclusiveMinimum": 0.0,
+      "title": "Port",
+      "type": "integer"
+     },
+     "username": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Username"
+     }
+    },
+    "title": "HostSettings",
+    "type": "object"
+   },
+   "KubernetesCredentials": {
+    "additionalProperties": false,
+    "properties": {
+     "kubeconfig_yaml": {
+      "anyOf": [
+       {
+        "format": "password",
+        "type": "string",
+        "writeOnly": true
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Kubeconfig Yaml"
+     }
+    },
+    "title": "KubernetesCredentials",
+    "type": "object"
+   },
+   "KubernetesProviderConfig": {
+    "additionalProperties": false,
+    "properties": {
+     "auth_method": {
+      "enum": [
+       "kubeconfig",
+       "default_kubeconfig",
+       "in_cluster",
+       "fixture"
+      ],
+      "title": "Auth Method",
+      "type": "string"
+     },
+     "credentials": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/KubernetesCredentials"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "enabled": {
+      "default": true,
+      "title": "Enabled",
+      "type": "boolean"
+     },
+     "label": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Label"
+     },
+     "provider": {
+      "const": "kubernetes",
+      "title": "Provider",
+      "type": "string"
+     },
+     "settings": {
+      "$ref": "#/components/schemas/KubernetesSettings"
+     }
+    },
+    "required": [
+     "provider",
+     "auth_method"
+    ],
+    "title": "KubernetesProviderConfig",
+    "type": "object"
+   },
+   "KubernetesSettings": {
+    "additionalProperties": false,
+    "properties": {
+     "cluster_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Cluster Name"
+     },
+     "contexts": {
+      "description": "kubeconfig contexts; empty = current",
+      "items": {
+       "type": "string"
+      },
+      "title": "Contexts",
+      "type": "array"
+     },
+     "fixture_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fixture Name"
+     },
+     "namespaces": {
+      "description": "Empty = all namespaces",
+      "items": {
+       "type": "string"
+      },
+      "title": "Namespaces",
+      "type": "array"
+     }
+    },
+    "title": "KubernetesSettings",
+    "type": "object"
+   },
+   "LicenseActivateIn": {
+    "additionalProperties": false,
+    "properties": {
+     "license_key": {
+      "maxLength": 10000,
+      "minLength": 20,
+      "title": "License Key",
+      "type": "string"
+     }
+    },
+    "required": [
+     "license_key"
+    ],
+    "title": "LicenseActivateIn",
+    "type": "object"
+   },
+   "LoginIn": {
+    "additionalProperties": false,
+    "properties": {
+     "email": {
+      "format": "email",
+      "title": "Email",
+      "type": "string"
+     },
+     "password": {
+      "format": "password",
+      "maxLength": 256,
+      "title": "Password",
+      "type": "string",
+      "writeOnly": true
+     }
+    },
+    "required": [
+     "email",
+     "password"
+    ],
+    "title": "LoginIn",
+    "type": "object"
+   },
+   "NetworkProviderConfig": {
+    "additionalProperties": false,
+    "properties": {
+     "auth_method": {
+      "default": "none",
+      "enum": [
+       "none",
+       "fixture"
+      ],
+      "title": "Auth Method",
+      "type": "string"
+     },
+     "credentials": {
+      "title": "Credentials",
+      "type": "null"
+     },
+     "enabled": {
+      "default": true,
+      "title": "Enabled",
+      "type": "boolean"
+     },
+     "label": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Label"
+     },
+     "provider": {
+      "const": "network",
+      "title": "Provider",
+      "type": "string"
+     },
+     "settings": {
+      "$ref": "#/components/schemas/NetworkSettings"
+     }
+    },
+    "required": [
+     "provider"
+    ],
+    "title": "NetworkProviderConfig",
+    "type": "object"
+   },
+   "NetworkSettings": {
+    "additionalProperties": false,
+    "properties": {
+     "enumerate_cipher_suites": {
+      "default": true,
+      "title": "Enumerate Cipher Suites",
+      "type": "boolean"
+     },
+     "exposure": {
+      "default": "unknown",
+      "enum": [
+       "internet",
+       "internal",
+       "unknown"
+      ],
+      "title": "Exposure",
+      "type": "string"
+     },
+     "fixture_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fixture Name"
+     },
+     "max_workers": {
+      "default": 16,
+      "maximum": 128.0,
+      "minimum": 1.0,
+      "title": "Max Workers",
+      "type": "integer"
+     },
+     "ssh_ports": {
+      "items": {
+       "type": "integer"
+      },
+      "title": "Ssh Ports",
+      "type": "array"
+     },
+     "targets": {
+      "description": "Hostnames, IPs, CIDRs or host:port",
+      "items": {
+       "type": "string"
+      },
+      "title": "Targets",
+      "type": "array"
+     },
+     "timeout_seconds": {
+      "default": 4.0,
+      "exclusiveMinimum": 0.0,
+      "maximum": 30.0,
+      "title": "Timeout Seconds",
+      "type": "number"
+     },
+     "tls_ports": {
+      "items": {
+       "type": "integer"
+      },
+      "title": "Tls Ports",
+      "type": "array"
+     }
+    },
+    "title": "NetworkSettings",
+    "type": "object"
+   },
+   "ProviderConfigOut": {
+    "properties": {
+     "auth_method": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Auth Method"
+     },
+     "credential_identifiers": {
+      "additionalProperties": true,
+      "title": "Credential Identifiers",
+      "type": "object"
+     },
+     "credentials_configured": {
+      "title": "Credentials Configured",
+      "type": "boolean"
+     },
+     "credentials_last_validated_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Credentials Last Validated At"
+     },
+     "enabled": {
+      "title": "Enabled",
+      "type": "boolean"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "label": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Label"
+     },
+     "provider": {
+      "title": "Provider",
+      "type": "string"
+     },
+     "settings": {
+      "additionalProperties": true,
+      "title": "Settings",
+      "type": "object"
+     }
+    },
+    "required": [
+     "id",
+     "provider",
+     "label",
+     "enabled",
+     "auth_method",
+     "settings",
+     "credentials_configured"
+    ],
+    "title": "ProviderConfigOut",
+    "type": "object"
+   },
+   "ProviderRunOut": {
+    "properties": {
+     "assets_found": {
+      "title": "Assets Found",
+      "type": "integer"
+     },
+     "finished_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Finished At"
+     },
+     "label": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Label"
+     },
+     "limitations": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+     },
+     "message": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Message"
+     },
+     "provider": {
+      "title": "Provider",
+      "type": "string"
+     },
+     "resources_discovered": {
+      "title": "Resources Discovered",
+      "type": "integer"
+     },
+     "resources_inaccessible": {
+      "title": "Resources Inaccessible",
+      "type": "integer"
+     },
+     "resources_inspected": {
+      "title": "Resources Inspected",
+      "type": "integer"
+     },
+     "resources_partial": {
+      "title": "Resources Partial",
+      "type": "integer"
+     },
+     "resources_unsupported": {
+      "title": "Resources Unsupported",
+      "type": "integer"
+     },
+     "started_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Started At"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "provider",
+     "label",
+     "status",
+     "started_at",
+     "finished_at",
+     "resources_discovered",
+     "resources_inspected",
+     "resources_partial",
+     "resources_inaccessible",
+     "resources_unsupported",
+     "assets_found",
+     "message",
+     "limitations"
+    ],
+    "title": "ProviderRunOut",
+    "type": "object"
+   },
+   "RegisterIn": {
+    "additionalProperties": false,
+    "properties": {
+     "email": {
+      "format": "email",
+      "title": "Email",
+      "type": "string"
+     },
+     "full_name": {
+      "anyOf": [
+       {
+        "maxLength": 200,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Full Name"
+     },
+     "organization": {
+      "maxLength": 200,
+      "minLength": 2,
+      "title": "Organization",
+      "type": "string"
+     },
+     "password": {
+      "format": "password",
+      "maxLength": 256,
+      "minLength": 12,
+      "title": "Password",
+      "type": "string",
+      "writeOnly": true
+     }
+    },
+    "required": [
+     "organization",
+     "email",
+     "password"
+    ],
+    "title": "RegisterIn",
+    "type": "object"
+   },
+   "ScanCreateIn": {
+    "additionalProperties": false,
+    "properties": {
+     "configuration_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Configuration Id"
+     },
+     "name": {
+      "anyOf": [
+       {
+        "maxLength": 200,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     },
+     "options": {
+      "additionalProperties": true,
+      "title": "Options",
+      "type": "object"
+     },
+     "providers": {
+      "anyOf": [
+       {
+        "items": {
+         "discriminator": {
+          "mapping": {
+           "application": "#/components/schemas/ApplicationProviderConfig",
+           "aws": "#/components/schemas/AwsProviderConfig",
+           "azure": "#/components/schemas/AzureProviderConfig",
+           "database": "#/components/schemas/DatabaseProviderConfig",
+           "gcp": "#/components/schemas/GcpProviderConfig",
+           "host": "#/components/schemas/HostProviderConfig",
+           "kubernetes": "#/components/schemas/KubernetesProviderConfig",
+           "network": "#/components/schemas/NetworkProviderConfig",
+           "snowflake": "#/components/schemas/SnowflakeProviderConfig"
+          },
+          "propertyName": "provider"
+         },
+         "oneOf": [
+          {
+           "$ref": "#/components/schemas/AzureProviderConfig"
+          },
+          {
+           "$ref": "#/components/schemas/AwsProviderConfig"
+          },
+          {
+           "$ref": "#/components/schemas/GcpProviderConfig"
+          },
+          {
+           "$ref": "#/components/schemas/SnowflakeProviderConfig"
+          },
+          {
+           "$ref": "#/components/schemas/NetworkProviderConfig"
+          },
+          {
+           "$ref": "#/components/schemas/HostProviderConfig"
+          },
+          {
+           "$ref": "#/components/schemas/ApplicationProviderConfig"
+          },
+          {
+           "$ref": "#/components/schemas/KubernetesProviderConfig"
+          },
+          {
+           "$ref": "#/components/schemas/DatabaseProviderConfig"
+          }
+         ]
+        },
+        "maxItems": 50,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Providers"
+     }
+    },
+    "title": "ScanCreateIn",
+    "type": "object"
+   },
+   "ScanOut": {
+    "properties": {
+     "cancel_requested": {
+      "title": "Cancel Requested",
+      "type": "boolean"
+     },
+     "configuration_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Configuration Id"
+     },
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "duration_seconds": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Duration Seconds"
+     },
+     "error_summary": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error Summary"
+     },
+     "finished_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Finished At"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     },
+     "phase": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Phase"
+     },
+     "progress_pct": {
+      "title": "Progress Pct",
+      "type": "number"
+     },
+     "providers": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Providers",
+      "type": "array"
+     },
+     "started_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Started At"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     },
+     "totals": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Totals"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "configuration_id",
+     "status",
+     "phase",
+     "progress_pct",
+     "cancel_requested",
+     "created_at",
+     "started_at",
+     "finished_at",
+     "duration_seconds",
+     "error_summary",
+     "providers"
+    ],
+    "title": "ScanOut",
+    "type": "object"
+   },
+   "ScanStatusOut": {
+    "properties": {
+     "cancel_requested": {
+      "title": "Cancel Requested",
+      "type": "boolean"
+     },
+     "duration_seconds": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Duration Seconds"
+     },
+     "finished_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Finished At"
+     },
+     "history": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "History",
+      "type": "array"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "phase": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Phase"
+     },
+     "progress_pct": {
+      "title": "Progress Pct",
+      "type": "number"
+     },
+     "provider_runs": {
+      "items": {
+       "$ref": "#/components/schemas/ProviderRunOut"
+      },
+      "title": "Provider Runs",
+      "type": "array"
+     },
+     "started_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Started At"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "status",
+     "phase",
+     "progress_pct",
+     "cancel_requested",
+     "started_at",
+     "finished_at",
+     "duration_seconds",
+     "provider_runs",
+     "history"
+    ],
+    "title": "ScanStatusOut",
+    "type": "object"
+   },
+   "SnowflakeCredentials": {
+    "additionalProperties": false,
+    "properties": {
+     "oauth_token": {
+      "anyOf": [
+       {
+        "format": "password",
+        "type": "string",
+        "writeOnly": true
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Oauth Token"
+     },
+     "password": {
+      "anyOf": [
+       {
+        "format": "password",
+        "type": "string",
+        "writeOnly": true
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Password"
+     },
+     "private_key_passphrase": {
+      "anyOf": [
+       {
+        "format": "password",
+        "type": "string",
+        "writeOnly": true
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Private Key Passphrase"
+     },
+     "private_key_pem": {
+      "anyOf": [
+       {
+        "format": "password",
+        "type": "string",
+        "writeOnly": true
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Private Key Pem"
+     }
+    },
+    "title": "SnowflakeCredentials",
+    "type": "object"
+   },
+   "SnowflakeProviderConfig": {
+    "additionalProperties": false,
+    "properties": {
+     "auth_method": {
+      "enum": [
+       "password",
+       "key_pair",
+       "oauth",
+       "fixture"
+      ],
+      "title": "Auth Method",
+      "type": "string"
+     },
+     "credentials": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/SnowflakeCredentials"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "enabled": {
+      "default": true,
+      "title": "Enabled",
+      "type": "boolean"
+     },
+     "label": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Label"
+     },
+     "provider": {
+      "const": "snowflake",
+      "title": "Provider",
+      "type": "string"
+     },
+     "settings": {
+      "$ref": "#/components/schemas/SnowflakeSettings"
+     }
+    },
+    "required": [
+     "provider",
+     "auth_method"
+    ],
+    "title": "SnowflakeProviderConfig",
+    "type": "object"
+   },
+   "SnowflakeSettings": {
+    "additionalProperties": false,
+    "properties": {
+     "account": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Account identifier, e.g. orgname-accountname",
+      "title": "Account"
+     },
+     "fixture_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fixture Name"
+     },
+     "login_timeout": {
+      "default": 20,
+      "maximum": 120.0,
+      "minimum": 5.0,
+      "title": "Login Timeout",
+      "type": "integer"
+     },
+     "role": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Role"
+     },
+     "user": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "User"
+     },
+     "warehouse": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Warehouse"
+     }
+    },
+    "title": "SnowflakeSettings",
+    "type": "object"
+   },
+   "TokenOut": {
+    "properties": {
+     "access_token": {
+      "title": "Access Token",
+      "type": "string"
+     },
+     "expires_in": {
+      "title": "Expires In",
+      "type": "integer"
+     },
+     "token_type": {
+      "default": "bearer",
+      "title": "Token Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "access_token",
+     "expires_in"
+    ],
+    "title": "TokenOut",
+    "type": "object"
+   },
+   "UserCreateIn": {
+    "additionalProperties": false,
+    "properties": {
+     "email": {
+      "format": "email",
+      "title": "Email",
+      "type": "string"
+     },
+     "full_name": {
+      "anyOf": [
+       {
+        "maxLength": 200,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Full Name"
+     },
+     "password": {
+      "format": "password",
+      "maxLength": 256,
+      "minLength": 12,
+      "title": "Password",
+      "type": "string",
+      "writeOnly": true
+     },
+     "role": {
+      "default": "analyst",
+      "pattern": "^(admin|analyst|viewer)$",
+      "title": "Role",
+      "type": "string"
+     }
+    },
+    "required": [
+     "email",
+     "password"
+    ],
+    "title": "UserCreateIn",
+    "type": "object"
+   },
+   "UserOut": {
+    "properties": {
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "email": {
+      "title": "Email",
+      "type": "string"
+     },
+     "full_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Full Name"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "is_active": {
+      "title": "Is Active",
+      "type": "boolean"
+     },
+     "role": {
+      "title": "Role",
+      "type": "string"
+     },
+     "tenant_id": {
+      "title": "Tenant Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "email",
+     "full_name",
+     "role",
+     "is_active",
+     "tenant_id",
+     "created_at"
+    ],
+    "title": "UserOut",
+    "type": "object"
+   },
+   "ValidateCredentialsIn": {
+    "additionalProperties": false,
+    "description": "Either an inline provider configuration, or a reference to a stored one.",
+    "properties": {
+     "configuration_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Configuration Id"
+     },
+     "provider_config": {
+      "anyOf": [
+       {
+        "discriminator": {
+         "mapping": {
+          "application": "#/components/schemas/ApplicationProviderConfig",
+          "aws": "#/components/schemas/AwsProviderConfig",
+          "azure": "#/components/schemas/AzureProviderConfig",
+          "database": "#/components/schemas/DatabaseProviderConfig",
+          "gcp": "#/components/schemas/GcpProviderConfig",
+          "host": "#/components/schemas/HostProviderConfig",
+          "kubernetes": "#/components/schemas/KubernetesProviderConfig",
+          "network": "#/components/schemas/NetworkProviderConfig",
+          "snowflake": "#/components/schemas/SnowflakeProviderConfig"
+         },
+         "propertyName": "provider"
+        },
+        "oneOf": [
+         {
+          "$ref": "#/components/schemas/AzureProviderConfig"
+         },
+         {
+          "$ref": "#/components/schemas/AwsProviderConfig"
+         },
+         {
+          "$ref": "#/components/schemas/GcpProviderConfig"
+         },
+         {
+          "$ref": "#/components/schemas/SnowflakeProviderConfig"
+         },
+         {
+          "$ref": "#/components/schemas/NetworkProviderConfig"
+         },
+         {
+          "$ref": "#/components/schemas/HostProviderConfig"
+         },
+         {
+          "$ref": "#/components/schemas/ApplicationProviderConfig"
+         },
+         {
+          "$ref": "#/components/schemas/KubernetesProviderConfig"
+         },
+         {
+          "$ref": "#/components/schemas/DatabaseProviderConfig"
+         }
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Provider Config"
+     },
+     "provider_config_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Provider Config Id"
+     }
+    },
+    "title": "ValidateCredentialsIn",
+    "type": "object"
+   },
+   "ValidateCredentialsOut": {
+    "properties": {
+     "checks": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationCheckOut"
+      },
+      "title": "Checks",
+      "type": "array"
+     },
+     "identity": {
+      "additionalProperties": true,
+      "title": "Identity",
+      "type": "object"
+     },
+     "message": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Message"
+     },
+     "provider": {
+      "title": "Provider",
+      "type": "string"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     },
+     "valid": {
+      "title": "Valid",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "provider",
+     "status",
+     "valid",
+     "message",
+     "checks",
+     "identity"
+    ],
+    "title": "ValidateCredentialsOut",
+    "type": "object"
+   },
+   "ValidationCheckOut": {
+    "properties": {
+     "check": {
+      "title": "Check",
+      "type": "string"
+     },
+     "detail": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Detail"
+     },
+     "passed": {
+      "title": "Passed",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "check",
+     "passed"
+    ],
+    "title": "ValidationCheckOut",
+    "type": "object"
+   },
+   "ValidationError": {
+    "properties": {
+     "ctx": {
+      "title": "Context",
+      "type": "object"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "title": "Location",
+      "type": "array"
+     },
+     "msg": {
+      "title": "Message",
+      "type": "string"
+     },
+     "type": {
+      "title": "Error Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError",
+    "type": "object"
+   }
+  },
+  "securitySchemes": {
+   "HTTPBearer": {
+    "scheme": "bearer",
+    "type": "http"
+   }
+  }
+ },
+ "paths": {
+  "/api/v1/auth/login": {
+   "post": {
+    "operationId": "login_api_v1_auth_login_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LoginIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TokenOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Obtain a bearer token",
+    "tags": [
+     "auth"
+    ]
+   }
+  },
+  "/api/v1/auth/me": {
+   "get": {
+    "operationId": "me_api_v1_auth_me_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UserOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Current user",
+    "tags": [
+     "auth"
+    ]
+   }
+  },
+  "/api/v1/auth/register": {
+   "post": {
+    "operationId": "register_api_v1_auth_register_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RegisterIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TokenOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create an organisation and its first administrator",
+    "tags": [
+     "auth"
+    ]
+   }
+  },
+  "/api/v1/license": {
+   "get": {
+    "operationId": "license_status_api_v1_license_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response License Status Api V1 License Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Current licence entitlement",
+    "tags": [
+     "auth",
+     "license"
+    ]
+   }
+  },
+  "/api/v1/license/activate": {
+   "post": {
+    "operationId": "license_activate_api_v1_license_activate_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LicenseActivateIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response License Activate Api V1 License Activate Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Activate a licence key",
+    "tags": [
+     "auth",
+     "license"
+    ]
+   }
+  },
+  "/api/v1/scans": {
+   "get": {
+    "operationId": "list_scans_api_v1_scans_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "status",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Status"
+      }
+     },
+     {
+      "in": "query",
+      "name": "page",
+      "required": false,
+      "schema": {
+       "default": 1,
+       "maximum": 100000,
+       "minimum": 1,
+       "title": "Page",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "page_size",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 500,
+       "minimum": 1,
+       "title": "Page Size",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response List Scans Api V1 Scans Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "List scans",
+    "tags": [
+     "scans"
+    ]
+   },
+   "post": {
+    "operationId": "create_scan_api_v1_scans_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ScanCreateIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "202": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ScanOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Start a read-only scan from a stored configuration or ad-hoc providers",
+    "tags": [
+     "scans"
+    ]
+   }
+  },
+  "/api/v1/scans/configurations": {
+   "get": {
+    "operationId": "list_configurations_api_v1_scans_configurations_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "page",
+      "required": false,
+      "schema": {
+       "default": 1,
+       "maximum": 100000,
+       "minimum": 1,
+       "title": "Page",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "page_size",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 500,
+       "minimum": 1,
+       "title": "Page Size",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response List Configurations Api V1 Scans Configurations Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "List scan configurations",
+    "tags": [
+     "configurations"
+    ]
+   },
+   "post": {
+    "operationId": "create_configuration_api_v1_scans_configurations_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ConfigurationIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConfigurationOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Create a scan configuration (credentials are encrypted and never returned)",
+    "tags": [
+     "configurations"
+    ]
+   }
+  },
+  "/api/v1/scans/configurations/{configuration_id}": {
+   "delete": {
+    "operationId": "delete_configuration_api_v1_scans_configurations__configuration_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "configuration_id",
+      "required": true,
+      "schema": {
+       "title": "Configuration Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Delete Configuration",
+    "tags": [
+     "configurations"
+    ]
+   },
+   "get": {
+    "operationId": "get_configuration_api_v1_scans_configurations__configuration_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "configuration_id",
+      "required": true,
+      "schema": {
+       "title": "Configuration Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConfigurationOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Get Configuration",
+    "tags": [
+     "configurations"
+    ]
+   },
+   "put": {
+    "operationId": "update_configuration_api_v1_scans_configurations__configuration_id__put",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "configuration_id",
+      "required": true,
+      "schema": {
+       "title": "Configuration Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ConfigurationIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConfigurationOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Replace a configuration (omitted credentials keep the stored encrypted reference)",
+    "tags": [
+     "configurations"
+    ]
+   }
+  },
+  "/api/v1/scans/validate-credentials": {
+   "post": {
+    "operationId": "validate_credentials_api_v1_scans_validate_credentials_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ValidateCredentialsIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ValidateCredentialsOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Validate provider credentials with read-only calls (no secrets are echoed)",
+    "tags": [
+     "configurations"
+    ]
+   }
+  },
+  "/api/v1/scans/{scan_id}": {
+   "delete": {
+    "operationId": "delete_scan_api_v1_scans__scan_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "scan_id",
+      "required": true,
+      "schema": {
+       "title": "Scan Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Permanently delete a finished scan and all of its results (admin)",
+    "tags": [
+     "scans"
+    ]
+   },
+   "get": {
+    "operationId": "get_scan_api_v1_scans__scan_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "scan_id",
+      "required": true,
+      "schema": {
+       "title": "Scan Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ScanOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Get Scan",
+    "tags": [
+     "scans"
+    ]
+   }
+  },
+  "/api/v1/scans/{scan_id}/assets": {
+   "get": {
+    "operationId": "list_assets_api_v1_scans__scan_id__assets_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "scan_id",
+      "required": true,
+      "schema": {
+       "title": "Scan Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "asset_type",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Asset Type"
+      }
+     },
+     {
+      "in": "query",
+      "name": "provider",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Provider"
+      }
+     },
+     {
+      "in": "query",
+      "name": "layer",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Layer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "quantum_classification",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Quantum Classification"
+      }
+     },
+     {
+      "in": "query",
+      "name": "algorithm",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Algorithm"
+      }
+     },
+     {
+      "in": "query",
+      "name": "q",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 200,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Q"
+      }
+     },
+     {
+      "in": "query",
+      "name": "page",
+      "required": false,
+      "schema": {
+       "default": 1,
+       "maximum": 100000,
+       "minimum": 1,
+       "title": "Page",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "page_size",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 500,
+       "minimum": 1,
+       "title": "Page Size",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response List Assets Api V1 Scans  Scan Id  Assets Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Cryptographic asset inventory",
+    "tags": [
+     "assets"
+    ]
+   }
+  },
+  "/api/v1/scans/{scan_id}/assets/{asset_id}": {
+   "get": {
+    "operationId": "get_asset_api_v1_scans__scan_id__assets__asset_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "scan_id",
+      "required": true,
+      "schema": {
+       "title": "Scan Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "asset_id",
+      "required": true,
+      "schema": {
+       "title": "Asset Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Get Asset Api V1 Scans  Scan Id  Assets  Asset Id  Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Get Asset",
+    "tags": [
+     "assets"
+    ]
+   }
+  },
+  "/api/v1/scans/{scan_id}/cancel": {
+   "post": {
+    "operationId": "cancel_scan_api_v1_scans__scan_id__cancel_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "scan_id",
+      "required": true,
+      "schema": {
+       "title": "Scan Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ScanOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Request cancellation",
+    "tags": [
+     "scans"
+    ]
+   }
+  },
+  "/api/v1/scans/{scan_id}/cbom": {
+   "get": {
+    "operationId": "get_cbom_api_v1_scans__scan_id__cbom_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "scan_id",
+      "required": true,
+      "schema": {
+       "title": "Scan Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "download",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Download",
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "CycloneDX 1.6 CBOM (cbom.cdx.json)",
+    "tags": [
+     "cbom"
+    ]
+   }
+  },
+  "/api/v1/scans/{scan_id}/findings": {
+   "get": {
+    "operationId": "list_findings_api_v1_scans__scan_id__findings_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "scan_id",
+      "required": true,
+      "schema": {
+       "title": "Scan Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "severity",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Severity"
+      }
+     },
+     {
+      "in": "query",
+      "name": "status",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Status"
+      }
+     },
+     {
+      "in": "query",
+      "name": "layer",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Layer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "provider",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Provider"
+      }
+     },
+     {
+      "in": "query",
+      "name": "category",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Category"
+      }
+     },
+     {
+      "in": "query",
+      "name": "asset_id",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Asset Id"
+      }
+     },
+     {
+      "in": "query",
+      "name": "q",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 200,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Q"
+      }
+     },
+     {
+      "in": "query",
+      "name": "page",
+      "required": false,
+      "schema": {
+       "default": 1,
+       "maximum": 100000,
+       "minimum": 1,
+       "title": "Page",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "page_size",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 500,
+       "minimum": 1,
+       "title": "Page Size",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response List Findings Api V1 Scans  Scan Id  Findings Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Security findings (customer view)",
+    "tags": [
+     "findings"
+    ]
+   }
+  },
+  "/api/v1/scans/{scan_id}/findings/{finding_id}": {
+   "get": {
+    "operationId": "get_finding_api_v1_scans__scan_id__findings__finding_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "scan_id",
+      "required": true,
+      "schema": {
+       "title": "Scan Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "finding_id",
+      "required": true,
+      "schema": {
+       "title": "Finding Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Get Finding Api V1 Scans  Scan Id  Findings  Finding Id  Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Get Finding",
+    "tags": [
+     "findings"
+    ]
+   }
+  },
+  "/api/v1/scans/{scan_id}/pq-readiness": {
+   "get": {
+    "operationId": "pq_readiness_api_v1_scans__scan_id__pq_readiness_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "scan_id",
+      "required": true,
+      "schema": {
+       "title": "Scan Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Pq Readiness Api V1 Scans  Scan Id  Pq Readiness Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Post-quantum readiness (discovery coverage, classification coverage, readiness)",
+    "tags": [
+     "pq-readiness"
+    ]
+   }
+  },
+  "/api/v1/scans/{scan_id}/recommendations": {
+   "get": {
+    "operationId": "list_recommendations_api_v1_scans__scan_id__recommendations_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "scan_id",
+      "required": true,
+      "schema": {
+       "title": "Scan Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "finding_id",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Finding Id"
+      }
+     },
+     {
+      "in": "query",
+      "name": "page",
+      "required": false,
+      "schema": {
+       "default": 1,
+       "maximum": 100000,
+       "minimum": 1,
+       "title": "Page",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "page_size",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 500,
+       "minimum": 1,
+       "title": "Page Size",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response List Recommendations Api V1 Scans  Scan Id  Recommendations Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "AI / deterministic remediation recommendations (with provenance)",
+    "tags": [
+     "recommendations"
+    ]
+   }
+  },
+  "/api/v1/scans/{scan_id}/recommendations/generate": {
+   "post": {
+    "operationId": "generate_recs_api_v1_scans__scan_id__recommendations_generate_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "scan_id",
+      "required": true,
+      "schema": {
+       "title": "Scan Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/GenerateRecommendationsIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Generate Recs Api V1 Scans  Scan Id  Recommendations Generate Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Generate recommendations (AI when configured, deterministic fallback otherwise)",
+    "tags": [
+     "recommendations"
+    ]
+   }
+  },
+  "/api/v1/scans/{scan_id}/reports/findings.csv": {
+   "get": {
+    "operationId": "report_csv_api_v1_scans__scan_id__reports_findings_csv_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "scan_id",
+      "required": true,
+      "schema": {
+       "title": "Scan Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "cbom-findings.csv",
+    "tags": [
+     "reports"
+    ]
+   }
+  },
+  "/api/v1/scans/{scan_id}/reports/findings.json": {
+   "get": {
+    "operationId": "report_json_api_v1_scans__scan_id__reports_findings_json_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "scan_id",
+      "required": true,
+      "schema": {
+       "title": "Scan Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "download",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Download",
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Detailed findings JSON",
+    "tags": [
+     "reports"
+    ]
+   }
+  },
+  "/api/v1/scans/{scan_id}/reports/html": {
+   "get": {
+    "operationId": "report_html_api_v1_scans__scan_id__reports_html_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "scan_id",
+      "required": true,
+      "schema": {
+       "title": "Scan Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "download",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Download",
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Standalone cbom-report.html",
+    "tags": [
+     "reports"
+    ]
+   }
+  },
+  "/api/v1/scans/{scan_id}/reports/summary": {
+   "get": {
+    "operationId": "report_summary_api_v1_scans__scan_id__reports_summary_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "scan_id",
+      "required": true,
+      "schema": {
+       "title": "Scan Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "download",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Download",
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "summary.json",
+    "tags": [
+     "reports"
+    ]
+   }
+  },
+  "/api/v1/scans/{scan_id}/status": {
+   "get": {
+    "operationId": "scan_status_api_v1_scans__scan_id__status_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "scan_id",
+      "required": true,
+      "schema": {
+       "title": "Scan Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ScanStatusOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Scan Status",
+    "tags": [
+     "scans"
+    ]
+   }
+  },
+  "/api/v1/users": {
+   "get": {
+    "operationId": "list_users_api_v1_users_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/UserOut"
+         },
+         "title": "Response List Users Api V1 Users Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "List users of the organisation",
+    "tags": [
+     "auth",
+     "users"
+    ]
+   },
+   "post": {
+    "operationId": "create_user_api_v1_users_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/UserCreateIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UserOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Add a user",
+    "tags": [
+     "auth",
+     "users"
+    ]
+   }
+  },
+  "/api/v1/users/{user_id}": {
+   "delete": {
+    "operationId": "deactivate_user_api_v1_users__user_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "user_id",
+      "required": true,
+      "schema": {
+       "title": "User Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Deactivate a user",
+    "tags": [
+     "auth",
+     "users"
+    ]
+   }
+  }
+ }
+}
