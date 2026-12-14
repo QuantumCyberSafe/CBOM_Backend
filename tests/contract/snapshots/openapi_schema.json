@@ -4333,7 +4333,7 @@
       "description": "Validation Error"
      }
     },
-    "summary": "Submit a website enquiry (public; e-mailed to the QuantumCyberSafe team, not stored)",
+    "summary": "Submit a website enquiry (public; stored and e-mailed to the QuantumCyberSafe team)",
     "tags": [
      "contact"
     ]

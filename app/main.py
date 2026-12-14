@@ -1,6 +1,7 @@
 """FastAPI application factory."""
 from __future__ import annotations
 
+import logging
 from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI
@@ -16,7 +17,9 @@ from app.core.config import Settings, get_settings
 from app.core.exceptions import install_exception_handlers
 from app.core.logging import configure_logging
 from app.database.base import Base
-from app.database.session import get_engine, init_engine
+from app.database.session import check_database, get_engine, init_engine, safe_url
+
+log = logging.getLogger("qsafe.app")
 
 API_PREFIX = "/api/v1"
 APP_TITLE = "QuantumCyberSafe CBOM API"
@@ -31,6 +34,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or get_settings()
     configure_logging(settings.log_level, settings.log_json)
     init_engine(settings.DATABASE_URL)
+    log.info("database configured: %s", safe_url(settings.DATABASE_URL))   # password masked
     if settings.environment == "production":
         _assert_production_ready(settings)
 
@@ -67,8 +71,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             return get_swagger_ui_html(openapi_url=f"{API_PREFIX}/openapi.json", title=APP_TITLE)
 
     @app.get("/health", include_in_schema=False)
-    def health() -> dict:
-        return {"status": "ok"}   # liveness only: no version, dependency or environment details
+    def health(db: bool = False) -> JSONResponse:
+        # liveness only by default; ?db=true adds a database round trip (readiness). Never reveals versions,
+        # hosts or error text: details are available to operators via `python -m app.cli db-check`.
+        if not db:
+            return JSONResponse({"status": "ok"})
+        try:
+            check_database()
+        except Exception as exc:  # noqa: BLE001
+            log.warning("database readiness check failed: %s", type(exc).__name__)
+            return JSONResponse({"status": "unavailable", "database": "unavailable"}, status_code=503)
+        return JSONResponse({"status": "ok", "database": "ok"})
 
     return app
 

@@ -8,7 +8,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.database.session import get_engine
-from app.models.feedback import CustomerFeedback
+from app.models.feedback import ContactEnquiry, CustomerFeedback
 from app.services import public_forms_service as pf
 from tests.conftest import register
 from tests.integration.test_dashboard import _config, _scan, clock  # noqa: F401
@@ -68,6 +68,11 @@ def test_contact_delivers_via_resend(client, resend):
     assert url == pf.RESEND_API_URL and headers["Authorization"] == "Bearer re_test_key"
     assert payload["to"] == ["team@quantumcybersafe.com"] and payload["reply_to"] == "ada@example.com"
     assert "Demo Request" in payload["subject"] and ENQ["message"] in payload["text"]
+    with Session(get_engine()) as db:
+        row = db.scalar(select(ContactEnquiry))
+    assert (row.full_name, row.work_email, row.delivery_status, row.email_id) == \
+        ("Ada Lovelace", "ada@example.com", "delivered", "email-123")
+    assert row.delivered_at is not None and row.submitter_ip_hash and len(row.submitter_ip_hash) == 64
 
 
 def test_contact_validation(client, resend):
@@ -75,6 +80,8 @@ def test_contact_validation(client, resend):
                 {k: v for k, v in ENQ.items() if k != "inquiry_type"}):
         assert client.post(CONTACT, json=bad).status_code == 422
     assert resend == []
+    with Session(get_engine()) as db:
+        assert db.scalar(select(ContactEnquiry)) is None       # invalid input is never stored
 
 
 def test_contact_unconfigured_or_failing_is_503(client, settings, monkeypatch, caplog):
@@ -95,6 +102,9 @@ def test_contact_unconfigured_or_failing_is_503(client, settings, monkeypatch, c
     assert client.post(CONTACT, json=ENQ).status_code == 503
     assert "re_secret_value" not in caplog.text and "secret provider body" not in caplog.text
     assert ENQ["message"] not in caplog.text
+    with Session(get_engine()) as db:                         # every attempt is kept, marked undelivered
+        statuses = list(db.scalars(select(ContactEnquiry.delivery_status)))
+    assert statuses == ["delivery_failed"] * 3
 
 
 # ==================================================================== feedback ==

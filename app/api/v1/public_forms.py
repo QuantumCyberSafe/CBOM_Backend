@@ -55,9 +55,11 @@ class FeedbackOut(BaseModel):
 
 
 @router.post("/contact/enquiries", tags=["contact"], response_model=ContactEnquiryOut,
-             summary="Submit a website enquiry (public; e-mailed to the QuantumCyberSafe team, not stored)")
-def create_contact_enquiry(data: ContactEnquiryIn) -> ContactEnquiryOut:
-    email_id = svc.send_enquiry(data.full_name, str(data.work_email), data.inquiry_type, data.message)
+             summary="Submit a website enquiry (public; stored and e-mailed to the QuantumCyberSafe team)")
+def create_contact_enquiry(data: ContactEnquiryIn, request: Request, db: DB) -> ContactEnquiryOut:
+    email_id = svc.submit_enquiry(db, {"full_name": data.full_name, "work_email": str(data.work_email),
+                                       "inquiry_type": data.inquiry_type, "message": data.message},
+                                  client_ip(request, get_settings()))
     return ContactEnquiryOut(success=True, message=svc.CONTACT_OK, email_id=email_id)
 
 

@@ -9,6 +9,7 @@ from sqlalchemy import create_engine, pool
 import app.models  # noqa: F401  (registers every table on Base.metadata)
 from app.core.config import get_settings
 from app.database.base import Base
+from app.database.session import engine_options
 
 config = context.config
 if config.config_file_name is not None:
@@ -36,7 +37,9 @@ def run_migrations_online() -> None:
         with context.begin_transaction():
             context.run_migrations()
         return
-    engine = create_engine(_url(), poolclass=pool.NullPool)
+    url = _url()
+    opts = {k: v for k, v in engine_options(url).items() if k == "connect_args"}  # SSL/timeouts only (NullPool)
+    engine = create_engine(url, poolclass=pool.NullPool, **opts)
     with engine.connect() as connection:
         context.configure(connection=connection, target_metadata=target_metadata, compare_type=True,
                           render_as_batch=connection.dialect.name == "sqlite")

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from celery import Celery
+from celery.signals import worker_process_init
 
 from app.core.config import get_settings
 
@@ -15,3 +16,12 @@ celery_app.conf.update(
     # Retention purge (DATA_RETENTION_DAYS) once a day; requires `celery beat` to be running.
     beat_schedule={"qsafe-retention-purge": {"task": "qsafe.purge_expired_scans", "schedule": 24 * 3600}},
 )
+
+
+@worker_process_init.connect
+def _fresh_engine_per_process(**_):
+    """Prefork children must not share pooled database connections inherited from the parent process."""
+    from app.database import session
+    if session._engine is not None:
+        session._engine.dispose(close=False)
+        session._engine = session._SessionLocal = None

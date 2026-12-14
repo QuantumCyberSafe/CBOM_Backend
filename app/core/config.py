@@ -5,7 +5,7 @@ import os
 from functools import lru_cache
 from typing import Annotated, Literal
 
-from pydantic import Field, SecretStr, field_validator
+from pydantic import AliasChoices, Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 
@@ -22,7 +22,25 @@ class Settings(BaseSettings):
     log_json: bool = True
 
     # --- persistence / jobs -------------------------------------------------
-    DATABASE_URL: str = "postgresql+psycopg://admincbom:Qcyber4924@database-1.cyl0ekksy4wh.us-east-1.rds.amazonaws.com:5432/postgres?sslmode=require"
+    # DATABASE_URL, e.g. postgresql+psycopg://USER:PASSWORD@HOST:5432/DBNAME (never hard-code it here).
+    # Alternatively set DB_HOST, DB_PORT, DB_NAME, DB_USER and DB_PASSWORD; the URL is then assembled with proper
+    # escaping. Local development reaches the private RDS instance through an SSH tunnel (localhost:5433);
+    # the EC2 backend connects to the RDS endpoint on 5432 directly.
+    database_url: SecretStr | None = Field(None, validation_alias=AliasChoices("DATABASE_URL", "database_url"))
+    db_host: str | None = None
+    db_port: int = Field(5432, ge=1, le=65535)
+    db_name: str = "postgres"
+    db_user: str | None = None
+    db_password: SecretStr | None = None
+    # libpq sslmode for PostgreSQL: RDS requires TLS ("require"); use "verify-full" with DB_SSLROOTCERT on EC2
+    # to also verify the RDS certificate. A sslmode in DATABASE_URL takes precedence.
+    db_sslmode: Literal["disable", "allow", "prefer", "require", "verify-ca", "verify-full"] = "require"
+    db_sslrootcert: str | None = None
+    db_connect_timeout_seconds: int = Field(10, ge=1, le=120)
+    db_pool_size: int = Field(10, ge=1, le=100)
+    db_max_overflow: int = Field(20, ge=0, le=200)
+    db_pool_recycle_seconds: int = Field(1800, ge=30)
+    db_pool_timeout_seconds: int = Field(30, ge=1, le=300)
     database_echo: bool = False
     redis_url: str = "redis://localhost:6379/0"
     # celery = dispatch to Celery workers; inline = run synchronously (tests/dev);
@@ -93,6 +111,19 @@ class Settings(BaseSettings):
 
     # --- retention -----------------------------------------------------------
     data_retention_days: int = 365             # scans older than this may be purged by the retention job
+
+    @property
+    def DATABASE_URL(self) -> str:  # noqa: N802 - kept for existing callers (cli, workers, alembic)
+        """Effective database URL. Raises a clear error (without secrets) when nothing is configured."""
+        if self.database_url is not None and self.database_url.get_secret_value().strip():
+            return self.database_url.get_secret_value().strip()
+        if self.db_host:
+            from sqlalchemy.engine import URL
+            return URL.create("postgresql+psycopg", username=self.db_user,
+                              password=self.db_password.get_secret_value() if self.db_password else None,
+                              host=self.db_host, port=self.db_port, database=self.db_name
+                              ).render_as_string(hide_password=False)
+        raise ValueError("Database is not configured: set DATABASE_URL (or DB_HOST/DB_USER/DB_PASSWORD).")
 
     @field_validator("environment", mode="before")
     @classmethod

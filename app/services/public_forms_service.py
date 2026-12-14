@@ -1,11 +1,12 @@
-"""Public website forms: contact enquiries (delivered by e-mail via Resend, not persisted) and customer feedback
-(persisted for moderation as ``pending_review``). Never logs the submitter's message, the API key or the provider
+"""Public website forms: contact enquiries (stored, then delivered by e-mail via Resend) and customer feedback
+(stored for moderation as ``pending_review``). Never logs the submitter's message, the API key or the provider
 response body."""
 from __future__ import annotations
 
 import hashlib
 import hmac
 import logging
+from datetime import datetime, timezone
 from typing import Any
 
 import httpx
@@ -13,7 +14,7 @@ from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
 from app.core.exceptions import ServiceUnavailableError
-from app.models.feedback import CustomerFeedback
+from app.models.feedback import ContactEnquiry, CustomerFeedback
 
 log = logging.getLogger(__name__)
 RESEND_API_URL = "https://api.resend.com/emails"
@@ -67,3 +68,20 @@ def create_feedback(db: Session, data: dict[str, Any], ip: str | None) -> Custom
     db.commit()
     db.refresh(fb)
     return fb
+
+
+def submit_enquiry(db: Session, data: dict[str, str], ip: str | None) -> str | None:
+    """Store the enquiry, then deliver it. The stored row records the outcome (delivered / delivery_failed);
+    a delivery failure still answers 503 so the visitor knows the team was not notified."""
+    enq = ContactEnquiry(**data, delivery_status="received", submitter_ip_hash=ip_hash(ip))
+    db.add(enq)
+    db.commit()
+    try:
+        email_id = send_enquiry(data["full_name"], data["work_email"], data["inquiry_type"], data["message"])
+    except ServiceUnavailableError:
+        enq.delivery_status = "delivery_failed"
+        db.commit()
+        raise
+    enq.delivery_status, enq.email_id, enq.delivered_at = "delivered", email_id, datetime.now(timezone.utc)
+    db.commit()
+    return email_id

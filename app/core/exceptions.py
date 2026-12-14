@@ -84,6 +84,19 @@ def install_exception_handlers(app: FastAPI) -> None:
     async def _http(_: Request, exc: StarletteHTTPException):
         return JSONResponse(_body("http_error", str(exc.detail)), status_code=exc.status_code)
 
+    from sqlalchemy.exc import OperationalError
+    from sqlalchemy.exc import TimeoutError as PoolTimeoutError
+
+    async def _db_unavailable(_: Request, exc: Exception):
+        # connection refused / timed out / pool exhausted: a dependency outage, not a bug. The driver message is
+        # not logged or returned because it contains the database host.
+        log.error("database unavailable", extra={"error_type": type(exc).__name__})
+        return JSONResponse(_body("database_unavailable", "The database is temporarily unavailable. Please retry."),
+                            status_code=503, headers={"Retry-After": "5"})
+
+    app.add_exception_handler(OperationalError, _db_unavailable)
+    app.add_exception_handler(PoolTimeoutError, _db_unavailable)
+
     @app.exception_handler(Exception)
     async def _unhandled(_: Request, exc: Exception):
         log.error("unhandled error", extra={"error_type": type(exc).__name__})
