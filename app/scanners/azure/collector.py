@@ -17,6 +17,7 @@ from typing import Any
 from cryptography import x509
 
 from app.engine.algorithms import normalize_curve
+from app.scanners.auth.azure import build_azure_credential
 from app.scanners.base import (BaseCollector, CollectionContext, CollectorUnavailable, CredentialValidationResult,
                                GENERIC_VALIDATION_MESSAGES, ValidationCheck, classify_error, utcnow,
                                validation_status_for)
@@ -67,22 +68,8 @@ class AzureClientFactory:
         self._credential = None
 
     def credential(self):
-        if self._credential is not None:
-            return self._credential
-        try:
-            from azure import identity
-        except ImportError as exc:
-            raise CollectorUnavailable("azure-identity is not installed") from exc
-        if self.auth_method == "service_principal":
-            self._credential = identity.ClientSecretCredential(
-                tenant_id=self.creds["tenant_id"], client_id=self.creds["client_id"],
-                client_secret=self.creds["client_secret"])
-        elif self.auth_method == "azure_cli":
-            self._credential = identity.AzureCliCredential()
-        elif self.auth_method == "managed_identity":
-            self._credential = identity.ManagedIdentityCredential(client_id=self.creds.get("client_id"))
-        else:
-            self._credential = identity.DefaultAzureCredential(exclude_interactive_browser_credential=True)
+        if self._credential is None:
+            self._credential = build_azure_credential(self.auth_method, self.creds)
         return self._credential
 
     def subscription_client(self):
@@ -120,6 +107,27 @@ class AzureClientFactory:
     def secret_client(self, vault_url: str):
         from azure.keyvault.secrets import SecretClient
         return SecretClient(vault_url, self.credential())
+
+    def security_client(self, sub: str):
+        try:
+            from azure.mgmt.security import SecurityCenter
+        except ImportError as exc:
+            raise CollectorUnavailable("azure-mgmt-security is not installed") from exc
+        return SecurityCenter(self.credential(), sub)
+
+    def monitor_client(self, sub: str):
+        try:
+            from azure.mgmt.monitor import MonitorManagementClient
+        except ImportError as exc:
+            raise CollectorUnavailable("azure-mgmt-monitor is not installed") from exc
+        return MonitorManagementClient(self.credential(), sub)
+
+    def logs_client(self):
+        try:
+            from azure.monitor.query import LogsQueryClient
+        except ImportError as exc:
+            raise CollectorUnavailable("azure-monitor-query is not installed") from exc
+        return LogsQueryClient(self.credential())
 
     def token_probe(self) -> None:
         self.credential().get_token("https://management.azure.com/.default")
@@ -199,6 +207,9 @@ class AzureCollector(BaseCollector):
                 url = name if str(name).startswith("https://") else f"https://{name}.vault.azure.net"
                 if url.rstrip("/") not in self._scanned_vaults:
                     self._vault_data_plane(ctx, url.rstrip("/"), AssetLocation(vault=url.rstrip("/")), "key_vault")
+            if self.settings.get("threat_sources"):
+                from app.scanners.azure.threat import collect_azure_threats
+                collect_azure_threats(ctx, self.client_factory, self.settings, subs)
         finally:
             if hasattr(self.client_factory, "close"):
                 self.client_factory.close()

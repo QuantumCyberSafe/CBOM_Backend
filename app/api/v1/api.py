@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from fastapi import APIRouter
 
-from app.api.v1 import (auth, cbom, connectors, crypto_agility, dashboard, migration, policies, risk, scans,
+from app.api.v1 import (auth, cbom, cloud_security, connectors, crypto_agility, dashboard, migration, policies, risk, scans,
                         threat_intelligence, tls, compliance, public_forms, reports)
 
 api_router = APIRouter()
@@ -26,3 +26,4 @@ api_router.include_router(policies.router)
 api_router.include_router(compliance.router)
 api_router.include_router(reports.router)
 api_router.include_router(public_forms.router)
+api_router.include_router(cloud_security.router)

@@ -10,10 +10,12 @@ from app.models.policy import SecurityPolicy, SecurityPolicyVersion
 from app.models.recommendation import AIRecommendation
 from app.models.report import CbomRecord, ReportRecord
 from app.models.scan import CollectionError, DiscoveredResource, ProviderRun, ScanJob, ScanStatusHistory
+from app.models.threat import SecurityEventRecord, ThreatDetectionRecord
 from app.models.user import AuditLog, Tenant, User
 
 __all__ = [
     "AIRecommendation", "AuditLog", "CbomRecord", "ContactEnquiry", "CollectionError", "CredentialReference", "CryptoAsset", "CustomerFeedback",
     "DiscoveredResource", "EvidenceRecord", "Finding", "License", "MigrationPlan", "MigrationPlanItem", "ProviderConfiguration", "ProviderRun", "ReportRecord",
-    "ScanConfiguration", "ScanJob", "ScanStatusHistory", "SecurityPolicy", "SecurityPolicyVersion", "Tenant", "User",
+    "ScanConfiguration", "ScanJob", "ScanStatusHistory", "SecurityEventRecord", "SecurityPolicy", "SecurityPolicyVersion",
+    "Tenant", "ThreatDetectionRecord", "User",
 ]

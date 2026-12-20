@@ -75,6 +75,9 @@ class CollectionResult:
     limitations: list[str]
     message: str | None = None
     provider_config_id: str | None = None
+    # Threat telemetry (only populated when threat sources are configured for the provider)
+    events: list[Any] = field(default_factory=list)       # app.schemas.security.SecurityEvent
+    telemetry: list[Any] = field(default_factory=list)    # app.schemas.security.TelemetryStatus
 
     def counts(self) -> dict[str, int]:
         c = {s.value: 0 for s in ResourceStatus}
@@ -191,6 +194,9 @@ class CollectionContext:
         self.resources: list[ResourceRecord] = []
         self.errors: list[ErrorRecord] = []
         self.limitations: list[str] = []
+        self.events: list[Any] = []
+        self.telemetry: list[Any] = []
+        self._event_ids: set[str] = set()
         self._lock = threading.Lock()
 
     # -- cancellation
@@ -238,6 +244,21 @@ class CollectionContext:
         log.warning("collection error", extra={"provider": self.provider.value, "operation": operation,
                                                "error_type": etype})
         return rec
+
+    def add_event(self, event: Any) -> bool:
+        """Record a normalised SecurityEvent once (duplicates by event_id are ignored)."""
+        with self._lock:
+            if event.event_id in self._event_ids:
+                return False
+            self._event_ids.add(event.event_id)
+            self.events.append(event)
+        return True
+
+    def add_telemetry(self, status: Any) -> None:
+        if status.detail:
+            status.detail = self.sanitize(status.detail)[:500]
+        with self._lock:
+            self.telemetry.append(status)
 
     def limitation(self, text: str) -> None:
         if text not in self.limitations:
@@ -318,14 +339,15 @@ class BaseCollector(ABC):
                 status = ProviderRunStatus.PARTIAL
                 message = f"{len(ctx.errors)} collection error(s); {len(bad)} resource(s) not fully assessed"
             assessed = [r for r in ctx.resources if r.status in (ResourceStatus.INSPECTED, ResourceStatus.PARTIAL)]
-            if ctx.errors and not assessed and not ctx.assets:
+            if ctx.errors and not assessed and not ctx.assets and not ctx.events:
                 # nothing could be assessed at all: this is a failure, not a partial result
                 status = ProviderRunStatus.FAILED
                 message = f"No resources could be assessed ({len(ctx.errors)} collection error(s))"
         return CollectionResult(
             provider=self.provider, label=self.label, status=status, started_at=started, finished_at=utcnow(),
             assets=list(ctx.assets), resources=list(ctx.resources), errors=list(ctx.errors),
-            limitations=list(ctx.limitations), message=message)
+            limitations=list(ctx.limitations), message=message, events=list(ctx.events),
+            telemetry=list(ctx.telemetry))
 
     # -- helpers for subclasses -------------------------------------------------
     def _invalid(self, status: str, message: str, checks: list[ValidationCheck] | None = None

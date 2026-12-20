@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import os
 from functools import lru_cache
-from typing import Annotated, Literal
+from typing import Annotated, Any, Literal
 
 from pydantic import AliasChoices, Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
@@ -87,6 +87,8 @@ class Settings(BaseSettings):
     pq_min_classification_coverage_pct: float = 70.0
     pq_min_discovery_coverage_pct: float = 70.0
     cert_expiry_warning_days: int = 30
+    # Threat detection thresholds (JSON object; see app.engine.threat_detection.policy.ThreatDetectionPolicy)
+    threat_detection_policy: dict[str, Any] = Field(default_factory=dict)
 
     # --- API protection ----------------------------------------------------
     # OpenAPI/Swagger: "public" (dev), "authenticated" (served only with a valid admin token) or "disabled".
@@ -124,6 +126,13 @@ class Settings(BaseSettings):
                               host=self.db_host, port=self.db_port, database=self.db_name
                               ).render_as_string(hide_password=False)
         raise ValueError("Database is not configured: set DATABASE_URL (or DB_HOST/DB_USER/DB_PASSWORD).")
+
+    @field_validator("threat_detection_policy")
+    @classmethod
+    def _threat_policy(cls, v):
+        from app.engine.threat_detection.policy import ThreatDetectionPolicy
+        ThreatDetectionPolicy(**(v or {}))       # fail fast at startup on unknown keys / invalid thresholds
+        return v
 
     @field_validator("environment", mode="before")
     @classmethod

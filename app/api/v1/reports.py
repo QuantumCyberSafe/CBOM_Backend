@@ -14,13 +14,18 @@ from app.models.scan import ScanJob
 from app.services.dashboard_service import utc
 
 router = APIRouter(tags=["reports"])
-_PATHS = {"summary": "summary", "findings_json": "findings.json", "findings_csv": "findings.csv", "html": "html"}
+_PATHS = {"summary": "summary", "findings_json": "findings.json", "findings_csv": "findings.csv", "html": "html",
+          **{t: f"security/{t}" for t in ("crypto_inventory", "crypto_inventory_csv", "pqc_readiness",
+                                         "cloud_vulnerability", "threat_detection", "enterprise_json",
+                                         "enterprise_html")}}
 
 
 @router.get("/reports", summary="Stored scan reports (metadata and download links), newest first")
 def list_reports(p: CurrentUser, db: DB, pg: Paging,
                  scan_id: Annotated[str | None, Query(max_length=64, pattern=r"^[A-Za-z0-9-]+$")] = None,
-                 report_type: Literal["summary", "findings_json", "findings_csv", "html"] | None = None,
+                 report_type: Literal["summary", "findings_json", "findings_csv", "html", "crypto_inventory",
+                                      "crypto_inventory_csv", "pqc_readiness", "cloud_vulnerability",
+                                      "threat_detection", "enterprise_json", "enterprise_html"] | None = None,
                  generated_from: datetime | None = None, generated_to: datetime | None = None) -> dict:
     q = select(ReportRecord, ScanJob.name).join(ScanJob, ScanJob.id == ReportRecord.scan_id) \
         .where(ReportRecord.tenant_id == p.tenant_id, ScanJob.tenant_id == p.tenant_id)

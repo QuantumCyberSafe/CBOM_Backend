@@ -1,6 +1,7 @@
 """Scan configuration, credential validation, scan execution and scan result endpoints."""
 from __future__ import annotations
 
+import logging
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Query, Response, status
@@ -8,7 +9,8 @@ from sqlalchemy import Select, case, func, or_, select
 
 from app.api.deps import DB, Admin, Analyst, CurrentUser, Paging, get_scan_for_tenant, paged
 from app.core.config import get_settings
-from app.core.exceptions import ConflictError, NotFoundError, ServiceUnavailableError, ValidationFailedError
+from app.core.exceptions import (AppError, ConflictError, NotFoundError, ReportGenerationError, ServiceUnavailableError,
+                                 ValidationFailedError)
 from app.models.asset import CryptoAsset
 from app.models.finding import Finding
 from app.models.recommendation import AIRecommendation
@@ -25,6 +27,7 @@ from app.services.audit import audit
 from app.services.licensing import check_scan_allowed, get_entitlement, require_feature
 from app.services.outputs import public_attributes
 
+log = logging.getLogger("qsafe.api.scans")
 router = APIRouter()
 TERMINAL = {s.value for s in TERMINAL_SCAN_STATUSES}
 
@@ -379,10 +382,24 @@ def report_json(scan_id: str, p: CurrentUser, db: DB, download: bool = False) ->
     return _report(db, get_scan_for_tenant(db, scan_id, p, allow_latest=True), p.tenant_id, "findings_json", download)
 
 
-@router.get("/scans/{scan_id}/reports/html", tags=["reports"], summary="Standalone cbom-report.html")
-def report_html(scan_id: str, p: CurrentUser, db: DB, download: bool = False) -> Response:
+@router.get("/scans/{scan_id}/reports/html", tags=["reports"], summary="Standalone cbom-report.html",
+            description="Downloads the standalone report as an attachment (cbom-report.html). "
+                        "Pass download=false to display it inline instead.",
+            responses={200: {"content": {"text/html": {}}}})
+def report_html(scan_id: str, p: CurrentUser, db: DB, download: bool = True) -> Response:
     require_feature(get_entitlement(db, p.tenant_id), "html_reports")
-    return _report(db, get_scan_for_tenant(db, scan_id, p, allow_latest=True), p.tenant_id, "html", download)
+    s = get_scan_for_tenant(db, scan_id, p, allow_latest=True)
+    try:
+        resp = _report(db, s, p.tenant_id, "html", download)
+    except AppError:
+        raise
+    except Exception as exc:  # noqa: BLE001 - logged with type only; never leak internals to the client
+        log.error("HTML report retrieval failed", extra={"scan_id": s.id, "error_type": type(exc).__name__})
+        raise ReportGenerationError("The HTML report could not be produced for this scan.") from exc
+    if not resp.body:
+        log.error("stored HTML report is empty", extra={"scan_id": s.id})
+        raise ReportGenerationError("The HTML report could not be produced for this scan.")
+    return resp
 
 
 @router.get("/scans/{scan_id}/pq-readiness", tags=["pq-readiness"],

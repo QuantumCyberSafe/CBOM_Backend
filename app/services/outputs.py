@@ -28,6 +28,8 @@ class ScanOutputs:
     cbom_validation: dict[str, Any]
     summary: dict[str, Any]
     files: dict[str, tuple[str, str, bytes]]   # report_type -> (file_name, content_type, bytes)
+    risk_dimensions: dict[str, Any] | None = None
+    threat_summary: dict[str, Any] | None = None
 
 
 def resource_dict(r: ResourceRecord) -> dict[str, Any]:
@@ -62,7 +64,8 @@ def sha256(b: bytes) -> str:
 def build_outputs(*, scan: dict[str, Any], assets: list[NormalizedAsset], findings: list[FindingRecord],
                   provider_runs: list[dict[str, Any]], resources: list[ResourceRecord], errors: list[ErrorRecord],
                   app_settings: Any, organization: str | None = None,
-                  generated_at: datetime | None = None) -> ScanOutputs:
+                  generated_at: datetime | None = None, threat: Any = None) -> ScanOutputs:
+    """``threat`` is an :class:`app.engine.threat_detection.ThreatAnalysis` (None = no threat telemetry)."""
     generated_at = generated_at or datetime.now(timezone.utc)
     pq = compute_pq_readiness(assets, resources, min_discovery_pct=app_settings.pq_min_discovery_coverage_pct,
                               min_classification_pct=app_settings.pq_min_classification_coverage_pct)
@@ -89,4 +92,19 @@ def build_outputs(*, scan: dict[str, Any], assets: list[NormalizedAsset], findin
                  render_html(summary=summary, findings=customer_findings, assets=asset_dicts, pq=pq,
                              resources=res_dicts, errors=err_dicts, organization=organization)),
     }
-    return ScanOutputs(pq=pq, cbom=cbom, cbom_validation=cbom_validation, summary=summary, files=files)
+    # ---- enterprise security views (additive; existing outputs above are unchanged) ----
+    from app.engine.risk_dimensions import compute_risk_dimensions
+    from app.engine.threat_detection import analyze
+    from app.reports.security_reports import build_security_reports
+    threat = threat if threat is not None else analyze([], [], assets)
+    detections = [d.customer_view() for d in threat.detections]
+    telemetry = [t.model_dump(mode="json") for t in threat.telemetry]
+    threat_summary = json.loads(json.dumps(threat.summary, default=str))
+    risk = compute_risk_dimensions(findings=customer_findings, assets=asset_dicts, detections=detections,
+                                   threat_summary=threat_summary)
+    files.update(build_security_reports(
+        scan=scan, generated_at=generated_at, organization=organization, assets=asset_dicts,
+        findings=customer_findings, pq=pq, provider_runs=provider_runs, risk=risk, threat_summary=threat_summary,
+        detections=detections, telemetry=telemetry))
+    return ScanOutputs(pq=pq, cbom=cbom, cbom_validation=cbom_validation, summary=summary, files=files,
+                       risk_dimensions=risk, threat_summary=threat_summary)

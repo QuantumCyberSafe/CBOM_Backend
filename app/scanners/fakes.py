@@ -13,7 +13,8 @@ from typing import Any
 
 READ_VERB_PREFIXES = ("list", "get", "describe", "show", "select", "read", "fetch", "head", "iter", "search",
                       "lookup", "version", "exec_read", "stat", "listdir", "open_read", "connect", "close",
-                      "cursor", "execute", "credential", "client", "paginate", "get_paginator", "begin_list")
+                      "cursor", "execute", "credential", "client", "paginate", "get_paginator", "begin_list",
+                      "query")
 
 
 class AttrDict(dict):

@@ -27,12 +27,14 @@ from app.engine.assessment import assess
 from app.engine.findings.engine import evaluate
 from app.engine.findings.rules import EngineContext
 from app.engine.normalization import normalize
+from app.engine.threat_detection import analyze, load_policy
 from app.models.asset import CryptoAsset
 from app.models.configuration import CredentialReference
 from app.models.evidence import EvidenceRecord
 from app.models.finding import Finding
 from app.models.report import CbomRecord, ReportRecord
 from app.models.scan import CollectionError, DiscoveredResource, ProviderRun, ScanJob, ScanStatusHistory
+from app.models.threat import SecurityEventRecord, ThreatDetectionRecord
 from app.models.user import Tenant
 from app.scanners.base import CollectionContext, CollectionResult, ErrorRecord
 from app.scanners.registry import get_collector_class
@@ -187,6 +189,9 @@ class ScanRunner:
         errors = [x for r in results for x in r.errors]
         findings = evaluate(all_assets, resources, EngineContext(
             now=started_at, cert_expiry_warning_days=self.settings.cert_expiry_warning_days))
+        events = [x for r in results for x in r.events]
+        threat = analyze(events, [x for r in results for x in r.telemetry], all_assets,
+                         load_policy(self.settings.threat_detection_policy))
 
         # ---- final status -----------------------------------------------------------
         statuses = [r.status for r in results]
@@ -218,10 +223,11 @@ class ScanRunner:
             scan = db.get(ScanJob, scan_id)
             scan_meta["name"] = scan.name
             self._persist(db, scan, provider_run_dicts, resources, errors, all_assets, findings)
+            self._persist_threats(db, scan, events, threat)
             set_status(db, scan, scan.status, phase="reporting", progress=85, message="Generating CBOM and reports")
             outputs = build_outputs(scan=scan_meta, assets=all_assets, findings=findings,
                                     provider_runs=provider_run_dicts, resources=resources, errors=errors,
-                                    app_settings=self.settings, organization=organization)
+                                    app_settings=self.settings, organization=organization, threat=threat)
             cbom_bytes = outputs.files["cbom"][2]
             db.add(CbomRecord(scan_id=scan_id, tenant_id=scan.tenant_id, serial_number=outputs.cbom["serialNumber"],
                               spec_version="1.6", document=outputs.cbom,
@@ -233,7 +239,10 @@ class ScanRunner:
                 db.add(ReportRecord(scan_id=scan_id, tenant_id=scan.tenant_id, report_type=rtype, file_name=fname,
                                     content_type=ctype, content=content, sha256=sha256(content),
                                     size_bytes=len(content), metadata_={"generated_for_status": final.value}))
-            scan.summary = {**outputs.summary, "pq_readiness_detail": outputs.pq}
+            scan.summary = {**outputs.summary, "pq_readiness_detail": outputs.pq,
+                            "risk_dimensions": outputs.risk_dimensions,
+                            "threat_detection": {**(outputs.threat_summary or {}), "telemetry_sources": [
+                                t.model_dump(mode="json") for t in threat.telemetry]}}
             scan.finished_at = finished
             scan.duration_seconds = scan_meta["duration_seconds"]
             if final == ScanStatus.FAILED:
@@ -314,6 +323,25 @@ class ScanRunner:
                 expected_value=fd["evidence"]["expected_value"], collection_time=ev.collection_time,
                 confidence=ev.confidence.value, related_resource=ev.related_resource,
                 collection_status=ev.collection_status))
+        db.flush()
+
+    def _persist_threats(self, db: Session, scan: ScanJob, events, threat) -> None:
+        tid, sid = scan.tenant_id, scan.id
+        for e in events:
+            d = e.model_dump(mode="json")
+            db.add(SecurityEventRecord(
+                scan_id=sid, tenant_id=tid, event_id=e.event_id, provider=e.provider, source=e.source, kind=e.kind,
+                event_time=e.event_time, event_type=(e.event_type or None) and e.event_type[:200],
+                classification=e.provider_classification.value if e.provider_classification else None,
+                severity=e.severity.value, actor=(e.actor or None) and e.actor[:300],
+                source_ip=(e.source_ip or None) and e.source_ip[:64], outcome=e.outcome, resource_id=e.resource_id,
+                data=d))
+        for det in threat.detections:
+            db.add(ThreatDetectionRecord(
+                scan_id=sid, tenant_id=tid, detection_id=det.detection_id, detector_id=det.detector_id,
+                classification=det.classification.value, severity=det.severity.value, category=det.category[:60],
+                title=det.title[:400], provider=det.provider[:20], first_seen=det.first_seen, last_seen=det.last_seen,
+                event_count=det.event_count, data=det.customer_view()))
         db.flush()
 
     def _cleanup_ephemeral(self, scan_id: str) -> None:

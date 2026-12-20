@@ -15,8 +15,15 @@ azure-mgmt-sql~=4.0.0
 azure-mgmt-network~=33.2.0
 azure-mgmt-resource~=26.0.0
 azure-mgmt-subscription~=3.1.1
+# Azure threat telemetry (Defender for Cloud alerts, Activity Log, Log Analytics)
+azure-mgmt-security>=7.0.0
+azure-mgmt-monitor>=6.0.2
+azure-monitor-query~=2.0.0
 # GCP
 google-cloud-kms~=3.19.0
+# GCP threat telemetry (Security Command Center, Cloud Audit Logs)
+google-cloud-securitycenter>=1.30.0
+google-cloud-logging>=3.10.0
 # Kubernetes
 kubernetes~=37.0.3
 # Snowflake

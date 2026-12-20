@@ -12,7 +12,8 @@ from typing import Any
 from cryptography import x509
 
 from app.engine.algorithms import normalize_curve
-from app.scanners.base import (BaseCollector, CollectionContext, CollectorUnavailable, CredentialValidationResult,
+from app.scanners.auth.aws import AwsSessionProvider
+from app.scanners.base import (BaseCollector, CollectionContext, CredentialValidationResult,
                                GENERIC_VALIDATION_MESSAGES, ValidationCheck, classify_error, utcnow,
                                validation_status_for)
 from app.scanners.common import certificate_asset, certificate_metadata
@@ -40,46 +41,8 @@ ACM_KEY_ALGOS = {"RSA_1024": ("RSA", 1024, None), "RSA_2048": ("RSA", 2048, None
 ACM_ALL_KEY_TYPES = list(ACM_KEY_ALGOS)
 
 
-class AwsClientFactory:
-    def __init__(self, auth_method: str, credentials: dict[str, Any], settings: dict[str, Any]):
-        self.auth_method, self.creds, self.settings = auth_method, credentials, settings
-        self._session = None
-
-    def _base_session(self):
-        try:
-            import boto3
-        except ImportError as exc:
-            raise CollectorUnavailable("boto3 is not installed") from exc
-        if self.auth_method == "access_keys":
-            return boto3.Session(aws_access_key_id=self.creds["access_key_id"],
-                                 aws_secret_access_key=self.creds["secret_access_key"],
-                                 aws_session_token=self.creds.get("session_token"))
-        if self.auth_method == "profile":
-            return boto3.Session(profile_name=self.settings.get("profile_name"))
-        return boto3.Session()
-
-    def session(self):
-        if self._session is not None:
-            return self._session
-        base = self._base_session()
-        role = self.settings.get("role_arn")
-        if role:
-            import boto3
-            kwargs = {"RoleArn": role, "RoleSessionName": self.settings.get("role_session_name") or "qsafe-cbom",
-                      "DurationSeconds": 3600}
-            if self.creds.get("external_id"):
-                kwargs["ExternalId"] = self.creds["external_id"]
-            c = base.client("sts").assume_role(**kwargs)["Credentials"]
-            self._session = boto3.Session(aws_access_key_id=c["AccessKeyId"], aws_secret_access_key=c["SecretAccessKey"],
-                                          aws_session_token=c["SessionToken"])
-        else:
-            self._session = base
-        return self._session
-
-    def client(self, service: str, region: str | None = None):
-        from botocore.config import Config
-        cfg = Config(retries={"max_attempts": 5, "mode": "adaptive"}, user_agent_extra="qsafe-cbom-readonly")
-        return self.session().client(service, region_name=region, config=cfg)
+class AwsClientFactory(AwsSessionProvider):
+    """SDK client factory; authentication is provided by the shared :class:`AwsSessionProvider`."""
 
 
 def _pages(client: Any, op: str, key: str, **kwargs) -> list[Any]:
@@ -145,6 +108,9 @@ class AwsCollector(BaseCollector):
             self._cloudfront(ctx, account)
         if "iam_server_certificates" in comps:
             self._iam_certs(ctx, account)
+        if self.settings.get("threat_sources"):
+            from app.scanners.aws.threat import collect_aws_threats
+            collect_aws_threats(ctx, f, self.settings, account)
 
     # --------------------------------------------------------------------- KMS --
     def _kms(self, ctx: CollectionContext, account: str, region: str) -> None:

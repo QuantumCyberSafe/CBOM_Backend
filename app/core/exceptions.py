@@ -61,6 +61,11 @@ class ServiceUnavailableError(AppError):
     code = "service_unavailable"
 
 
+class ReportGenerationError(AppError):
+    status_code = 500
+    code = "report_generation_failed"
+
+
 def _body(code: str, message: str, details: dict | list | None = None) -> dict:
     return {"error": {"code": code, "message": message, "details": details or {},
                       "request_id": request_id_var.get()}}

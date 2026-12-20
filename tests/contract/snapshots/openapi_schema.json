@@ -1312,7 +1312,8 @@
       "enum": [
        "service_account",
        "application_default",
-       "fixture"
+       "fixture",
+       "workload_identity"
       ],
       "title": "Auth Method",
       "type": "string"
@@ -5069,7 +5070,14 @@
           "summary",
           "findings_json",
           "findings_csv",
-          "html"
+          "html",
+          "crypto_inventory",
+          "crypto_inventory_csv",
+          "pqc_readiness",
+          "cloud_vulnerability",
+          "threat_detection",
+          "enterprise_json",
+          "enterprise_html"
          ],
          "type": "string"
         },
@@ -6668,6 +6676,7 @@
   },
   "/api/v1/scans/{scan_id}/reports/html": {
    "get": {
+    "description": "Downloads the standalone report as an attachment (cbom-report.html). Pass download=false to display it inline instead.",
     "operationId": "report_html_api_v1_scans__scan_id__reports_html_get",
     "parameters": [
      {
@@ -6684,7 +6693,7 @@
       "name": "download",
       "required": false,
       "schema": {
-       "default": false,
+       "default": true,
        "title": "Download",
        "type": "boolean"
       }
@@ -6695,7 +6704,8 @@
       "content": {
        "application/json": {
         "schema": {}
-       }
+       },
+       "text/html": {}
       },
       "description": "Successful Response"
      },

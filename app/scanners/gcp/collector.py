@@ -5,11 +5,11 @@ through these APIs; only algorithm, purpose, protection level and rotation sched
 """
 from __future__ import annotations
 
-import json
 import re
 from datetime import timedelta
 from typing import Any
 
+from app.scanners.auth.gcp import build_gcp_credentials
 from app.scanners.base import (BaseCollector, CollectionContext, CollectorUnavailable, CredentialValidationResult,
                                GENERIC_VALIDATION_MESSAGES, ValidationCheck, classify_error, utcnow,
                                validation_status_for)
@@ -61,9 +61,17 @@ def gcp_algorithm(alg: str | None) -> tuple[str | None, str | None, int | None, 
 
 
 class GcpClientFactory:
+    """SDK client factory; authentication is provided by the shared ``build_gcp_credentials``."""
+
+    KMS_SCOPES = ["https://www.googleapis.com/auth/cloud-platform.read-only",
+                  "https://www.googleapis.com/auth/cloudkms"]
+
     def __init__(self, auth_method: str, credentials: dict[str, Any]):
         self.auth_method, self.creds = auth_method, credentials
         self._client = None
+
+    def credentials(self, scopes: list[str] | None = None):
+        return build_gcp_credentials(self.auth_method, self.creds, scopes)
 
     def kms_client(self):
         if self._client is not None:
@@ -72,22 +80,33 @@ class GcpClientFactory:
             from google.cloud import kms
         except ImportError as exc:
             raise CollectorUnavailable("google-cloud-kms is not installed") from exc
-        if self.auth_method == "service_account":
-            from google.oauth2 import service_account
-            info = json.loads(self.creds["service_account_json"])
-            creds = service_account.Credentials.from_service_account_info(
-                info, scopes=["https://www.googleapis.com/auth/cloud-platform.read-only",
-                              "https://www.googleapis.com/auth/cloudkms"])
-            self._client = kms.KeyManagementServiceClient(credentials=creds)
-        else:
-            self._client = kms.KeyManagementServiceClient()
+        creds = self.credentials(self.KMS_SCOPES)
+        self._client = kms.KeyManagementServiceClient(credentials=creds) if creds is not None \
+            else kms.KeyManagementServiceClient()
         return self._client
+
+    def scc_client(self):
+        try:
+            from google.cloud import securitycenter
+        except ImportError as exc:
+            raise CollectorUnavailable("google-cloud-securitycenter is not installed") from exc
+        creds = self.credentials()
+        return securitycenter.SecurityCenterClient(credentials=creds) if creds is not None \
+            else securitycenter.SecurityCenterClient()
+
+    def logging_client(self, project: str):
+        try:
+            from google.cloud import logging as gcl
+        except ImportError as exc:
+            raise CollectorUnavailable("google-cloud-logging is not installed") from exc
+        creds = self.credentials()
+        return gcl.Client(project=project, credentials=creds) if creds is not None else gcl.Client(project=project)
 
 
 class GcpCollector(BaseCollector):
     provider = Provider.GCP
     collector_name = "gcp-collector"
-    supported_auth_methods = ("service_account", "application_default", "fixture")
+    supported_auth_methods = ("service_account", "application_default", "workload_identity", "fixture")
 
     def default_client_factory(self):
         if self.auth_method == "fixture":
@@ -143,6 +162,9 @@ class GcpCollector(BaseCollector):
                     ctx.resource("key_ring", ring_name, name=ring_short, location=rloc)
                     for key in keys:
                         self._key(ctx, key, rloc)
+        if self.settings.get("threat_sources"):
+            from app.scanners.gcp.threat import collect_gcp_threats
+            collect_gcp_threats(ctx, self.client_factory, self.settings)
 
     def _key(self, ctx: CollectionContext, key: Any, rloc: AssetLocation) -> None:
         name = _ename(key)  # full resource name

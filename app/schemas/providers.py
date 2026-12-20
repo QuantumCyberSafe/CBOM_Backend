@@ -30,7 +30,13 @@ class _ProviderBase(_Strict):
         return not self.keep_credentials
 
 
+# ============================================================ threat telemetry ==
+THREAT_LOOKBACK_FIELD = dict(ge=1, le=2160, description="Threat telemetry look-back window in hours (max 90 days)")
+THREAT_MAX_EVENTS_FIELD = dict(ge=1, le=10000, description="Maximum events read per telemetry source and scope")
+_GUID = re.compile(r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
+
 # ======================================================================= Azure ==
+AzureThreatSource = Literal["defender", "activity_log", "entra_signin", "entra_audit", "keyvault_diagnostics"]
 AzureComponent = Literal["key_vault", "managed_hsm", "storage", "app_service", "sql", "application_gateway"]
 
 
@@ -46,7 +52,21 @@ class AzureSettings(_Strict):
                                  "application_gateway"])
     include_secret_metadata: bool = True
     max_items_per_vault: int = Field(5000, ge=1, le=100000)
+    threat_sources: list[AzureThreatSource] = Field(
+        default_factory=list, description="Opt-in threat telemetry sources (empty = cryptographic discovery only)")
+    log_analytics_workspace_ids: list[str] = Field(
+        default_factory=list, description="Log Analytics workspace ids for Entra sign-in/audit and Key Vault logs")
+    threat_lookback_hours: int = Field(24, **THREAT_LOOKBACK_FIELD)
+    threat_max_events: int = Field(500, **THREAT_MAX_EVENTS_FIELD)
     fixture_name: str | None = None
+
+    @field_validator("log_analytics_workspace_ids")
+    @classmethod
+    def _workspaces(cls, v):
+        for w in v:
+            if not _GUID.match(w):
+                raise ValueError("log analytics workspace ids must be GUIDs")
+        return v
 
 
 class AzureCredentials(_Strict):
@@ -74,6 +94,7 @@ class AzureProviderConfig(_ProviderBase):
 
 # ========================================================================= AWS ==
 AwsComponent = Literal["kms", "acm", "elbv2", "cloudfront", "iam_server_certificates"]
+AwsThreatSource = Literal["guardduty", "securityhub", "cloudtrail", "kms_audit"]
 
 
 class AwsSettings(_Strict):
@@ -83,6 +104,10 @@ class AwsSettings(_Strict):
     profile_name: str | None = None
     role_arn: str | None = Field(None, pattern=r"^arn:aws[a-z-]*:iam::\d{12}:role/[\w+=,.@/-]+$")
     role_session_name: str = "qsafe-cbom-readonly"
+    threat_sources: list[AwsThreatSource] = Field(
+        default_factory=list, description="Opt-in threat telemetry sources (empty = cryptographic discovery only)")
+    threat_lookback_hours: int = Field(24, **THREAT_LOOKBACK_FIELD)
+    threat_max_events: int = Field(500, **THREAT_MAX_EVENTS_FIELD)
     fixture_name: str | None = None
 
     @field_validator("regions")
@@ -123,9 +148,16 @@ class AwsProviderConfig(_ProviderBase):
 
 
 # ========================================================================= GCP ==
+GcpThreatSource = Literal["scc", "cloud_audit_logs", "kms_audit"]
+
+
 class GcpSettings(_Strict):
     project_ids: list[str] = Field(default_factory=list, min_length=0)
     locations: list[str] = Field(default_factory=lambda: ["global"])
+    threat_sources: list[GcpThreatSource] = Field(
+        default_factory=list, description="Opt-in threat telemetry sources (empty = cryptographic discovery only)")
+    threat_lookback_hours: int = Field(24, **THREAT_LOOKBACK_FIELD)
+    threat_max_events: int = Field(500, **THREAT_MAX_EVENTS_FIELD)
     fixture_name: str | None = None
 
     @field_validator("project_ids")
@@ -139,13 +171,16 @@ class GcpSettings(_Strict):
 
 class GcpCredentials(_Strict):
     service_account_json: SecretStr | None = None
+    external_account_json: SecretStr | None = Field(
+        None, description="Workload Identity Federation credential configuration (type external_account; contains "
+                          "no private key). Omit on GKE to use the metadata server.")
 
 
 class GcpProviderConfig(_ProviderBase):
     provider: Literal["gcp"]
     label: str | None = None
     enabled: bool = True
-    auth_method: Literal["service_account", "application_default", "fixture"]
+    auth_method: Literal["service_account", "application_default", "fixture", "workload_identity"]
     settings: GcpSettings = Field(default_factory=GcpSettings)
     credentials: GcpCredentials | None = None
 
@@ -165,6 +200,10 @@ class SnowflakeSettings(_Strict):
     role: str | None = None
     warehouse: str | None = None
     login_timeout: int = Field(20, ge=5, le=120)
+    threat_sources: list[Literal["login_history"]] = Field(
+        default_factory=list, description="Opt-in threat telemetry sources (empty = cryptographic discovery only)")
+    threat_lookback_hours: int = Field(24, **THREAT_LOOKBACK_FIELD)
+    threat_max_events: int = Field(500, **THREAT_MAX_EVENTS_FIELD)
     fixture_name: str | None = None
 
     @field_validator("account", "user", "role", "warehouse")

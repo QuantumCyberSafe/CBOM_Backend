@@ -21,6 +21,11 @@ ALLOWED_STATEMENTS = (
     re.compile(r"^SHOW PARAMETERS IN ACCOUNT$"),
     re.compile(r"^SELECT SYSTEM\$GET_CMK_INFO\(\)$"),
     re.compile(r"^SHOW STAGES IN ACCOUNT$"),
+    # threat telemetry: aggregated failed logins (ACCOUNT_USAGE view, read-only)
+    re.compile(r"^SELECT USER_NAME, CLIENT_IP, ERROR_CODE, COUNT\(\*\) AS EVENTS, MIN\(EVENT_TIMESTAMP\) AS FIRST_SEEN, "
+               r"MAX\(EVENT_TIMESTAMP\) AS LAST_SEEN FROM SNOWFLAKE\.ACCOUNT_USAGE\.LOGIN_HISTORY WHERE "
+               r"EVENT_TIMESTAMP >= DATEADD\('hour', -\d{1,4}, CURRENT_TIMESTAMP\(\)\) AND IS_SUCCESS = 'NO' "
+               r"GROUP BY USER_NAME, CLIENT_IP, ERROR_CODE ORDER BY EVENTS DESC LIMIT \d{1,5}$"),
 )
 CRYPTO_PARAMETERS = {"CLIENT_ENCRYPTION_KEY_SIZE", "PERIODIC_DATA_REKEYING"}
 DOC_ENCRYPTION = "https://docs.snowflake.com/en/user-guide/security-encryption-end-to-end"
@@ -246,11 +251,47 @@ class SnowflakeCollector(BaseCollector):
         finally:
             cur.close()
 
+        if "login_history" in (self.settings.get("threat_sources") or []):
+            self._login_history(ctx, conn, account)
+
         ctx.limitation("Snowflake: table data, UDF/procedure source, client drivers and negotiated TLS cipher "
                        "suites are not inspected. Default AES-256 encryption and TLS 1.2+ are recorded as "
                        "provider-documented behaviour, not live per-object observation.")
         ctx.limitation("Snowflake: external-stage cloud storage encryption (S3/Azure Blob/GCS SSE) is not "
                        "inspected by this collector.")
+
+    def _login_history(self, ctx: CollectionContext, conn: Any, account: str | None) -> None:
+        from app.scanners.threat_common import ThreatWindow, record_failure, record_ok, text, to_dt
+        from app.schemas.security import SecurityEvent, event_id_for
+        win = ThreatWindow(self.settings)
+        src = "snowflake.login_history"
+        sql = ("SELECT USER_NAME, CLIENT_IP, ERROR_CODE, COUNT(*) AS EVENTS, MIN(EVENT_TIMESTAMP) AS FIRST_SEEN, "
+               "MAX(EVENT_TIMESTAMP) AS LAST_SEEN FROM SNOWFLAKE.ACCOUNT_USAGE.LOGIN_HISTORY WHERE "
+               f"EVENT_TIMESTAMP >= DATEADD('hour', -{int(win.hours)}, CURRENT_TIMESTAMP()) AND IS_SUCCESS = 'NO' "
+               f"GROUP BY USER_NAME, CLIENT_IP, ERROR_CODE ORDER BY EVENTS DESC LIMIT {int(win.max_events) + 1}")
+        cur = conn.cursor()
+        try:
+            _read_only_execute(cur, sql)
+            rows = _rows(cur)
+        except Exception as exc:  # noqa: BLE001
+            record_failure(ctx, "snowflake", src, account, win, "LOGIN_HISTORY", exc)
+            return
+        finally:
+            cur.close()
+        count = 0
+        for r in rows[:win.max_events]:
+            native = f"{r.get('user_name')}|{r.get('client_ip')}|{r.get('error_code')}|{r.get('last_seen')}"
+            count += ctx.add_event(SecurityEvent(
+                event_id=event_id_for("snowflake", src, native), provider="snowflake", source=src, native_id=native,
+                kind="signin", event_time=to_dt(r.get("last_seen")), event_type="Login", title="Login",
+                actor=text(r.get("user_name")), source_ip=text(r.get("client_ip")), operation="Login",
+                outcome="failure", error_code=text(r.get("error_code")),
+                resource_id=f"snowflake://{account}", resource_type="SnowflakeAccount",
+                scope={"account": account},
+                attributes={"count": int(r.get("events") or 1), "first_seen": to_dt(r.get("first_seen"))}))
+        record_ok(ctx, "snowflake", src, account, win, count, len(rows) > win.max_events)
+        ctx.limitation("Snowflake: ACCOUNT_USAGE.LOGIN_HISTORY has up to 2 hours of latency; only failed logins "
+                       "are collected.")
 
     def _parameter_asset(self, ctx: CollectionContext, base: AssetLocation, key: str, row: dict, now) -> None:
         value = "" if row.get("value") is None else str(row.get("value")).strip()
