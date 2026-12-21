@@ -1,4 +1,4 @@
-"""Licensing, AI recommendation service (mocked Groq), cancellation and redaction."""
+"""Licence removal, AI recommendation service (mocked Groq), cancellation and redaction."""
 from __future__ import annotations
 
 import json
@@ -6,76 +6,28 @@ from datetime import datetime, timedelta, timezone
 
 import httpx
 import pytest
-from cryptography.hazmat.primitives import serialization
-from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from pydantic import SecretStr
 from sqlalchemy import select
 
-from scripts.issue_license import build_payload, sign_payload
 from tests.conftest import fixture_provider_payload
 
 
-# ---------------------------------------------------------------- licensing --
-@pytest.fixture()
-def vendor_key():
-    return Ed25519PrivateKey.generate()
+# ------------------------------------------------------- licensing removed --
+def test_licence_endpoints_removed(client, auth):
+    assert client.get("/api/v1/license", headers=auth).status_code == 404
+    assert client.post("/api/v1/license/activate", headers=auth, json={"license_key": "x" * 30}).status_code == 404
+    status = client.get("/api/v1/system/status", headers=auth).json()
+    assert "license" not in status
 
 
-@pytest.fixture()
-def licensed(settings, vendor_key, monkeypatch):
-    pem = vendor_key.public_key().public_bytes(serialization.Encoding.PEM,
-                                               serialization.PublicFormat.SubjectPublicKeyInfo).decode()
-    monkeypatch.setattr(settings, "license_public_key_pem", pem)
-    monkeypatch.setattr(settings, "license_enforcement", True)
-    return settings
-
-
-def test_license_lifecycle_and_enforcement(client, auth, licensed, vendor_key):
-    assert client.get("/api/v1/license", headers=auth).json()["status"] == "not_activated"
-    cfg = client.post("/api/v1/scans/configurations", headers=auth,
-                      json={"name": "c", "providers": fixture_provider_payload(["database", "network"])}).json()
-    assert client.post("/api/v1/scans", headers=auth, json={"configuration_id": cfg["id"]}).status_code == 402
-
-    # licence without the network provider, 1 scan/month
-    payload = build_payload("trial", "Example Org", max_scans=1, features=["provider:database", "cbom_export"])
-    key = sign_payload(vendor_key, payload)
-    r = client.post("/api/v1/license/activate", headers=auth, json={"license_key": key})
-    assert r.status_code == 200 and r.json()["status"] == "active" and r.json()["plan"] == "trial"
-    r = client.post("/api/v1/scans", headers=auth, json={"configuration_id": cfg["id"]})
-    assert r.status_code == 403 and r.json()["error"]["details"]["providers"] == ["network"]
-
-    db_only = client.post("/api/v1/scans/configurations", headers=auth,
-                          json={"name": "d", "providers": fixture_provider_payload(["database"])}).json()
-    r = client.post("/api/v1/scans", headers=auth, json={"configuration_id": db_only["id"]})
-    assert r.status_code == 202, r.text
-    sid = r.json()["id"]
-    assert client.get(f"/api/v1/scans/{sid}/cbom", headers=auth).status_code == 200
-    assert client.get(f"/api/v1/scans/{sid}/reports/html", headers=auth).status_code == 403   # not licensed
-    assert client.post("/api/v1/scans", headers=auth, json={"configuration_id": db_only["id"]}).status_code == 402
-
-
-def test_tampered_and_foreign_license_keys_rejected(client, auth, licensed, vendor_key):
-    key = sign_payload(vendor_key, build_payload("enterprise", "X"))
-    prefix, body, sig = key.split(".")
-    import base64
-    data = json.loads(base64.urlsafe_b64decode(body + "=" * (-len(body) % 4)))
-    data["max_users"] = 9999
-    forged_body = base64.urlsafe_b64encode(json.dumps(data).encode()).rstrip(b"=").decode()
-    for bad in (f"{prefix}.{forged_body}.{sig}", sign_payload(Ed25519PrivateKey.generate(), build_payload("annual", "X")),
-                "QSAFE1.garbage.garbage"):
-        r = client.post("/api/v1/license/activate", headers=auth, json={"license_key": bad})
-        assert r.status_code == 422 and r.json()["error"]["message"] == "Invalid licence key."
-    expired = build_payload("monthly", "X")
-    expired["expires_at"] = (datetime.now(timezone.utc) - timedelta(days=1)).isoformat()
-    assert client.post("/api/v1/license/activate", headers=auth,
-                       json={"license_key": sign_payload(vendor_key, expired)}).status_code == 422
-
-
-def test_user_limit(client, auth, licensed, vendor_key):
-    client.post("/api/v1/license/activate", headers=auth,
-                json={"license_key": sign_payload(vendor_key, build_payload("trial", "X", max_users=1))})
-    r = client.post("/api/v1/users", headers=auth, json={"email": "u2@example.com", "password": "Another-Passw0rd-1"})
-    assert r.status_code == 402
+def test_no_licence_gates_on_users_scans_or_reports(client, auth):
+    for i in range(3):     # no licence-based user limit
+        r = client.post("/api/v1/users", headers=auth, json={"email": f"u{i}@example.com", "password": "Another-Passw0rd-1"})
+        assert r.status_code == 201, r.text
+    sid = _scan(client, auth)
+    for path in ("cbom", "reports/html", "reports/summary"):
+        assert client.get(f"/api/v1/scans/{sid}/{path}", headers=auth).status_code == 200, path
+    assert client.post(f"/api/v1/scans/{sid}/recommendations/generate", headers=auth, json={}).status_code == 200
 
 
 # ------------------------------------------------------ AI recommendations --

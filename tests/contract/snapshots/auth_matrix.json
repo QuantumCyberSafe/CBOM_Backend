@@ -26,12 +26,6 @@
   "no_token": 401,
   "viewer": 200
  },
- "GET /api/v1/license": {
-  "analyst": 200,
-  "invalid_token": 401,
-  "no_token": 401,
-  "viewer": 200
- },
  "GET /api/v1/openapi.json": {
   "public": true
  },
@@ -162,12 +156,6 @@
  },
  "POST /api/v1/auth/register": {
   "public": true
- },
- "POST /api/v1/license/activate": {
-  "analyst": 403,
-  "invalid_token": 401,
-  "no_token": 401,
-  "viewer": 403
  },
  "POST /api/v1/scans": {
   "analyst": 202,

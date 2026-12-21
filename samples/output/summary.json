@@ -1,13 +1,13 @@
 {
   "schema_version": "qsafe-summary/1.0",
-  "generated_at": "2026-12-14T08:54:51.148387+00:00",
+  "generated_at": "2026-12-21T09:21:31.111661+00:00",
   "scan": {
-    "scan_id": "012fefb2-1e00-4373-857d-99044ea77da7",
+    "scan_id": "b8f02e24-37ca-45fb-85a0-912092de672d",
     "name": "Offline demo (all providers)",
     "status": "partial",
-    "started_at": "2026-12-14T08:54:49.044421+00:00",
-    "finished_at": "2026-12-14T08:54:50.475239+00:00",
-    "duration_seconds": 1.437,
+    "started_at": "2026-12-21T09:21:27.132418+00:00",
+    "finished_at": "2026-12-21T09:21:29.137123+00:00",
+    "duration_seconds": 2.009,
     "providers": [
       "application",
       "aws",
@@ -21,20 +21,20 @@
     ]
   },
   "totals": {
-    "assets": 183,
-    "findings": 194,
+    "assets": 187,
+    "findings": 197,
     "findings_by_severity": {
       "critical": 0,
-      "high": 23,
-      "medium": 34,
-      "low": 33,
-      "informational": 94,
+      "high": 24,
+      "medium": 33,
+      "low": 34,
+      "informational": 96,
       "unknown": 10
     },
     "findings_by_status": {
-      "confirmed_weakness": 55,
+      "confirmed_weakness": 56,
       "potential_risk": 35,
-      "informational": 94,
+      "informational": 96,
       "unknown": 7,
       "not_assessed": 3
     },
@@ -117,11 +117,11 @@
   "pq_readiness": {
     "status": "assessed",
     "label": "Assessed",
-    "pq_migration_readiness_pct": 7.5,
-    "quantum_resistant_share_pct": 37.2,
-    "classification_coverage_pct": 87.8,
+    "pq_migration_readiness_pct": 7.4,
+    "quantum_resistant_share_pct": 38.3,
+    "classification_coverage_pct": 88.1,
     "discovery_coverage_pct": 97.7,
-    "assessment_coverage_pct": 89.1,
+    "assessment_coverage_pct": 89.4,
     "reasons": []
   },
   "coverage": {
@@ -141,7 +141,7 @@
     ],
     "providers_failed": [],
     "resources": {
-      "inspected": 118,
+      "inspected": 122,
       "partial": 7,
       "inaccessible": 3,
       "unsupported": 0,
@@ -176,12 +176,12 @@
         "provider": "gcp",
         "label": "gcp",
         "status": "partial",
-        "resources_discovered": 18,
-        "resources_inspected": 17,
+        "resources_discovered": 22,
+        "resources_inspected": 21,
         "resources_partial": 0,
         "resources_inaccessible": 1,
         "resources_unsupported": 0,
-        "assets_found": 12,
+        "assets_found": 16,
         "message": "1 collection error(s); 1 resource(s) not fully assessed"
       },
       {
@@ -278,12 +278,12 @@
       "aws": 27,
       "network": 19,
       "kubernetes": 11,
-      "gcp": 6,
+      "gcp": 9,
       "database": 5,
       "snowflake": 3
     },
     "findings_by_layer": {
-      "cloud": 73,
+      "cloud": 76,
       "application": 43,
       "host": 40,
       "network": 19,
@@ -292,23 +292,23 @@
       "snowflake": 3
     },
     "findings_by_category": {
-      "Post-Quantum Readiness": 86,
+      "Post-Quantum Readiness": 87,
       "Protocol Configuration": 31,
-      "Cryptographic Weakness": 25,
+      "Cryptographic Weakness": 26,
       "Certificate Management": 21,
-      "Key Management": 14,
+      "Key Management": 15,
       "Assessment Coverage": 10,
       "Data Protection": 7
     },
     "findings_by_attack": {
-      "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)": 86,
+      "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)": 87,
       "Certificate validation failure / impersonation risk": 14,
       "Protocol downgrade / man-in-the-middle": 14,
-      "Not directly applicable": 11,
+      "Not directly applicable": 12,
       "RSA factoring attack": 9,
+      "Increased exposure following key compromise": 7,
       "Cryptographic downgrade or traffic interception": 6,
       "Hash collision attack": 6,
-      "Increased exposure following key compromise": 6,
       "Cleartext transmission / interception": 5,
       "Collision or preimage attack depending on use": 5,
       "SSH algorithm downgrade / weak key exchange": 5,
@@ -326,7 +326,7 @@
     },
     "assets_by_type": {
       "algorithm": 45,
-      "key": 40,
+      "key": 44,
       "protocol": 37,
       "certificate": 26,
       "encryption_configuration": 12,
@@ -336,9 +336,9 @@
       "keystore": 2
     },
     "assets_by_quantum_classification": {
-      "quantum_vulnerable": 86,
+      "quantum_vulnerable": 87,
+      "classical": 47,
       "not_assessed": 44,
-      "classical": 44,
       "post_quantum": 7,
       "unknown": 2
     },
@@ -347,8 +347,8 @@
       "host": 36,
       "azure": 29,
       "aws": 19,
+      "gcp": 16,
       "kubernetes": 13,
-      "gcp": 12,
       "network": 10,
       "snowflake": 8,
       "database": 4

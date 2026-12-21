@@ -207,12 +207,6 @@ def _assert_production_ready(s: Settings) -> None:
             "CREDENTIAL_ENCRYPTION_KEY is required"
         )
 
-    if not s.license_enforcement or not s.license_public_key_pem:
-        problems.append(
-            "LICENSE_ENFORCEMENT=true and "
-            "LICENSE_PUBLIC_KEY_PEM are required"
-        )
-
     if s.enable_fixture_providers:
         problems.append(
             "ENABLE_FIXTURE_PROVIDERS must be false"

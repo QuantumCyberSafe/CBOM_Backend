@@ -1,7 +1,7 @@
 """Self-service TLS scanner: a single-endpoint read-only network scan run through the normal scan pipeline.
 
 ``POST /tls/scan`` creates an ordinary scan job (kind ``tls_scanner``) with one network provider entry, so lifecycle,
-licensing, audit, worker dispatch, cancellation and result persistence are exactly those of ``POST /scans``. The
+audit, worker dispatch, cancellation and result persistence are exactly those of ``POST /scans``. The
 network collector's target policy (resolved + pinned addresses, metadata/link-local always denied) applies; TLS
 scanner scans additionally deny private ranges unless ``TLS_SCANNER_ALLOW_PRIVATE_TARGETS`` is set. Results are
 read back from the persisted assets and findings.

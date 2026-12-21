@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:012fefb2-1e00-4373-857d-99044ea77da7",
+  "serialNumber": "urn:uuid:b8f02e24-37ca-45fb-85a0-912092de672d",
   "version": 1,
   "metadata": {
     "tools": {
@@ -19,13 +19,13 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "scan/012fefb2-1e00-4373-857d-99044ea77da7",
-      "name": "CBOM scan 012fefb2-1e00-4373-857d-99044ea77da7"
+      "bom-ref": "scan/b8f02e24-37ca-45fb-85a0-912092de672d",
+      "name": "CBOM scan b8f02e24-37ca-45fb-85a0-912092de672d"
     },
     "properties": [
       {
         "name": "qsafe:scan_id",
-        "value": "012fefb2-1e00-4373-857d-99044ea77da7"
+        "value": "b8f02e24-37ca-45fb-85a0-912092de672d"
       },
       {
         "name": "qsafe:scan_status",
@@ -33,11 +33,11 @@
       },
       {
         "name": "qsafe:scan_started",
-        "value": "2026-12-14T08:54:49Z"
+        "value": "2026-12-21T09:21:27Z"
       },
       {
         "name": "qsafe:scan_finished",
-        "value": "2026-12-14T08:54:50Z"
+        "value": "2026-12-21T09:21:29Z"
       },
       {
         "name": "qsafe:providers",
@@ -48,7 +48,7 @@
         "value": "Example Org"
       }
     ],
-    "timestamp": "2026-12-14T08:54:50Z"
+    "timestamp": "2026-12-21T09:21:29Z"
   },
   "components": [
     {
@@ -772,6 +772,36 @@
         {
           "name": "qsafe:algorithm_family",
           "value": "ChaCha20"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/680de2ccdb837b87",
+      "name": "HMAC-SHA-1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "executionEnvironment": "unknown",
+          "implementationPlatform": "unknown",
+          "cryptoFunctions": [
+            "tag"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "qsafe:classical_status",
+          "value": "legacy"
+        },
+        {
+          "name": "qsafe:quantum_classification",
+          "value": "classical"
+        },
+        {
+          "name": "qsafe:algorithm_family",
+          "value": "HMAC"
         }
       ]
     },
@@ -1514,36 +1544,6 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "crypto/algorithm/680de2ccdb837b87",
-      "name": "HMAC-SHA-1",
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "mac",
-          "executionEnvironment": "unknown",
-          "implementationPlatform": "unknown",
-          "cryptoFunctions": [
-            "tag"
-          ]
-        }
-      },
-      "properties": [
-        {
-          "name": "qsafe:classical_status",
-          "value": "legacy"
-        },
-        {
-          "name": "qsafe:quantum_classification",
-          "value": "classical"
-        },
-        {
-          "name": "qsafe:algorithm_family",
-          "value": "HMAC"
-        }
-      ]
-    },
-    {
-      "type": "cryptographic-asset",
       "bom-ref": "crypto/algorithm/a6f52f715016e5dd",
       "name": "Ed25519",
       "cryptoProperties": {
@@ -1935,7 +1935,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -2032,7 +2032,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -2146,7 +2146,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -2254,7 +2254,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -2363,7 +2363,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -2470,7 +2470,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -2577,7 +2577,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -2684,7 +2684,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -2782,7 +2782,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -2879,7 +2879,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -2976,7 +2976,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -3085,7 +3085,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -3194,7 +3194,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -3301,7 +3301,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -3398,7 +3398,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -3510,7 +3510,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -3618,7 +3618,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -3728,7 +3728,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -3838,7 +3838,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -3948,7 +3948,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -4058,7 +4058,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -4172,7 +4172,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -4286,7 +4286,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -4396,7 +4396,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -4514,7 +4514,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -4624,7 +4624,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -4741,7 +4741,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:50Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -4855,7 +4855,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:50Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -4949,7 +4949,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:50Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -5042,7 +5042,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -5143,7 +5143,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -5248,7 +5248,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -5353,7 +5353,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -5454,7 +5454,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -5555,7 +5555,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -5655,7 +5655,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -5756,7 +5756,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -5857,7 +5857,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -5958,7 +5958,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -6057,7 +6057,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -6156,7 +6156,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -6255,7 +6255,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -6413,7 +6413,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -6559,7 +6559,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -6653,7 +6653,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -6747,7 +6747,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -6841,7 +6841,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -6936,7 +6936,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -7031,7 +7031,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -7139,7 +7139,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -7243,7 +7243,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -7346,7 +7346,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -7449,7 +7449,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -7552,7 +7552,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -7609,6 +7609,211 @@
       }
     },
     {
+      "bom-ref": "crypto/asset/ast-dc5bbd9577c4ccc5d625",
+      "name": "Cloud KMS key legacy-webhook-hmac-sha1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/legacy-webhook-hmac-sha1",
+            "additionalContext": "project=qsafe-demo-prod, region=global, service=Cloud KMS, resource=projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/legacy-webhook-hmac-sha1, resource_name=legacy-webhook-hmac-sha1, key_ring=app-keys"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsafe:asset_id",
+          "value": "ast-dc5bbd9577c4ccc5d625"
+        },
+        {
+          "name": "qsafe:asset_type",
+          "value": "key"
+        },
+        {
+          "name": "qsafe:provider",
+          "value": "gcp"
+        },
+        {
+          "name": "qsafe:layer",
+          "value": "cloud"
+        },
+        {
+          "name": "qsafe:purpose",
+          "value": "mac"
+        },
+        {
+          "name": "qsafe:evidence_status",
+          "value": "observed"
+        },
+        {
+          "name": "qsafe:evidence_source",
+          "value": "cloudkms.cryptoKeys.list (versionTemplate, rotationPeriod)"
+        },
+        {
+          "name": "qsafe:collector",
+          "value": "gcp-collector"
+        },
+        {
+          "name": "qsafe:collection_time",
+          "value": "2026-12-21T09:21:27Z"
+        },
+        {
+          "name": "qsafe:exposure",
+          "value": "unknown"
+        },
+        {
+          "name": "qsafe:classical_status",
+          "value": "legacy"
+        },
+        {
+          "name": "qsafe:quantum_classification",
+          "value": "classical"
+        },
+        {
+          "name": "qsafe:location:project",
+          "value": "qsafe-demo-prod"
+        },
+        {
+          "name": "qsafe:location:region",
+          "value": "global"
+        },
+        {
+          "name": "qsafe:location:service",
+          "value": "Cloud KMS"
+        },
+        {
+          "name": "qsafe:location:resource",
+          "value": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/legacy-webhook-hmac-sha1"
+        },
+        {
+          "name": "qsafe:location:resource_name",
+          "value": "legacy-webhook-hmac-sha1"
+        },
+        {
+          "name": "qsafe:location:key_ring",
+          "value": "app-keys"
+        },
+        {
+          "name": "qsafe:rotation_status",
+          "value": "not_supported"
+        }
+      ],
+      "type": "cryptographic-asset",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "secret-key",
+          "id": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/legacy-webhook-hmac-sha1",
+          "algorithmRef": "crypto/algorithm/680de2ccdb837b87",
+          "securedBy": {
+            "mechanism": "software"
+          }
+        }
+      }
+    },
+    {
+      "bom-ref": "crypto/asset/ast-a3c11c3ed5fca3e3e2cf",
+      "name": "Cloud KMS key partner-envelope-rsa2048",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/partner-envelope-rsa2048",
+            "additionalContext": "project=qsafe-demo-prod, region=global, service=Cloud KMS, resource=projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/partner-envelope-rsa2048, resource_name=partner-envelope-rsa2048, key_ring=app-keys"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsafe:asset_id",
+          "value": "ast-a3c11c3ed5fca3e3e2cf"
+        },
+        {
+          "name": "qsafe:asset_type",
+          "value": "key"
+        },
+        {
+          "name": "qsafe:provider",
+          "value": "gcp"
+        },
+        {
+          "name": "qsafe:layer",
+          "value": "cloud"
+        },
+        {
+          "name": "qsafe:purpose",
+          "value": "encryption"
+        },
+        {
+          "name": "qsafe:evidence_status",
+          "value": "observed"
+        },
+        {
+          "name": "qsafe:evidence_source",
+          "value": "cloudkms.cryptoKeys.list (versionTemplate, rotationPeriod)"
+        },
+        {
+          "name": "qsafe:collector",
+          "value": "gcp-collector"
+        },
+        {
+          "name": "qsafe:collection_time",
+          "value": "2026-12-21T09:21:27Z"
+        },
+        {
+          "name": "qsafe:exposure",
+          "value": "unknown"
+        },
+        {
+          "name": "qsafe:classical_status",
+          "value": "acceptable"
+        },
+        {
+          "name": "qsafe:quantum_classification",
+          "value": "quantum_vulnerable"
+        },
+        {
+          "name": "qsafe:location:project",
+          "value": "qsafe-demo-prod"
+        },
+        {
+          "name": "qsafe:location:region",
+          "value": "global"
+        },
+        {
+          "name": "qsafe:location:service",
+          "value": "Cloud KMS"
+        },
+        {
+          "name": "qsafe:location:resource",
+          "value": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/partner-envelope-rsa2048"
+        },
+        {
+          "name": "qsafe:location:resource_name",
+          "value": "partner-envelope-rsa2048"
+        },
+        {
+          "name": "qsafe:location:key_ring",
+          "value": "app-keys"
+        },
+        {
+          "name": "qsafe:rotation_status",
+          "value": "not_supported"
+        }
+      ],
+      "type": "cryptographic-asset",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "key",
+          "id": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/partner-envelope-rsa2048",
+          "size": 2048,
+          "algorithmRef": "crypto/algorithm/6fcb13530325bc3e",
+          "securedBy": {
+            "mechanism": "software"
+          }
+        }
+      }
+    },
+    {
       "bom-ref": "crypto/asset/ast-d06d7316769e9e989814",
       "name": "Cloud KMS key firmware-mldsa",
       "evidence": {
@@ -7654,7 +7859,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -7756,7 +7961,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -7858,7 +8063,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -7960,7 +8165,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -8062,7 +8267,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -8170,7 +8375,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -8228,6 +8433,214 @@
       }
     },
     {
+      "bom-ref": "crypto/asset/ast-ed3063d80c7eedcda9a9",
+      "name": "Cloud KMS key backups-cmek",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/backups-cmek",
+            "additionalContext": "project=qsafe-demo-prod, region=us-east1, service=Cloud KMS, resource=projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/backups-cmek, resource_name=backups-cmek, key_ring=data-keys"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsafe:asset_id",
+          "value": "ast-ed3063d80c7eedcda9a9"
+        },
+        {
+          "name": "qsafe:asset_type",
+          "value": "key"
+        },
+        {
+          "name": "qsafe:provider",
+          "value": "gcp"
+        },
+        {
+          "name": "qsafe:layer",
+          "value": "cloud"
+        },
+        {
+          "name": "qsafe:purpose",
+          "value": "encryption"
+        },
+        {
+          "name": "qsafe:evidence_status",
+          "value": "observed"
+        },
+        {
+          "name": "qsafe:evidence_source",
+          "value": "cloudkms.cryptoKeys.list (versionTemplate, rotationPeriod)"
+        },
+        {
+          "name": "qsafe:collector",
+          "value": "gcp-collector"
+        },
+        {
+          "name": "qsafe:collection_time",
+          "value": "2026-12-21T09:21:27Z"
+        },
+        {
+          "name": "qsafe:exposure",
+          "value": "unknown"
+        },
+        {
+          "name": "qsafe:classical_status",
+          "value": "recommended"
+        },
+        {
+          "name": "qsafe:quantum_classification",
+          "value": "classical"
+        },
+        {
+          "name": "qsafe:location:project",
+          "value": "qsafe-demo-prod"
+        },
+        {
+          "name": "qsafe:location:region",
+          "value": "us-east1"
+        },
+        {
+          "name": "qsafe:location:service",
+          "value": "Cloud KMS"
+        },
+        {
+          "name": "qsafe:location:resource",
+          "value": "projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/backups-cmek"
+        },
+        {
+          "name": "qsafe:location:resource_name",
+          "value": "backups-cmek"
+        },
+        {
+          "name": "qsafe:location:key_ring",
+          "value": "data-keys"
+        },
+        {
+          "name": "qsafe:rotation_status",
+          "value": "not_configured"
+        }
+      ],
+      "type": "cryptographic-asset",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "secret-key",
+          "id": "projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/backups-cmek",
+          "state": "active",
+          "size": 256,
+          "algorithmRef": "crypto/algorithm/68993370721ed3dd",
+          "securedBy": {
+            "mechanism": "hsm"
+          }
+        }
+      }
+    },
+    {
+      "bom-ref": "crypto/asset/ast-dc0a5280cbedb5c8b04d",
+      "name": "Cloud KMS key retired-cmek",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/retired-cmek",
+            "additionalContext": "project=qsafe-demo-prod, region=us-east1, service=Cloud KMS, resource=projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/retired-cmek, resource_name=retired-cmek, key_ring=data-keys"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsafe:asset_id",
+          "value": "ast-dc0a5280cbedb5c8b04d"
+        },
+        {
+          "name": "qsafe:asset_type",
+          "value": "key"
+        },
+        {
+          "name": "qsafe:provider",
+          "value": "gcp"
+        },
+        {
+          "name": "qsafe:layer",
+          "value": "cloud"
+        },
+        {
+          "name": "qsafe:purpose",
+          "value": "encryption"
+        },
+        {
+          "name": "qsafe:evidence_status",
+          "value": "observed"
+        },
+        {
+          "name": "qsafe:evidence_source",
+          "value": "cloudkms.cryptoKeys.list (versionTemplate, rotationPeriod)"
+        },
+        {
+          "name": "qsafe:collector",
+          "value": "gcp-collector"
+        },
+        {
+          "name": "qsafe:collection_time",
+          "value": "2026-12-21T09:21:27Z"
+        },
+        {
+          "name": "qsafe:exposure",
+          "value": "unknown"
+        },
+        {
+          "name": "qsafe:classical_status",
+          "value": "recommended"
+        },
+        {
+          "name": "qsafe:quantum_classification",
+          "value": "classical"
+        },
+        {
+          "name": "qsafe:location:project",
+          "value": "qsafe-demo-prod"
+        },
+        {
+          "name": "qsafe:location:region",
+          "value": "us-east1"
+        },
+        {
+          "name": "qsafe:location:service",
+          "value": "Cloud KMS"
+        },
+        {
+          "name": "qsafe:location:resource",
+          "value": "projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/retired-cmek"
+        },
+        {
+          "name": "qsafe:location:resource_name",
+          "value": "retired-cmek"
+        },
+        {
+          "name": "qsafe:location:key_ring",
+          "value": "data-keys"
+        },
+        {
+          "name": "qsafe:rotation_status",
+          "value": "not_configured"
+        }
+      ],
+      "type": "cryptographic-asset",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "secret-key",
+          "id": "projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/retired-cmek",
+          "state": "suspended",
+          "size": 256,
+          "algorithmRef": "crypto/algorithm/68993370721ed3dd",
+          "securedBy": {
+            "mechanism": "software"
+          }
+        }
+      }
+    },
+    {
       "bom-ref": "crypto/asset/ast-0553ca38ad8d92b15c5d",
       "name": "Snowflake-managed encryption at rest",
       "evidence": {
@@ -8273,7 +8686,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -8375,7 +8788,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -8457,7 +8870,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -8551,7 +8964,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -8648,7 +9061,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -8741,7 +9154,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -8847,7 +9260,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -8948,7 +9361,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -9054,7 +9467,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -9173,7 +9586,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -9272,7 +9685,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -9371,7 +9784,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -9492,7 +9905,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -9619,7 +10032,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -9718,7 +10131,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -9831,7 +10244,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -9930,7 +10343,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -10029,7 +10442,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -10152,7 +10565,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -10239,7 +10652,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -10326,7 +10739,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -10413,7 +10826,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -10500,7 +10913,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -10587,7 +11000,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -10666,7 +11079,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -10745,7 +11158,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -10824,7 +11237,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -10911,7 +11324,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -10989,7 +11402,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -11066,7 +11479,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -11145,7 +11558,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -11224,7 +11637,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -11304,7 +11717,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -11387,7 +11800,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -11470,7 +11883,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -11553,7 +11966,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -11636,7 +12049,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -11719,7 +12132,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -11802,7 +12215,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -11885,7 +12298,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -11968,7 +12381,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -12051,7 +12464,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -12134,7 +12547,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -12217,7 +12630,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -12300,7 +12713,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -12383,7 +12796,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -12466,7 +12879,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -12563,7 +12976,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -12660,7 +13073,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -12743,7 +13156,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -12833,7 +13246,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -12915,7 +13328,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -12992,7 +13405,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -13069,7 +13482,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:27Z"
         },
         {
           "name": "qsafe:exposure",
@@ -13148,7 +13561,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -13225,7 +13638,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -13302,7 +13715,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -13379,7 +13792,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -13456,7 +13869,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -13533,7 +13946,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -13610,7 +14023,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -13687,7 +14100,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -13764,7 +14177,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -13841,7 +14254,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -13920,7 +14333,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -14012,7 +14425,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -14104,7 +14517,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -14196,7 +14609,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -14288,7 +14701,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -14380,7 +14793,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -14472,7 +14885,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -14564,7 +14977,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -14656,7 +15069,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -14748,7 +15161,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -14840,7 +15253,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -14930,7 +15343,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -15016,7 +15429,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -15101,7 +15514,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -15178,7 +15591,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -15265,7 +15678,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -15353,7 +15766,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -15449,7 +15862,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -15526,7 +15939,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -15604,7 +16017,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -15687,7 +16100,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -15770,7 +16183,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -15853,7 +16266,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -15937,7 +16350,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -16025,7 +16438,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -16112,7 +16525,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -16200,7 +16613,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -16288,7 +16701,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -16376,7 +16789,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -16464,7 +16877,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -16552,7 +16965,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -16640,7 +17053,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -16728,7 +17141,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -16816,7 +17229,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -16904,7 +17317,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -16991,7 +17404,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -17079,7 +17492,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -17167,7 +17580,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -17255,7 +17668,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -17343,7 +17756,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -17431,7 +17844,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -17519,7 +17932,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -17604,7 +18017,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -17689,7 +18102,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -17774,7 +18187,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -17859,7 +18272,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -17944,7 +18357,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -18038,7 +18451,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -18132,7 +18545,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -18226,7 +18639,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -18320,7 +18733,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -18417,7 +18830,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -18514,7 +18927,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -18607,7 +19020,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -18696,7 +19109,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -18785,7 +19198,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -18899,7 +19312,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -18993,7 +19406,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -19095,7 +19508,7 @@
         },
         {
           "name": "qsafe:collection_time",
-          "value": "2026-12-14T08:54:49Z"
+          "value": "2026-12-21T09:21:28Z"
         },
         {
           "name": "qsafe:exposure",
@@ -19592,6 +20005,12 @@
       ]
     },
     {
+      "ref": "crypto/asset/ast-a3c11c3ed5fca3e3e2cf",
+      "dependsOn": [
+        "crypto/algorithm/6fcb13530325bc3e"
+      ]
+    },
+    {
       "ref": "crypto/asset/ast-a5929d43525a97b63e3b",
       "dependsOn": [
         "crypto/algorithm/68993370721ed3dd",
@@ -19841,6 +20260,18 @@
       ]
     },
     {
+      "ref": "crypto/asset/ast-dc0a5280cbedb5c8b04d",
+      "dependsOn": [
+        "crypto/algorithm/68993370721ed3dd"
+      ]
+    },
+    {
+      "ref": "crypto/asset/ast-dc5bbd9577c4ccc5d625",
+      "dependsOn": [
+        "crypto/algorithm/680de2ccdb837b87"
+      ]
+    },
+    {
       "ref": "crypto/asset/ast-dc66fc107eae1397b943",
       "dependsOn": [
         "crypto/algorithm/09ac88df7f13ce74"
@@ -19904,6 +20335,12 @@
       "dependsOn": [
         "crypto/algorithm/af6648a1d7033b66",
         "crypto/algorithm/b35ca2105cafba33"
+      ]
+    },
+    {
+      "ref": "crypto/asset/ast-ed3063d80c7eedcda9a9",
+      "dependsOn": [
+        "crypto/algorithm/68993370721ed3dd"
       ]
     },
     {
@@ -19971,6 +20408,64 @@
   ],
   "vulnerabilities": [
     {
+      "bom-ref": "finding/CBOM-56894BFB000C",
+      "id": "CBOM-56894BFB000C",
+      "source": {
+        "name": "QuantumCyberSafe CBOM Scanner"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "QuantumCyberSafe CBOM Scanner"
+          },
+          "severity": "high",
+          "method": "other"
+        }
+      ],
+      "description": "Expired Certificate: Certificate expired 1 day(s) before the scan (not_after 2026-12-20T00:00:00+00:00). It is presented by / attached to a live service.",
+      "detail": "Threat scenario (Certificate validation failure / impersonation risk): Clients may reject the service, or be configured to ignore validation errors, which increases the risk of impersonation and man-in-the-middle attacks. Impact: Clients may fail validation or be pushed to bypass it, enabling impersonation.",
+      "recommendation": "Renew or replace the certificate and remove expired certificates from service configuration.",
+      "properties": [
+        {
+          "name": "qsafe:finding_status",
+          "value": "potential_risk"
+        },
+        {
+          "name": "qsafe:category",
+          "value": "Certificate Management"
+        },
+        {
+          "name": "qsafe:layer",
+          "value": "kubernetes"
+        },
+        {
+          "name": "qsafe:provider",
+          "value": "kubernetes"
+        },
+        {
+          "name": "qsafe:confidence",
+          "value": "medium"
+        }
+      ],
+      "cwes": [
+        298
+      ],
+      "references": [
+        {
+          "id": "RFC 5280 \u2014 Internet X.509 PKI Certificate and CRL Profile",
+          "source": {
+            "name": "RFC 5280 \u2014 Internet X.509 PKI Certificate and CRL Profile",
+            "url": "https://www.rfc-editor.org/rfc/rfc5280"
+          }
+        }
+      ],
+      "affects": [
+        {
+          "ref": "crypto/asset/ast-f510ea80d8f53ac369af"
+        }
+      ]
+    },
+    {
       "bom-ref": "finding/CBOM-E9DE4F5C4436",
       "id": "CBOM-E9DE4F5C4436",
       "source": {
@@ -19985,7 +20480,7 @@
           "method": "other"
         }
       ],
-      "description": "Expired Certificate: Certificate expired 43 day(s) before the scan (not_after 2026-11-01T00:00:00+00:00). It is presented by / attached to a live service.",
+      "description": "Expired Certificate: Certificate expired 50 day(s) before the scan (not_after 2026-11-01T00:00:00+00:00). It is presented by / attached to a live service.",
       "detail": "Threat scenario (Certificate validation failure / impersonation risk): Clients may reject the service, or be configured to ignore validation errors, which increases the risk of impersonation and man-in-the-middle attacks. Impact: Clients may fail validation or be pushed to bypass it, enabling impersonation.",
       "recommendation": "Renew or replace the certificate and remove expired certificates from service configuration.",
       "properties": [
@@ -21555,64 +22050,6 @@
       ]
     },
     {
-      "bom-ref": "finding/CBOM-0C63F72EABF2",
-      "id": "CBOM-0C63F72EABF2",
-      "source": {
-        "name": "QuantumCyberSafe CBOM Scanner"
-      },
-      "ratings": [
-        {
-          "source": {
-            "name": "QuantumCyberSafe CBOM Scanner"
-          },
-          "severity": "medium",
-          "method": "other"
-        }
-      ],
-      "description": "Certificate Expiring Soon: Certificate expires in 5 day(s) (not_after 2026-12-20T00:00:00+00:00).",
-      "detail": "Threat scenario (Certificate validation failure / impersonation risk): Clients may reject the service, or be configured to ignore validation errors, which increases the risk of impersonation and man-in-the-middle attacks. Impact: Service interruption or validation failures when the certificate expires.",
-      "recommendation": "Renew the certificate before expiry; automate renewal where possible.",
-      "properties": [
-        {
-          "name": "qsafe:finding_status",
-          "value": "potential_risk"
-        },
-        {
-          "name": "qsafe:category",
-          "value": "Certificate Management"
-        },
-        {
-          "name": "qsafe:layer",
-          "value": "kubernetes"
-        },
-        {
-          "name": "qsafe:provider",
-          "value": "kubernetes"
-        },
-        {
-          "name": "qsafe:confidence",
-          "value": "medium"
-        }
-      ],
-      "cwes": [
-        298
-      ],
-      "references": [
-        {
-          "id": "RFC 5280 \u2014 Internet X.509 PKI Certificate and CRL Profile",
-          "source": {
-            "name": "RFC 5280 \u2014 Internet X.509 PKI Certificate and CRL Profile",
-            "url": "https://www.rfc-editor.org/rfc/rfc5280"
-          }
-        }
-      ],
-      "affects": [
-        {
-          "ref": "crypto/asset/ast-f510ea80d8f53ac369af"
-        }
-      ]
-    },
-    {
       "bom-ref": "finding/CBOM-3DEE3E547A6F",
       "id": "CBOM-3DEE3E547A6F",
       "source": {
@@ -21627,7 +22064,7 @@
           "method": "other"
         }
       ],
-      "description": "Certificate Expiring Soon: Certificate expires in 17 day(s) (not_after 2027-01-01T00:00:00+00:00).",
+      "description": "Certificate Expiring Soon: Certificate expires in 10 day(s) (not_after 2027-01-01T00:00:00+00:00).",
       "detail": "Threat scenario (Certificate validation failure / impersonation risk): Clients may reject the service, or be configured to ignore validation errors, which increases the risk of impersonation and man-in-the-middle attacks. Impact: Service interruption or validation failures when the certificate expires.",
       "recommendation": "Renew the certificate before expiry; automate renewal where possible.",
       "properties": [
@@ -21685,7 +22122,7 @@
           "method": "other"
         }
       ],
-      "description": "Certificate Expiring Soon: Certificate expires in 13 day(s) (not_after 2026-12-28T00:00:00+00:00).",
+      "description": "Certificate Expiring Soon: Certificate expires in 6 day(s) (not_after 2026-12-28T00:00:00+00:00).",
       "detail": "Threat scenario (Certificate validation failure / impersonation risk): Clients may reject the service, or be configured to ignore validation errors, which increases the risk of impersonation and man-in-the-middle attacks. Impact: Service interruption or validation failures when the certificate expires.",
       "recommendation": "Renew the certificate before expiry; automate renewal where possible.",
       "properties": [
@@ -21743,7 +22180,7 @@
           "method": "other"
         }
       ],
-      "description": "Expired Certificate: Certificate expired 347 day(s) before the scan (not_after 2026-01-01T00:00:00+00:00).",
+      "description": "Expired Certificate: Certificate expired 354 day(s) before the scan (not_after 2026-01-01T00:00:00+00:00).",
       "detail": "Threat scenario (Certificate validation failure / impersonation risk): Clients may reject the service, or be configured to ignore validation errors, which increases the risk of impersonation and man-in-the-middle attacks. Impact: Clients may fail validation or be pushed to bypass it, enabling impersonation.",
       "recommendation": "Renew or replace the certificate and remove expired certificates from service configuration.",
       "properties": [
@@ -21801,7 +22238,7 @@
           "method": "other"
         }
       ],
-      "description": "Expired Certificate: Certificate expired 1749 day(s) before the scan (not_after 2022-03-01T00:00:00+00:00).",
+      "description": "Expired Certificate: Certificate expired 1756 day(s) before the scan (not_after 2022-03-01T00:00:00+00:00).",
       "detail": "Threat scenario (Certificate validation failure / impersonation risk): Clients may reject the service, or be configured to ignore validation errors, which increases the risk of impersonation and man-in-the-middle attacks. Impact: Clients may fail validation or be pushed to bypass it, enabling impersonation.",
       "recommendation": "Renew or replace the certificate and remove expired certificates from service configuration.",
       "properties": [
@@ -21859,7 +22296,7 @@
           "method": "other"
         }
       ],
-      "description": "Expired Certificate: Certificate expired 1749 day(s) before the scan (not_after 2022-03-01T00:00:00+00:00).",
+      "description": "Expired Certificate: Certificate expired 1756 day(s) before the scan (not_after 2022-03-01T00:00:00+00:00).",
       "detail": "Threat scenario (Certificate validation failure / impersonation risk): Clients may reject the service, or be configured to ignore validation errors, which increases the risk of impersonation and man-in-the-middle attacks. Impact: Clients may fail validation or be pushed to bypass it, enabling impersonation.",
       "recommendation": "Renew or replace the certificate and remove expired certificates from service configuration.",
       "properties": [
@@ -21917,7 +22354,7 @@
           "method": "other"
         }
       ],
-      "description": "Certificate Expiring Soon: Certificate expires in 13 day(s) (not_after 2026-12-28T00:00:00+00:00).",
+      "description": "Certificate Expiring Soon: Certificate expires in 6 day(s) (not_after 2026-12-28T00:00:00+00:00).",
       "detail": "Threat scenario (Certificate validation failure / impersonation risk): Clients may reject the service, or be configured to ignore validation errors, which increases the risk of impersonation and man-in-the-middle attacks. Impact: Service interruption or validation failures when the certificate expires.",
       "recommendation": "Renew the certificate before expiry; automate renewal where possible.",
       "properties": [
@@ -21975,7 +22412,7 @@
           "method": "other"
         }
       ],
-      "description": "Expired Certificate: Certificate expired 1749 day(s) before the scan (not_after 2022-03-01T00:00:00+00:00). It is presented by / attached to a live service.",
+      "description": "Expired Certificate: Certificate expired 1756 day(s) before the scan (not_after 2022-03-01T00:00:00+00:00). It is presented by / attached to a live service.",
       "detail": "Threat scenario (Certificate validation failure / impersonation risk): Clients may reject the service, or be configured to ignore validation errors, which increases the risk of impersonation and man-in-the-middle attacks. Impact: Clients may fail validation or be pushed to bypass it, enabling impersonation.",
       "recommendation": "Renew or replace the certificate and remove expired certificates from service configuration.",
       "properties": [
@@ -22033,7 +22470,7 @@
           "method": "other"
         }
       ],
-      "description": "Expired Certificate: Certificate expired 1749 day(s) before the scan (not_after 2022-03-01T00:00:00+00:00).",
+      "description": "Expired Certificate: Certificate expired 1756 day(s) before the scan (not_after 2022-03-01T00:00:00+00:00).",
       "detail": "Threat scenario (Certificate validation failure / impersonation risk): Clients may reject the service, or be configured to ignore validation errors, which increases the risk of impersonation and man-in-the-middle attacks. Impact: Clients may fail validation or be pushed to bypass it, enabling impersonation.",
       "recommendation": "Renew or replace the certificate and remove expired certificates from service configuration.",
       "properties": [
@@ -22091,7 +22528,7 @@
           "method": "other"
         }
       ],
-      "description": "Expired Certificate: Certificate expired 1749 day(s) before the scan (not_after 2022-03-01T00:00:00+00:00).",
+      "description": "Expired Certificate: Certificate expired 1756 day(s) before the scan (not_after 2022-03-01T00:00:00+00:00).",
       "detail": "Threat scenario (Certificate validation failure / impersonation risk): Clients may reject the service, or be configured to ignore validation errors, which increases the risk of impersonation and man-in-the-middle attacks. Impact: Clients may fail validation or be pushed to bypass it, enabling impersonation.",
       "recommendation": "Renew or replace the certificate and remove expired certificates from service configuration.",
       "properties": [
@@ -23785,7 +24222,7 @@
           "method": "other"
         }
       ],
-      "description": "Expired Certificate: Certificate expired 1749 day(s) before the scan (not_after 2022-03-01T00:00:00+00:00).",
+      "description": "Expired Certificate: Certificate expired 1756 day(s) before the scan (not_after 2022-03-01T00:00:00+00:00).",
       "detail": "Threat scenario (Certificate validation failure / impersonation risk): Clients may reject the service, or be configured to ignore validation errors, which increases the risk of impersonation and man-in-the-middle attacks. Impact: Clients may fail validation or be pushed to bypass it, enabling impersonation.",
       "recommendation": "Renew or replace the certificate and remove expired certificates from service configuration.",
       "properties": [
@@ -23843,7 +24280,7 @@
           "method": "other"
         }
       ],
-      "description": "Certificate Expiring Soon: Certificate expires in 13 day(s) (not_after 2026-12-28T00:00:00+00:00).",
+      "description": "Certificate Expiring Soon: Certificate expires in 6 day(s) (not_after 2026-12-28T00:00:00+00:00).",
       "detail": "Threat scenario (Certificate validation failure / impersonation risk): Clients may reject the service, or be configured to ignore validation errors, which increases the risk of impersonation and man-in-the-middle attacks. Impact: Service interruption or validation failures when the certificate expires.",
       "recommendation": "Renew the certificate before expiry; automate renewal where possible.",
       "properties": [
@@ -23959,7 +24396,7 @@
           "method": "other"
         }
       ],
-      "description": "Certificate Expiring Soon: Certificate expires in 13 day(s) (not_after 2026-12-28T00:00:00+00:00).",
+      "description": "Certificate Expiring Soon: Certificate expires in 6 day(s) (not_after 2026-12-28T00:00:00+00:00).",
       "detail": "Threat scenario (Certificate validation failure / impersonation risk): Clients may reject the service, or be configured to ignore validation errors, which increases the risk of impersonation and man-in-the-middle attacks. Impact: Service interruption or validation failures when the certificate expires.",
       "recommendation": "Renew the certificate before expiry; automate renewal where possible.",
       "properties": [
@@ -24978,6 +25415,71 @@
       "affects": [
         {
           "ref": "crypto/asset/ast-8de4792eb5f77f2124f4"
+        }
+      ]
+    },
+    {
+      "bom-ref": "finding/CBOM-9D38F81B2DFA",
+      "id": "CBOM-9D38F81B2DFA",
+      "source": {
+        "name": "QuantumCyberSafe CBOM Scanner"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "QuantumCyberSafe CBOM Scanner"
+          },
+          "severity": "low",
+          "method": "other"
+        }
+      ],
+      "description": "Key Rotation Not Enabled: Automatic key rotation is not configured.",
+      "detail": "Threat scenario (Increased exposure following key compromise): If the key is compromised, the lack of rotation extends the period during which data protected by it remains exposed. Impact: A compromised key remains usable for longer, increasing the amount of exposed data.",
+      "recommendation": "Enable automatic rotation with a cryptoperiod that matches policy (for example 90-365 days).",
+      "properties": [
+        {
+          "name": "qsafe:finding_status",
+          "value": "confirmed_weakness"
+        },
+        {
+          "name": "qsafe:category",
+          "value": "Key Management"
+        },
+        {
+          "name": "qsafe:layer",
+          "value": "cloud"
+        },
+        {
+          "name": "qsafe:provider",
+          "value": "gcp"
+        },
+        {
+          "name": "qsafe:confidence",
+          "value": "high"
+        }
+      ],
+      "cwes": [
+        324
+      ],
+      "references": [
+        {
+          "id": "NIST SP 800-57 Part 1 Rev. 5 \u2014 Recommendation for Key Management",
+          "source": {
+            "name": "NIST SP 800-57 Part 1 Rev. 5 \u2014 Recommendation for Key Management",
+            "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
+          }
+        },
+        {
+          "id": "CWE-324",
+          "source": {
+            "name": "CWE-324",
+            "url": "https://cwe.mitre.org/data/definitions/324.html"
+          }
+        }
+      ],
+      "affects": [
+        {
+          "ref": "crypto/asset/ast-ed3063d80c7eedcda9a9"
         }
       ]
     },
@@ -26102,6 +26604,52 @@
       "affects": [
         {
           "ref": "crypto/asset/ast-fb1927f8130918f95b66"
+        }
+      ]
+    },
+    {
+      "bom-ref": "finding/CBOM-F21BFB16CA79",
+      "id": "CBOM-F21BFB16CA79",
+      "source": {
+        "name": "QuantumCyberSafe CBOM Scanner"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "QuantumCyberSafe CBOM Scanner"
+          },
+          "severity": "info",
+          "method": "other"
+        }
+      ],
+      "description": "Legacy HMAC Construction: HMAC-SHA-1 remains secure as a MAC (HMAC does not rely on collision resistance) but is a legacy construction.",
+      "detail": "Threat scenario (Not directly applicable): No specific attack is implied. The finding records a condition that limits assurance or requires attention. Impact: No practical attack on HMAC-SHA1 is known; this is a hygiene item.",
+      "recommendation": "Plan migration to HMAC-SHA-256 during routine maintenance.",
+      "properties": [
+        {
+          "name": "qsafe:finding_status",
+          "value": "informational"
+        },
+        {
+          "name": "qsafe:category",
+          "value": "Cryptographic Weakness"
+        },
+        {
+          "name": "qsafe:layer",
+          "value": "cloud"
+        },
+        {
+          "name": "qsafe:provider",
+          "value": "gcp"
+        },
+        {
+          "name": "qsafe:confidence",
+          "value": "high"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "crypto/asset/ast-dc5bbd9577c4ccc5d625"
         }
       ]
     },
@@ -29523,6 +30071,75 @@
       "affects": [
         {
           "ref": "crypto/asset/ast-6630bd39b6dc9a201931"
+        }
+      ]
+    },
+    {
+      "bom-ref": "finding/CBOM-95380267C534",
+      "id": "CBOM-95380267C534",
+      "source": {
+        "name": "QuantumCyberSafe CBOM Scanner"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "QuantumCyberSafe CBOM Scanner"
+          },
+          "severity": "info",
+          "method": "other"
+        }
+      ],
+      "description": "Quantum-Vulnerable Public-Key Cryptography: RSA-2048 relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+      "detail": "Threat scenario (Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)): Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit. Impact: Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+      "recommendation": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+      "properties": [
+        {
+          "name": "qsafe:finding_status",
+          "value": "informational"
+        },
+        {
+          "name": "qsafe:category",
+          "value": "Post-Quantum Readiness"
+        },
+        {
+          "name": "qsafe:layer",
+          "value": "cloud"
+        },
+        {
+          "name": "qsafe:provider",
+          "value": "gcp"
+        },
+        {
+          "name": "qsafe:confidence",
+          "value": "high"
+        }
+      ],
+      "references": [
+        {
+          "id": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+          "source": {
+            "name": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+            "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+          }
+        },
+        {
+          "id": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "source": {
+            "name": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+            "url": "https://csrc.nist.gov/pubs/fips/203/final"
+          }
+        },
+        {
+          "id": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+          "source": {
+            "name": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+            "url": "https://csrc.nist.gov/pubs/fips/204/final"
+          }
+        }
+      ],
+      "affects": [
+        {
+          "ref": "crypto/asset/ast-a3c11c3ed5fca3e3e2cf"
         }
       ]
     },

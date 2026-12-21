@@ -15,7 +15,6 @@ from app.reports.security_reports import SECURITY_REPORT_TYPES
 from app.scanners.auth import AWS_READ_ONLY_PERMISSIONS, AZURE_READ_ONLY_ROLES, GCP_READ_ONLY_ROLES
 from app.schemas.enums import TERMINAL_SCAN_STATUSES
 from app.schemas.security import TELEMETRY_SOURCES
-from app.services.licensing import get_entitlement, require_feature
 
 router = APIRouter(tags=["cloud-security"])
 TERMINAL = {s.value for s in TERMINAL_SCAN_STATUSES}
@@ -122,8 +121,6 @@ def list_events(scan_id: str, p: CurrentUser, db: DB, pg: Paging,
             responses={200: {"content": {"application/json": {}, "text/csv": {}, "text/html": {}}}})
 def security_report(scan_id: str, report_type: SecurityReportType, p: CurrentUser, db: DB,
                     download: bool = False) -> Response:
-    if report_type == "enterprise_html":
-        require_feature(get_entitlement(db, p.tenant_id), "html_reports")
     s = _finished(db, scan_id, p)
     rec = db.scalar(select(ReportRecord).where(ReportRecord.scan_id == s.id, ReportRecord.tenant_id == p.tenant_id,
                                                ReportRecord.report_type == report_type))

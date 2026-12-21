@@ -514,6 +514,8 @@ def gcp() -> dict:
                 ck(r_app, "token-signing-ec", "ASYMMETRIC_SIGN", "EC_SIGN_P256_SHA256"),
                 ck(r_app, "envelope-rsa-oaep", "ASYMMETRIC_DECRYPT", "RSA_DECRYPT_OAEP_3072_SHA256"),
                 ck(r_app, "webhook-hmac", "MAC", "HMAC_SHA256"),
+                ck(r_app, "legacy-webhook-hmac-sha1", "MAC", "HMAC_SHA1"),                  # legacy HMAC
+                ck(r_app, "partner-envelope-rsa2048", "ASYMMETRIC_DECRYPT", "RSA_DECRYPT_OAEP_2048_SHA1"),
             ],
             req(r_pq): [
                 ck(r_pq, "firmware-mldsa", "ASYMMETRIC_SIGN", "PQ_SIGN_ML_DSA_65", "HSM"),
@@ -524,6 +526,8 @@ def gcp() -> dict:
             req(r_us): [
                 ck(r_us, "bq-cmek", "ENCRYPT_DECRYPT", "GOOGLE_SYMMETRIC_ENCRYPTION", "EXTERNAL", rotation_days=365),
                 ck(r_us, "legacy-ec-secp256k1", "ASYMMETRIC_SIGN", "EC_SIGN_SECP256K1_SHA256"),
+                ck(r_us, "backups-cmek", "ENCRYPT_DECRYPT", "GOOGLE_SYMMETRIC_ENCRYPTION", "HSM"),  # no rotation
+                ck(r_us, "retired-cmek", "ENCRYPT_DECRYPT", "GOOGLE_SYMMETRIC_ENCRYPTION", state="DISABLED"),
             ],
         }},
     }}}

@@ -1,0 +1,3140 @@
+{
+  "data_classification": "synthetic-demo",
+  "data_label": "SYNTHETIC / DEMO DATA",
+  "schema_version": "qsafe-findings/1.0",
+  "generated_at": "2026-12-21T09:21:59.217650+00:00",
+  "scan_id": "53559cf6-430b-4da2-9eae-3a061bc8c7f9",
+  "scan_status": "partial",
+  "scan_started_at": "2026-12-21T09:21:58.007858+00:00",
+  "scan_finished_at": "2026-12-21T09:21:59.023439+00:00",
+  "finding_count": 40,
+  "findings": [
+    {
+      "finding_id": "CBOM-1B885EB3FF2D",
+      "finding_name": "Transport Encryption Not Enforced",
+      "category": "Data Protection",
+      "attack_name": "Cleartext transmission / interception",
+      "threat_scenario": "Connections that are not required to use TLS may transmit data and credentials in cleartext that an on-path attacker can read or modify.",
+      "affected_layer": "cloud",
+      "provider": "azure",
+      "location": {
+        "account": null,
+        "subscription": "00000000-1111-2222-3333-444444444444",
+        "project": null,
+        "region": "westeurope",
+        "resource_group": "rg-legacy-apps",
+        "service": "App Service",
+        "resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Web/sites/legacy-intranet",
+        "resource_name": "legacy-intranet",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": "legacy-intranet.azurewebsites.net",
+        "ip_address": null,
+        "port": null,
+        "endpoint": "https://legacy-intranet.azurewebsites.net",
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-9a840ff787dbcde7e1e6",
+        "asset_type": "protocol",
+        "asset_name": "App Service legacy-intranet TLS policy",
+        "algorithm": null,
+        "key_size": null,
+        "cryptographic_purpose": "transport_security"
+      },
+      "severity": "high",
+      "status": "confirmed_weakness",
+      "description": "HTTPS is not enforced; plain HTTP requests are accepted.",
+      "evidence": {
+        "evidence_id": "EV-DB1C70B88801",
+        "collector_name": "azure-collector",
+        "source": "azure-mgmt-web: web_apps.list (https_only), web_apps.get_configuration (min_tls_version)",
+        "observed_value": {
+          "https_only": false
+        },
+        "expected_value": {
+          "https_only": true
+        },
+        "collection_time": "2026-12-21T09:21:58.571959Z",
+        "confidence": "high",
+        "related_resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Web/sites/legacy-intranet",
+        "collection_status": "collected"
+      },
+      "security_impact": "Data and credentials may be transmitted in cleartext.",
+      "recommendation": "Require TLS for all connections (HTTPS-only, require_secure_transport, ssl=on, Istio STRICT mTLS).",
+      "references": [
+        {
+          "title": "CWE-319",
+          "url": "https://cwe.mitre.org/data/definitions/319.html"
+        },
+        {
+          "title": "NIST SP 800-52 Rev. 2 \u2014 Guidelines for TLS Implementations",
+          "url": "https://csrc.nist.gov/pubs/sp/800/52/r2/final"
+        }
+      ],
+      "cwe": [
+        "CWE-319"
+      ]
+    },
+    {
+      "finding_id": "CBOM-269EF6F617C5",
+      "finding_name": "Transport Encryption Not Enforced",
+      "category": "Data Protection",
+      "attack_name": "Cleartext transmission / interception",
+      "threat_scenario": "Connections that are not required to use TLS may transmit data and credentials in cleartext that an on-path attacker can read or modify.",
+      "affected_layer": "cloud",
+      "provider": "azure",
+      "location": {
+        "account": null,
+        "subscription": "00000000-1111-2222-3333-444444444444",
+        "project": null,
+        "region": "westeurope",
+        "resource_group": "rg-legacy-apps",
+        "service": "Storage",
+        "resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Storage/storageAccounts/stlegacyexports",
+        "resource_name": "stlegacyexports",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": "https://stlegacyexports.blob.core.windows.net",
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-2822b2653fbdcfb2b5ce",
+        "asset_type": "protocol",
+        "asset_name": "Storage account stlegacyexports TLS policy",
+        "algorithm": null,
+        "key_size": null,
+        "cryptographic_purpose": "transport_security"
+      },
+      "severity": "high",
+      "status": "confirmed_weakness",
+      "description": "HTTPS is not enforced; plain HTTP requests are accepted.",
+      "evidence": {
+        "evidence_id": "EV-2E3635D8E12B",
+        "collector_name": "azure-collector",
+        "source": "azure-mgmt-storage: storage_accounts.list (minimum_tls_version, enable_https_traffic_only)",
+        "observed_value": {
+          "https_only": false
+        },
+        "expected_value": {
+          "https_only": true
+        },
+        "collection_time": "2026-12-21T09:21:58.403117Z",
+        "confidence": "high",
+        "related_resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Storage/storageAccounts/stlegacyexports",
+        "collection_status": "collected"
+      },
+      "security_impact": "Data and credentials may be transmitted in cleartext.",
+      "recommendation": "Require TLS for all connections (HTTPS-only, require_secure_transport, ssl=on, Istio STRICT mTLS).",
+      "references": [
+        {
+          "title": "CWE-319",
+          "url": "https://cwe.mitre.org/data/definitions/319.html"
+        },
+        {
+          "title": "NIST SP 800-52 Rev. 2 \u2014 Guidelines for TLS Implementations",
+          "url": "https://csrc.nist.gov/pubs/sp/800/52/r2/final"
+        }
+      ],
+      "cwe": [
+        "CWE-319"
+      ]
+    },
+    {
+      "finding_id": "CBOM-8FE947DD042C",
+      "finding_name": "Encryption at Rest Disabled",
+      "category": "Data Protection",
+      "attack_name": "Data disclosure",
+      "threat_scenario": "Data stored without encryption may be read by anyone who gains access to the underlying storage, backups or snapshots.",
+      "affected_layer": "cloud",
+      "provider": "azure",
+      "location": {
+        "account": null,
+        "subscription": "00000000-1111-2222-3333-444444444444",
+        "project": null,
+        "region": "westeurope",
+        "resource_group": "rg-legacy-apps",
+        "service": "Azure SQL",
+        "resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Sql/servers/sql-legacy-reporting/databases/reporting",
+        "resource_name": "sql-legacy-reporting",
+        "vault": null,
+        "key_ring": null,
+        "database": "reporting",
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": "sql-legacy-reporting.database.windows.net",
+        "ip_address": null,
+        "port": null,
+        "endpoint": "sql-legacy-reporting.database.windows.net:1433",
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-112e6453aab2da6c013a",
+        "asset_type": "encryption_configuration",
+        "asset_name": "Azure SQL sql-legacy-reporting/reporting TDE",
+        "algorithm": null,
+        "key_size": null,
+        "cryptographic_purpose": "data_at_rest_encryption"
+      },
+      "severity": "high",
+      "status": "confirmed_weakness",
+      "description": "Encryption (data-at-rest) is disabled.",
+      "evidence": {
+        "evidence_id": "EV-3AC799C40C1E",
+        "collector_name": "azure-collector",
+        "source": "azure-mgmt-sql: transparent_data_encryptions.get('current'); TDE uses AES-256 per Microsoft documentation",
+        "observed_value": {
+          "tde_state": "Disabled"
+        },
+        "expected_value": "Encryption enabled",
+        "collection_time": "2026-12-21T09:21:58.941979Z",
+        "confidence": "high",
+        "related_resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Sql/servers/sql-legacy-reporting/databases/reporting",
+        "collection_status": "collected"
+      },
+      "security_impact": "Stored data, backups or snapshots may be readable if the storage layer is accessed.",
+      "recommendation": "Enable encryption at rest (e.g. Transparent Data Encryption) with provider- or customer-managed keys.",
+      "references": [
+        {
+          "title": "CWE-311",
+          "url": "https://cwe.mitre.org/data/definitions/311.html"
+        }
+      ],
+      "cwe": [
+        "CWE-311"
+      ]
+    },
+    {
+      "finding_id": "CBOM-17032F6E53D5",
+      "finding_name": "Deprecated TLS/SSL Protocol Version",
+      "category": "Protocol Configuration",
+      "attack_name": "Protocol downgrade / man-in-the-middle",
+      "threat_scenario": "If the service is reachable by an attacker on the network path, deprecated protocol versions may be negotiated and exploited using known protocol weaknesses.",
+      "affected_layer": "cloud",
+      "provider": "azure",
+      "location": {
+        "account": null,
+        "subscription": "00000000-1111-2222-3333-444444444444",
+        "project": null,
+        "region": "westeurope",
+        "resource_group": "rg-legacy-apps",
+        "service": "Storage",
+        "resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Storage/storageAccounts/stlegacyexports",
+        "resource_name": "stlegacyexports",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": "https://stlegacyexports.blob.core.windows.net",
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-2822b2653fbdcfb2b5ce",
+        "asset_type": "protocol",
+        "asset_name": "Storage account stlegacyexports TLS policy",
+        "algorithm": null,
+        "key_size": null,
+        "cryptographic_purpose": "transport_security"
+      },
+      "severity": "high",
+      "status": "confirmed_weakness",
+      "description": "Deprecated protocol version(s) TLS1.0, TLS1.1 allowed by the configured minimum.",
+      "evidence": {
+        "evidence_id": "EV-DC8DDCEF4ADD",
+        "collector_name": "azure-collector",
+        "source": "azure-mgmt-storage: storage_accounts.list (minimum_tls_version, enable_https_traffic_only)",
+        "observed_value": {
+          "versions": [
+            "TLS1.0",
+            "TLS1.1"
+          ],
+          "minimum_version": "TLS1_0"
+        },
+        "expected_value": "TLS 1.2 minimum (TLS 1.3 preferred)",
+        "collection_time": "2026-12-21T09:21:58.403117Z",
+        "confidence": "high",
+        "related_resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Storage/storageAccounts/stlegacyexports",
+        "collection_status": "collected"
+      },
+      "security_impact": "Connections may be negotiated with protocol versions that have known attacks.",
+      "recommendation": "Disable SSL 3.0, TLS 1.0 and TLS 1.1; set the minimum to TLS 1.2 and enable TLS 1.3.",
+      "references": [
+        {
+          "title": "RFC 8996 \u2014 Deprecating TLS 1.0 and TLS 1.1",
+          "url": "https://www.rfc-editor.org/rfc/rfc8996"
+        },
+        {
+          "title": "RFC 7568 \u2014 Deprecating Secure Sockets Layer Version 3.0",
+          "url": "https://www.rfc-editor.org/rfc/rfc7568"
+        },
+        {
+          "title": "RFC 7457 \u2014 Summarizing Known Attacks on TLS and DTLS",
+          "url": "https://www.rfc-editor.org/rfc/rfc7457"
+        },
+        {
+          "title": "NIST SP 800-52 Rev. 2 \u2014 Guidelines for TLS Implementations",
+          "url": "https://csrc.nist.gov/pubs/sp/800/52/r2/final"
+        }
+      ],
+      "cwe": [
+        "CWE-327",
+        "CWE-757"
+      ]
+    },
+    {
+      "finding_id": "CBOM-1CFD69D22195",
+      "finding_name": "Deprecated TLS/SSL Protocol Version",
+      "category": "Protocol Configuration",
+      "attack_name": "Protocol downgrade / man-in-the-middle",
+      "threat_scenario": "If the service is reachable by an attacker on the network path, deprecated protocol versions may be negotiated and exploited using known protocol weaknesses.",
+      "affected_layer": "cloud",
+      "provider": "azure",
+      "location": {
+        "account": null,
+        "subscription": "00000000-1111-2222-3333-444444444444",
+        "project": null,
+        "region": "westeurope",
+        "resource_group": "rg-legacy-apps",
+        "service": "Azure SQL",
+        "resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Sql/servers/sql-legacy-reporting",
+        "resource_name": "sql-legacy-reporting",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": "sql-legacy-reporting.database.windows.net",
+        "ip_address": null,
+        "port": null,
+        "endpoint": "sql-legacy-reporting.database.windows.net:1433",
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-84a7391f0b198750586a",
+        "asset_type": "protocol",
+        "asset_name": "Azure SQL server sql-legacy-reporting TLS policy",
+        "algorithm": null,
+        "key_size": null,
+        "cryptographic_purpose": "transport_security"
+      },
+      "severity": "high",
+      "status": "confirmed_weakness",
+      "description": "Deprecated protocol version(s) TLS1.0, TLS1.1 allowed by the configured minimum.",
+      "evidence": {
+        "evidence_id": "EV-119771C86AFC",
+        "collector_name": "azure-collector",
+        "source": "azure-mgmt-sql: servers.list (minimal_tls_version)",
+        "observed_value": {
+          "versions": [
+            "TLS1.0",
+            "TLS1.1"
+          ],
+          "minimum_version": "1.0"
+        },
+        "expected_value": "TLS 1.2 minimum (TLS 1.3 preferred)",
+        "collection_time": "2026-12-21T09:21:58.787067Z",
+        "confidence": "high",
+        "related_resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Sql/servers/sql-legacy-reporting",
+        "collection_status": "collected"
+      },
+      "security_impact": "Connections may be negotiated with protocol versions that have known attacks.",
+      "recommendation": "Disable SSL 3.0, TLS 1.0 and TLS 1.1; set the minimum to TLS 1.2 and enable TLS 1.3.",
+      "references": [
+        {
+          "title": "RFC 8996 \u2014 Deprecating TLS 1.0 and TLS 1.1",
+          "url": "https://www.rfc-editor.org/rfc/rfc8996"
+        },
+        {
+          "title": "RFC 7568 \u2014 Deprecating Secure Sockets Layer Version 3.0",
+          "url": "https://www.rfc-editor.org/rfc/rfc7568"
+        },
+        {
+          "title": "RFC 7457 \u2014 Summarizing Known Attacks on TLS and DTLS",
+          "url": "https://www.rfc-editor.org/rfc/rfc7457"
+        },
+        {
+          "title": "NIST SP 800-52 Rev. 2 \u2014 Guidelines for TLS Implementations",
+          "url": "https://csrc.nist.gov/pubs/sp/800/52/r2/final"
+        }
+      ],
+      "cwe": [
+        "CWE-327",
+        "CWE-757"
+      ]
+    },
+    {
+      "finding_id": "CBOM-6F82452A44DC",
+      "finding_name": "Weak TLS Cipher Suites Enabled",
+      "category": "Protocol Configuration",
+      "attack_name": "Cryptographic downgrade or traffic interception",
+      "threat_scenario": "An on-path adversary may influence negotiation toward a weak cipher suite and decrypt or tamper with traffic protected by it.",
+      "affected_layer": "cloud",
+      "provider": "azure",
+      "location": {
+        "account": null,
+        "subscription": "00000000-1111-2222-3333-444444444444",
+        "project": null,
+        "region": "westeurope",
+        "resource_group": "rg-legacy-apps",
+        "service": "Application Gateway",
+        "resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Network/applicationGateways/agw-legacy",
+        "resource_name": "agw-legacy",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-166f02030f3a258dba20",
+        "asset_type": "protocol",
+        "asset_name": "Application Gateway agw-legacy TLS policy",
+        "algorithm": null,
+        "key_size": null,
+        "cryptographic_purpose": "transport_security"
+      },
+      "severity": "high",
+      "status": "confirmed_weakness",
+      "description": "Weak cipher suites are enabled: TLS_RSA_WITH_3DES_EDE_CBC_SHA.",
+      "evidence": {
+        "evidence_id": "EV-7653580461EF",
+        "collector_name": "azure-collector",
+        "source": "azure-mgmt-network: application_gateways.list_all (ssl_policy)",
+        "observed_value": [
+          "TLS_RSA_WITH_3DES_EDE_CBC_SHA"
+        ],
+        "expected_value": "AEAD suites only (AES-GCM, ChaCha20-Poly1305) with ECDHE",
+        "collection_time": "2026-12-21T09:21:58.947430Z",
+        "confidence": "high",
+        "related_resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Network/applicationGateways/agw-legacy",
+        "collection_status": "collected"
+      },
+      "security_impact": "Traffic could be decrypted or modified if a weak suite is negotiated.",
+      "recommendation": "Restrict cipher suites to ECDHE with AES-GCM or ChaCha20-Poly1305.",
+      "references": [
+        {
+          "title": "RFC 7465 \u2014 Prohibiting RC4 Cipher Suites",
+          "url": "https://www.rfc-editor.org/rfc/rfc7465"
+        },
+        {
+          "title": "Sweet32: Birthday attacks on 64-bit block ciphers",
+          "url": "https://sweet32.info/"
+        },
+        {
+          "title": "NIST SP 800-52 Rev. 2 \u2014 Guidelines for TLS Implementations",
+          "url": "https://csrc.nist.gov/pubs/sp/800/52/r2/final"
+        }
+      ],
+      "cwe": [
+        "CWE-327"
+      ]
+    },
+    {
+      "finding_id": "CBOM-73E1AFD062B0",
+      "finding_name": "Deprecated TLS/SSL Protocol Version",
+      "category": "Protocol Configuration",
+      "attack_name": "Protocol downgrade / man-in-the-middle",
+      "threat_scenario": "If the service is reachable by an attacker on the network path, deprecated protocol versions may be negotiated and exploited using known protocol weaknesses.",
+      "affected_layer": "cloud",
+      "provider": "azure",
+      "location": {
+        "account": null,
+        "subscription": "00000000-1111-2222-3333-444444444444",
+        "project": null,
+        "region": "westeurope",
+        "resource_group": "rg-legacy-apps",
+        "service": "Application Gateway",
+        "resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Network/applicationGateways/agw-legacy",
+        "resource_name": "agw-legacy",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-166f02030f3a258dba20",
+        "asset_type": "protocol",
+        "asset_name": "Application Gateway agw-legacy TLS policy",
+        "algorithm": null,
+        "key_size": null,
+        "cryptographic_purpose": "transport_security"
+      },
+      "severity": "high",
+      "status": "confirmed_weakness",
+      "description": "Deprecated protocol version(s) TLS1.0, TLS1.1 allowed by the configured minimum.",
+      "evidence": {
+        "evidence_id": "EV-206E19758C36",
+        "collector_name": "azure-collector",
+        "source": "azure-mgmt-network: application_gateways.list_all (ssl_policy)",
+        "observed_value": {
+          "versions": [
+            "TLS1.0",
+            "TLS1.1"
+          ],
+          "minimum_version": "TLSv1_0"
+        },
+        "expected_value": "TLS 1.2 minimum (TLS 1.3 preferred)",
+        "collection_time": "2026-12-21T09:21:58.947430Z",
+        "confidence": "high",
+        "related_resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Network/applicationGateways/agw-legacy",
+        "collection_status": "collected"
+      },
+      "security_impact": "Connections may be negotiated with protocol versions that have known attacks.",
+      "recommendation": "Disable SSL 3.0, TLS 1.0 and TLS 1.1; set the minimum to TLS 1.2 and enable TLS 1.3.",
+      "references": [
+        {
+          "title": "RFC 8996 \u2014 Deprecating TLS 1.0 and TLS 1.1",
+          "url": "https://www.rfc-editor.org/rfc/rfc8996"
+        },
+        {
+          "title": "RFC 7568 \u2014 Deprecating Secure Sockets Layer Version 3.0",
+          "url": "https://www.rfc-editor.org/rfc/rfc7568"
+        },
+        {
+          "title": "RFC 7457 \u2014 Summarizing Known Attacks on TLS and DTLS",
+          "url": "https://www.rfc-editor.org/rfc/rfc7457"
+        },
+        {
+          "title": "NIST SP 800-52 Rev. 2 \u2014 Guidelines for TLS Implementations",
+          "url": "https://csrc.nist.gov/pubs/sp/800/52/r2/final"
+        }
+      ],
+      "cwe": [
+        "CWE-327",
+        "CWE-757"
+      ]
+    },
+    {
+      "finding_id": "CBOM-858CC636B8BA",
+      "finding_name": "Deprecated TLS/SSL Protocol Version",
+      "category": "Protocol Configuration",
+      "attack_name": "Protocol downgrade / man-in-the-middle",
+      "threat_scenario": "If the service is reachable by an attacker on the network path, deprecated protocol versions may be negotiated and exploited using known protocol weaknesses.",
+      "affected_layer": "cloud",
+      "provider": "azure",
+      "location": {
+        "account": null,
+        "subscription": "00000000-1111-2222-3333-444444444444",
+        "project": null,
+        "region": "westeurope",
+        "resource_group": "rg-legacy-apps",
+        "service": "App Service",
+        "resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Web/sites/legacy-intranet",
+        "resource_name": "legacy-intranet",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": "legacy-intranet.azurewebsites.net",
+        "ip_address": null,
+        "port": null,
+        "endpoint": "https://legacy-intranet.azurewebsites.net",
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-9a840ff787dbcde7e1e6",
+        "asset_type": "protocol",
+        "asset_name": "App Service legacy-intranet TLS policy",
+        "algorithm": null,
+        "key_size": null,
+        "cryptographic_purpose": "transport_security"
+      },
+      "severity": "high",
+      "status": "confirmed_weakness",
+      "description": "Deprecated protocol version(s) TLS1.0, TLS1.1 allowed by the configured minimum.",
+      "evidence": {
+        "evidence_id": "EV-0C6F5F3A4DE6",
+        "collector_name": "azure-collector",
+        "source": "azure-mgmt-web: web_apps.list (https_only), web_apps.get_configuration (min_tls_version)",
+        "observed_value": {
+          "versions": [
+            "TLS1.0",
+            "TLS1.1"
+          ],
+          "minimum_version": "1.0"
+        },
+        "expected_value": "TLS 1.2 minimum (TLS 1.3 preferred)",
+        "collection_time": "2026-12-21T09:21:58.571959Z",
+        "confidence": "high",
+        "related_resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Web/sites/legacy-intranet",
+        "collection_status": "collected"
+      },
+      "security_impact": "Connections may be negotiated with protocol versions that have known attacks.",
+      "recommendation": "Disable SSL 3.0, TLS 1.0 and TLS 1.1; set the minimum to TLS 1.2 and enable TLS 1.3.",
+      "references": [
+        {
+          "title": "RFC 8996 \u2014 Deprecating TLS 1.0 and TLS 1.1",
+          "url": "https://www.rfc-editor.org/rfc/rfc8996"
+        },
+        {
+          "title": "RFC 7568 \u2014 Deprecating Secure Sockets Layer Version 3.0",
+          "url": "https://www.rfc-editor.org/rfc/rfc7568"
+        },
+        {
+          "title": "RFC 7457 \u2014 Summarizing Known Attacks on TLS and DTLS",
+          "url": "https://www.rfc-editor.org/rfc/rfc7457"
+        },
+        {
+          "title": "NIST SP 800-52 Rev. 2 \u2014 Guidelines for TLS Implementations",
+          "url": "https://csrc.nist.gov/pubs/sp/800/52/r2/final"
+        }
+      ],
+      "cwe": [
+        "CWE-327",
+        "CWE-757"
+      ]
+    },
+    {
+      "finding_id": "CBOM-C23BB53352DF",
+      "finding_name": "Expired Certificate",
+      "category": "Certificate Management",
+      "attack_name": "Certificate validation failure / impersonation risk",
+      "threat_scenario": "Clients may reject the service, or be configured to ignore validation errors, which increases the risk of impersonation and man-in-the-middle attacks.",
+      "affected_layer": "cloud",
+      "provider": "azure",
+      "location": {
+        "account": null,
+        "subscription": "00000000-1111-2222-3333-444444444444",
+        "project": null,
+        "region": "eastus",
+        "resource_group": "rg-prod-security",
+        "service": "Key Vault",
+        "resource": "https://kv-prod-payments.vault.azure.net/certificates/legacy-partner",
+        "resource_name": "legacy-partner",
+        "vault": "kv-prod-payments",
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-1fc929969c3720f6ff6f",
+        "asset_type": "certificate",
+        "asset_name": "legacy-partner (CN=legacy-partner.qsafe-demo.example,O=QSafe Demo Corp,C=US)",
+        "algorithm": "RSA-1024",
+        "key_size": 1024,
+        "cryptographic_purpose": "authentication"
+      },
+      "severity": "medium",
+      "status": "confirmed_weakness",
+      "description": "Certificate expired 1756 day(s) before the scan (not_after 2022-03-01T00:00:00+00:00).",
+      "evidence": {
+        "evidence_id": "EV-5BBB58DB9623",
+        "collector_name": "azure-collector",
+        "source": "azure-keyvault-certificates: CertificateClient.get_certificate (public .cer)",
+        "observed_value": {
+          "not_after": "2022-03-01T00:00:00+00:00",
+          "in_use": null
+        },
+        "expected_value": "Valid, unexpired certificate",
+        "collection_time": "2026-12-21T09:21:58.048086Z",
+        "confidence": "high",
+        "related_resource": "https://kv-prod-payments.vault.azure.net/certificates/legacy-partner",
+        "collection_status": "collected"
+      },
+      "security_impact": "Clients may fail validation or be pushed to bypass it, enabling impersonation.",
+      "recommendation": "Renew or replace the certificate and remove expired certificates from service configuration.",
+      "references": [
+        {
+          "title": "RFC 5280 \u2014 Internet X.509 PKI Certificate and CRL Profile",
+          "url": "https://www.rfc-editor.org/rfc/rfc5280"
+        }
+      ],
+      "cwe": [
+        "CWE-298"
+      ]
+    },
+    {
+      "finding_id": "CBOM-19E051C39B12",
+      "finding_name": "Weak RSA Key Size",
+      "category": "Cryptographic Weakness",
+      "attack_name": "RSA factoring attack",
+      "threat_scenario": "An adversary with sufficient computing resources may factor an undersized RSA modulus and recover the private key, enabling decryption or signature forgery.",
+      "affected_layer": "cloud",
+      "provider": "azure",
+      "location": {
+        "account": null,
+        "subscription": "00000000-1111-2222-3333-444444444444",
+        "project": null,
+        "region": "eastus",
+        "resource_group": "rg-prod-security",
+        "service": "Key Vault",
+        "resource": "https://kv-prod-payments.vault.azure.net/keys/legacy-signing-rsa1024",
+        "resource_name": "legacy-signing-rsa1024",
+        "vault": "kv-prod-payments",
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-9288f9c0adf567f39d27",
+        "asset_type": "key",
+        "asset_name": "key legacy-signing-rsa1024",
+        "algorithm": "RSA-1024",
+        "key_size": 1024,
+        "cryptographic_purpose": "signature"
+      },
+      "severity": "medium",
+      "status": "confirmed_weakness",
+      "description": "RSA key with a 1024-bit modulus is below the 2048-bit minimum (NIST SP 800-131A).",
+      "evidence": {
+        "evidence_id": "EV-24D0888F340B",
+        "collector_name": "azure-collector",
+        "source": "azure-keyvault-keys: KeyClient.get_key (public JWK parameters only)",
+        "observed_value": "RSA-1024",
+        "expected_value": "RSA >= 2048 bits (3072+ recommended for long-term use)",
+        "collection_time": "2026-12-21T09:21:58.044983Z",
+        "confidence": "high",
+        "related_resource": "https://kv-prod-payments.vault.azure.net/keys/legacy-signing-rsa1024",
+        "collection_status": "collected"
+      },
+      "security_impact": "Undersized RSA keys may be factored, exposing encrypted data or enabling signature forgery.",
+      "recommendation": "Replace the key with RSA-3072 (or ECDSA P-256 / Ed25519) and re-issue dependent certificates.",
+      "references": [
+        {
+          "title": "NIST SP 800-131A Rev. 2 \u2014 Transitioning the Use of Cryptographic Algorithms and Key Lengths",
+          "url": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final"
+        },
+        {
+          "title": "NIST SP 800-57 Part 1 Rev. 5 \u2014 Recommendation for Key Management",
+          "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
+        }
+      ],
+      "cwe": [
+        "CWE-326"
+      ]
+    },
+    {
+      "finding_id": "CBOM-30E206EB9E7E",
+      "finding_name": "Weak RSA Key Size",
+      "category": "Cryptographic Weakness",
+      "attack_name": "RSA factoring attack",
+      "threat_scenario": "An adversary with sufficient computing resources may factor an undersized RSA modulus and recover the private key, enabling decryption or signature forgery.",
+      "affected_layer": "cloud",
+      "provider": "azure",
+      "location": {
+        "account": null,
+        "subscription": "00000000-1111-2222-3333-444444444444",
+        "project": null,
+        "region": "eastus",
+        "resource_group": "rg-prod-security",
+        "service": "Key Vault",
+        "resource": "https://kv-prod-payments.vault.azure.net/certificates/legacy-partner",
+        "resource_name": "legacy-partner",
+        "vault": "kv-prod-payments",
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-1fc929969c3720f6ff6f",
+        "asset_type": "certificate",
+        "asset_name": "legacy-partner (CN=legacy-partner.qsafe-demo.example,O=QSafe Demo Corp,C=US)",
+        "algorithm": "RSA-1024",
+        "key_size": 1024,
+        "cryptographic_purpose": "authentication"
+      },
+      "severity": "medium",
+      "status": "confirmed_weakness",
+      "description": "RSA key with a 1024-bit modulus is below the 2048-bit minimum (NIST SP 800-131A).",
+      "evidence": {
+        "evidence_id": "EV-02C9CA049018",
+        "collector_name": "azure-collector",
+        "source": "azure-keyvault-certificates: CertificateClient.get_certificate (public .cer)",
+        "observed_value": "RSA-1024",
+        "expected_value": "RSA >= 2048 bits (3072+ recommended for long-term use)",
+        "collection_time": "2026-12-21T09:21:58.048086Z",
+        "confidence": "high",
+        "related_resource": "https://kv-prod-payments.vault.azure.net/certificates/legacy-partner",
+        "collection_status": "collected"
+      },
+      "security_impact": "Undersized RSA keys may be factored, exposing encrypted data or enabling signature forgery.",
+      "recommendation": "Replace the key with RSA-3072 (or ECDSA P-256 / Ed25519) and re-issue dependent certificates.",
+      "references": [
+        {
+          "title": "NIST SP 800-131A Rev. 2 \u2014 Transitioning the Use of Cryptographic Algorithms and Key Lengths",
+          "url": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final"
+        },
+        {
+          "title": "NIST SP 800-57 Part 1 Rev. 5 \u2014 Recommendation for Key Management",
+          "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
+        }
+      ],
+      "cwe": [
+        "CWE-326"
+      ]
+    },
+    {
+      "finding_id": "CBOM-544F2AB6F575",
+      "finding_name": "Certificate Expiring Soon",
+      "category": "Certificate Management",
+      "attack_name": "Certificate validation failure / impersonation risk",
+      "threat_scenario": "Clients may reject the service, or be configured to ignore validation errors, which increases the risk of impersonation and man-in-the-middle attacks.",
+      "affected_layer": "cloud",
+      "provider": "azure",
+      "location": {
+        "account": null,
+        "subscription": "00000000-1111-2222-3333-444444444444",
+        "project": null,
+        "region": "eastus",
+        "resource_group": "rg-prod-security",
+        "service": "Key Vault",
+        "resource": "https://kv-prod-payments.vault.azure.net/certificates/portal-tls",
+        "resource_name": "portal-tls",
+        "vault": "kv-prod-payments",
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-34196f06d5e3fd5cd43a",
+        "asset_type": "certificate",
+        "asset_name": "portal-tls (CN=portal.qsafe-demo.example,O=QSafe Demo Corp,C=US)",
+        "algorithm": "RSA-2048",
+        "key_size": 2048,
+        "cryptographic_purpose": "authentication"
+      },
+      "severity": "low",
+      "status": "confirmed_weakness",
+      "description": "Certificate expires in 6 day(s) (not_after 2026-12-28T00:00:00+00:00).",
+      "evidence": {
+        "evidence_id": "EV-9A73D5A035AF",
+        "collector_name": "azure-collector",
+        "source": "azure-keyvault-certificates: CertificateClient.get_certificate (public .cer)",
+        "observed_value": {
+          "not_after": "2026-12-28T00:00:00+00:00",
+          "in_use": null
+        },
+        "expected_value": "Renewal before expiry (warning window 30 days)",
+        "collection_time": "2026-12-21T09:21:58.047466Z",
+        "confidence": "high",
+        "related_resource": "https://kv-prod-payments.vault.azure.net/certificates/portal-tls",
+        "collection_status": "collected"
+      },
+      "security_impact": "Service interruption or validation failures when the certificate expires.",
+      "recommendation": "Renew the certificate before expiry; automate renewal where possible.",
+      "references": [
+        {
+          "title": "RFC 5280 \u2014 Internet X.509 PKI Certificate and CRL Profile",
+          "url": "https://www.rfc-editor.org/rfc/rfc5280"
+        }
+      ],
+      "cwe": [
+        "CWE-298"
+      ]
+    },
+    {
+      "finding_id": "CBOM-271BEE3817CD",
+      "finding_name": "Key Rotation Not Enabled",
+      "category": "Key Management",
+      "attack_name": "Increased exposure following key compromise",
+      "threat_scenario": "If the key is compromised, the lack of rotation extends the period during which data protected by it remains exposed.",
+      "affected_layer": "cloud",
+      "provider": "azure",
+      "location": {
+        "account": null,
+        "subscription": "00000000-1111-2222-3333-444444444444",
+        "project": null,
+        "region": "eastus",
+        "resource_group": "rg-prod-security",
+        "service": "Key Vault",
+        "resource": "https://kv-prod-payments.vault.azure.net/keys/jwt-signing-ec",
+        "resource_name": "jwt-signing-ec",
+        "vault": "kv-prod-payments",
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-89152e7e47ba3c4564d7",
+        "asset_type": "key",
+        "asset_name": "key jwt-signing-ec",
+        "algorithm": "ECDSA-P-256",
+        "key_size": null,
+        "cryptographic_purpose": "signature"
+      },
+      "severity": "low",
+      "status": "confirmed_weakness",
+      "description": "Automatic key rotation is not configured.",
+      "evidence": {
+        "evidence_id": "EV-465BA5CCE827",
+        "collector_name": "azure-collector",
+        "source": "azure-keyvault-keys: KeyClient.get_key (public JWK parameters only)",
+        "observed_value": {
+          "rotation": "not_configured",
+          "source": "Key Vault rotation policy"
+        },
+        "expected_value": "Automatic rotation within the organisation's cryptoperiod (e.g. <= 365 days)",
+        "collection_time": "2026-12-21T09:21:58.044802Z",
+        "confidence": "high",
+        "related_resource": "https://kv-prod-payments.vault.azure.net/keys/jwt-signing-ec",
+        "collection_status": "collected"
+      },
+      "security_impact": "A compromised key remains usable for longer, increasing the amount of exposed data.",
+      "recommendation": "Enable automatic rotation with a cryptoperiod that matches policy (for example 90-365 days).",
+      "references": [
+        {
+          "title": "NIST SP 800-57 Part 1 Rev. 5 \u2014 Recommendation for Key Management",
+          "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
+        },
+        {
+          "title": "CWE-324",
+          "url": "https://cwe.mitre.org/data/definitions/324.html"
+        }
+      ],
+      "cwe": [
+        "CWE-324"
+      ]
+    },
+    {
+      "finding_id": "CBOM-9BDB932E2F88",
+      "finding_name": "Key Vault Deletion Safeguards Disabled",
+      "category": "Key Management",
+      "attack_name": "Malicious or accidental key destruction",
+      "threat_scenario": "A privileged actor (or compromised identity) could permanently delete keys, making data encrypted with them unrecoverable.",
+      "affected_layer": "cloud",
+      "provider": "azure",
+      "location": {
+        "account": null,
+        "subscription": "00000000-1111-2222-3333-444444444444",
+        "project": null,
+        "region": "westeurope",
+        "resource_group": "rg-legacy-apps",
+        "service": "Key Vault",
+        "resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.KeyVault/vaults/kv-legacy-apps",
+        "resource_name": "kv-legacy-apps",
+        "vault": "kv-legacy-apps",
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-8de4792eb5f77f2124f4",
+        "asset_type": "key_management_service",
+        "asset_name": "Key Vault kv-legacy-apps",
+        "algorithm": null,
+        "key_size": null,
+        "cryptographic_purpose": "key_storage"
+      },
+      "severity": "low",
+      "status": "confirmed_weakness",
+      "description": "Purge protection is disabled; soft-deleted keys can be permanently purged before the retention period ends.",
+      "evidence": {
+        "evidence_id": "EV-1C7B6819CB5F",
+        "collector_name": "azure-collector",
+        "source": "azure-mgmt-keyvault: vaults/managed_hsms.list_by_subscription",
+        "observed_value": {
+          "purge_protection_enabled": false
+        },
+        "expected_value": {
+          "purge_protection_enabled": true
+        },
+        "collection_time": "2026-12-21T09:21:58.048771Z",
+        "confidence": "high",
+        "related_resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.KeyVault/vaults/kv-legacy-apps",
+        "collection_status": "collected"
+      },
+      "security_impact": "Keys could be permanently destroyed, making encrypted data unrecoverable.",
+      "recommendation": "Enable soft delete and purge protection on the vault.",
+      "references": [],
+      "cwe": []
+    },
+    {
+      "finding_id": "CBOM-A0C1A5E02096",
+      "finding_name": "Key Rotation Not Enabled",
+      "category": "Key Management",
+      "attack_name": "Increased exposure following key compromise",
+      "threat_scenario": "If the key is compromised, the lack of rotation extends the period during which data protected by it remains exposed.",
+      "affected_layer": "cloud",
+      "provider": "azure",
+      "location": {
+        "account": null,
+        "subscription": "00000000-1111-2222-3333-444444444444",
+        "project": null,
+        "region": "eastus",
+        "resource_group": "rg-prod-security",
+        "service": "Key Vault",
+        "resource": "https://kv-prod-payments.vault.azure.net/keys/legacy-signing-rsa1024",
+        "resource_name": "legacy-signing-rsa1024",
+        "vault": "kv-prod-payments",
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-9288f9c0adf567f39d27",
+        "asset_type": "key",
+        "asset_name": "key legacy-signing-rsa1024",
+        "algorithm": "RSA-1024",
+        "key_size": 1024,
+        "cryptographic_purpose": "signature"
+      },
+      "severity": "low",
+      "status": "confirmed_weakness",
+      "description": "Automatic key rotation is not configured.",
+      "evidence": {
+        "evidence_id": "EV-8BAC9370BD86",
+        "collector_name": "azure-collector",
+        "source": "azure-keyvault-keys: KeyClient.get_key (public JWK parameters only)",
+        "observed_value": {
+          "rotation": "not_configured",
+          "source": "Key Vault rotation policy"
+        },
+        "expected_value": "Automatic rotation within the organisation's cryptoperiod (e.g. <= 365 days)",
+        "collection_time": "2026-12-21T09:21:58.044983Z",
+        "confidence": "high",
+        "related_resource": "https://kv-prod-payments.vault.azure.net/keys/legacy-signing-rsa1024",
+        "collection_status": "collected"
+      },
+      "security_impact": "A compromised key remains usable for longer, increasing the amount of exposed data.",
+      "recommendation": "Enable automatic rotation with a cryptoperiod that matches policy (for example 90-365 days).",
+      "references": [
+        {
+          "title": "NIST SP 800-57 Part 1 Rev. 5 \u2014 Recommendation for Key Management",
+          "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
+        },
+        {
+          "title": "CWE-324",
+          "url": "https://cwe.mitre.org/data/definitions/324.html"
+        }
+      ],
+      "cwe": [
+        "CWE-324"
+      ]
+    },
+    {
+      "finding_id": "CBOM-A9E56E0E9E11",
+      "finding_name": "Key Rotation Not Enabled",
+      "category": "Key Management",
+      "attack_name": "Increased exposure following key compromise",
+      "threat_scenario": "If the key is compromised, the lack of rotation extends the period during which data protected by it remains exposed.",
+      "affected_layer": "cloud",
+      "provider": "azure",
+      "location": {
+        "account": null,
+        "subscription": "00000000-1111-2222-3333-444444444444",
+        "project": null,
+        "region": "eastus",
+        "resource_group": "rg-prod-security",
+        "service": "Managed HSM",
+        "resource": "https://hsm-prod-01.managedhsm.azure.net/keys/tls-sign-p384",
+        "resource_name": "tls-sign-p384",
+        "vault": "hsm-prod-01",
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-ae204b22ab1b9e2d86b1",
+        "asset_type": "key",
+        "asset_name": "key tls-sign-p384",
+        "algorithm": "ECDSA-P-384",
+        "key_size": null,
+        "cryptographic_purpose": "signature"
+      },
+      "severity": "low",
+      "status": "confirmed_weakness",
+      "description": "Automatic key rotation is not configured.",
+      "evidence": {
+        "evidence_id": "EV-7F67D55703E3",
+        "collector_name": "azure-collector",
+        "source": "azure-keyvault-keys: KeyClient.get_key (public JWK parameters only)",
+        "observed_value": {
+          "rotation": "not_configured",
+          "source": "Key Vault rotation policy"
+        },
+        "expected_value": "Automatic rotation within the organisation's cryptoperiod (e.g. <= 365 days)",
+        "collection_time": "2026-12-21T09:21:58.375159Z",
+        "confidence": "high",
+        "related_resource": "https://hsm-prod-01.managedhsm.azure.net/keys/tls-sign-p384",
+        "collection_status": "collected"
+      },
+      "security_impact": "A compromised key remains usable for longer, increasing the amount of exposed data.",
+      "recommendation": "Enable automatic rotation with a cryptoperiod that matches policy (for example 90-365 days).",
+      "references": [
+        {
+          "title": "NIST SP 800-57 Part 1 Rev. 5 \u2014 Recommendation for Key Management",
+          "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
+        },
+        {
+          "title": "CWE-324",
+          "url": "https://cwe.mitre.org/data/definitions/324.html"
+        }
+      ],
+      "cwe": [
+        "CWE-324"
+      ]
+    },
+    {
+      "finding_id": "CBOM-EB7538DD063E",
+      "finding_name": "Cipher Suites Without Forward Secrecy",
+      "category": "Protocol Configuration",
+      "attack_name": "Retrospective decryption after key compromise",
+      "threat_scenario": "If the server's long-term private key is later compromised, recorded sessions that used static RSA key transport could be decrypted.",
+      "affected_layer": "cloud",
+      "provider": "azure",
+      "location": {
+        "account": null,
+        "subscription": "00000000-1111-2222-3333-444444444444",
+        "project": null,
+        "region": "westeurope",
+        "resource_group": "rg-legacy-apps",
+        "service": "Application Gateway",
+        "resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Network/applicationGateways/agw-legacy",
+        "resource_name": "agw-legacy",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-166f02030f3a258dba20",
+        "asset_type": "protocol",
+        "asset_name": "Application Gateway agw-legacy TLS policy",
+        "algorithm": null,
+        "key_size": null,
+        "cryptographic_purpose": "transport_security"
+      },
+      "severity": "low",
+      "status": "confirmed_weakness",
+      "description": "Cipher suites without forward secrecy (static RSA key exchange) are enabled.",
+      "evidence": {
+        "evidence_id": "EV-DB98E617719C",
+        "collector_name": "azure-collector",
+        "source": "azure-mgmt-network: application_gateways.list_all (ssl_policy)",
+        "observed_value": [
+          "TLS_RSA_WITH_3DES_EDE_CBC_SHA",
+          "TLS_RSA_WITH_AES_128_CBC_SHA"
+        ],
+        "expected_value": "ECDHE or DHE key exchange only",
+        "collection_time": "2026-12-21T09:21:58.947430Z",
+        "confidence": "high",
+        "related_resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Network/applicationGateways/agw-legacy",
+        "collection_status": "collected"
+      },
+      "security_impact": "Compromise of the server key would expose previously recorded sessions.",
+      "recommendation": "Remove static-RSA key-exchange suites; prefer ECDHE.",
+      "references": [
+        {
+          "title": "NIST SP 800-52 Rev. 2 \u2014 Guidelines for TLS Implementations",
+          "url": "https://csrc.nist.gov/pubs/sp/800/52/r2/final"
+        }
+      ],
+      "cwe": []
+    },
+    {
+      "finding_id": "CBOM-52B5DC3CFE77",
+      "finding_name": "Weak Certificate Signature Algorithm",
+      "category": "Certificate Management",
+      "attack_name": "Hash collision attack",
+      "threat_scenario": "An adversary may construct colliding inputs (e.g. two certificates or documents with the same digest) and transfer a signature from one to the other.",
+      "affected_layer": "cloud",
+      "provider": "azure",
+      "location": {
+        "account": null,
+        "subscription": "00000000-1111-2222-3333-444444444444",
+        "project": null,
+        "region": "eastus",
+        "resource_group": "rg-prod-security",
+        "service": "Key Vault",
+        "resource": "https://kv-prod-payments.vault.azure.net/certificates/legacy-partner",
+        "resource_name": "legacy-partner",
+        "vault": "kv-prod-payments",
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-1fc929969c3720f6ff6f",
+        "asset_type": "certificate",
+        "asset_name": "legacy-partner (CN=legacy-partner.qsafe-demo.example,O=QSafe Demo Corp,C=US)",
+        "algorithm": "RSA-1024",
+        "key_size": 1024,
+        "cryptographic_purpose": "authentication"
+      },
+      "severity": "informational",
+      "status": "informational",
+      "description": "Self-signed certificate uses SHA1withRSA. A self-signature is not what establishes trust (trust anchors are accepted out of band, RFC 5280 \u00a76.1), so this is informational.",
+      "evidence": {
+        "evidence_id": "EV-B9ACD09528C0",
+        "collector_name": "azure-collector",
+        "source": "azure-keyvault-certificates: CertificateClient.get_certificate (public .cer)",
+        "observed_value": "SHA1withRSA",
+        "expected_value": "SHA-256 or stronger",
+        "collection_time": "2026-12-21T09:21:58.048086Z",
+        "confidence": "high",
+        "related_resource": "https://kv-prod-payments.vault.azure.net/certificates/legacy-partner",
+        "collection_status": "collected"
+      },
+      "security_impact": "Collision attacks could allow a forged certificate to carry a valid-looking signature.",
+      "recommendation": "Re-issue the certificate with a SHA-256 (or stronger) signature.",
+      "references": [
+        {
+          "title": "SHA-1 is a Shambles \u2014 chosen-prefix collision (Leurent & Peyrin, 2020)",
+          "url": "https://sha-mbles.github.io/"
+        },
+        {
+          "title": "NIST SP 800-131A Rev. 2 \u2014 Transitioning the Use of Cryptographic Algorithms and Key Lengths",
+          "url": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final"
+        }
+      ],
+      "cwe": [
+        "CWE-328"
+      ]
+    },
+    {
+      "finding_id": "CBOM-0BFCDE16E835",
+      "finding_name": "Quantum-Vulnerable Public-Key Cryptography",
+      "category": "Post-Quantum Readiness",
+      "attack_name": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)",
+      "threat_scenario": "Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+      "affected_layer": "cloud",
+      "provider": "azure",
+      "location": {
+        "account": null,
+        "subscription": "00000000-1111-2222-3333-444444444444",
+        "project": null,
+        "region": "eastus",
+        "resource_group": "rg-prod-security",
+        "service": "Key Vault",
+        "resource": "https://kv-prod-payments.vault.azure.net/certificates/portal-tls",
+        "resource_name": "portal-tls",
+        "vault": "kv-prod-payments",
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-34196f06d5e3fd5cd43a",
+        "asset_type": "certificate",
+        "asset_name": "portal-tls (CN=portal.qsafe-demo.example,O=QSafe Demo Corp,C=US)",
+        "algorithm": "RSA-2048",
+        "key_size": 2048,
+        "cryptographic_purpose": "authentication"
+      },
+      "severity": "informational",
+      "status": "informational",
+      "description": "RSA-2048 relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+      "evidence": {
+        "evidence_id": "EV-FA06A48C380A",
+        "collector_name": "azure-collector",
+        "source": "azure-keyvault-certificates: CertificateClient.get_certificate (public .cer)",
+        "observed_value": {
+          "algorithm": "RSA-2048",
+          "quantum_classification": "quantum_vulnerable"
+        },
+        "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
+        "collection_time": "2026-12-21T09:21:58.047466Z",
+        "confidence": "high",
+        "related_resource": "https://kv-prod-payments.vault.azure.net/certificates/portal-tls",
+        "collection_status": "collected"
+      },
+      "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+      "recommendation": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+      "references": [
+        {
+          "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+          "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        },
+        {
+          "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/203/final"
+        },
+        {
+          "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/204/final"
+        }
+      ],
+      "cwe": []
+    },
+    {
+      "finding_id": "CBOM-0D2C60B9397B",
+      "finding_name": "Quantum-Vulnerable Public-Key Cryptography",
+      "category": "Post-Quantum Readiness",
+      "attack_name": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)",
+      "threat_scenario": "Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+      "affected_layer": "cloud",
+      "provider": "azure",
+      "location": {
+        "account": null,
+        "subscription": "00000000-1111-2222-3333-444444444444",
+        "project": null,
+        "region": "eastus",
+        "resource_group": "rg-prod-security",
+        "service": "App Service",
+        "resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-prod-security/providers/Microsoft.Web/sites/payments-portal",
+        "resource_name": "payments-portal",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": "payments-portal.azurewebsites.net",
+        "ip_address": null,
+        "port": null,
+        "endpoint": "https://payments-portal.azurewebsites.net",
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-c0bdf8e73588b787f8e3",
+        "asset_type": "protocol",
+        "asset_name": "App Service payments-portal TLS policy",
+        "algorithm": null,
+        "key_size": null,
+        "cryptographic_purpose": "transport_security"
+      },
+      "severity": "informational",
+      "status": "informational",
+      "description": "TLS relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+      "evidence": {
+        "evidence_id": "EV-F611422FBE11",
+        "collector_name": "azure-collector",
+        "source": "azure-mgmt-web: web_apps.list (https_only), web_apps.get_configuration (min_tls_version)",
+        "observed_value": {
+          "algorithm": "TLS",
+          "quantum_classification": "quantum_vulnerable"
+        },
+        "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
+        "collection_time": "2026-12-21T09:21:58.561958Z",
+        "confidence": "high",
+        "related_resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-prod-security/providers/Microsoft.Web/sites/payments-portal",
+        "collection_status": "collected"
+      },
+      "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+      "recommendation": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+      "references": [
+        {
+          "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+          "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        },
+        {
+          "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/203/final"
+        },
+        {
+          "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/204/final"
+        }
+      ],
+      "cwe": []
+    },
+    {
+      "finding_id": "CBOM-1278A5C0514F",
+      "finding_name": "Quantum-Vulnerable Public-Key Cryptography",
+      "category": "Post-Quantum Readiness",
+      "attack_name": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)",
+      "threat_scenario": "Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+      "affected_layer": "cloud",
+      "provider": "azure",
+      "location": {
+        "account": null,
+        "subscription": "00000000-1111-2222-3333-444444444444",
+        "project": null,
+        "region": "eastus",
+        "resource_group": "rg-prod-security",
+        "service": "Key Vault",
+        "resource": "https://kv-prod-payments.vault.azure.net/keys/payments-cmk",
+        "resource_name": "payments-cmk",
+        "vault": "kv-prod-payments",
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-d3c0a940389950eae0dd",
+        "asset_type": "key",
+        "asset_name": "key payments-cmk",
+        "algorithm": "RSA-4096",
+        "key_size": 4096,
+        "cryptographic_purpose": "key_wrapping"
+      },
+      "severity": "informational",
+      "status": "informational",
+      "description": "RSA-4096 relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+      "evidence": {
+        "evidence_id": "EV-D8D4FE96EDBE",
+        "collector_name": "azure-collector",
+        "source": "azure-keyvault-keys: KeyClient.get_key (public JWK parameters only)",
+        "observed_value": {
+          "algorithm": "RSA-4096",
+          "quantum_classification": "quantum_vulnerable"
+        },
+        "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
+        "collection_time": "2026-12-21T09:21:58.044597Z",
+        "confidence": "high",
+        "related_resource": "https://kv-prod-payments.vault.azure.net/keys/payments-cmk",
+        "collection_status": "collected"
+      },
+      "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+      "recommendation": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+      "references": [
+        {
+          "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+          "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        },
+        {
+          "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/203/final"
+        },
+        {
+          "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/204/final"
+        }
+      ],
+      "cwe": []
+    },
+    {
+      "finding_id": "CBOM-1ADBC5AA643B",
+      "finding_name": "Quantum-Vulnerable Public-Key Cryptography",
+      "category": "Post-Quantum Readiness",
+      "attack_name": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)",
+      "threat_scenario": "Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+      "affected_layer": "cloud",
+      "provider": "azure",
+      "location": {
+        "account": null,
+        "subscription": "00000000-1111-2222-3333-444444444444",
+        "project": null,
+        "region": "eastus",
+        "resource_group": "rg-prod-security",
+        "service": "Managed HSM",
+        "resource": "https://hsm-prod-01.managedhsm.azure.net/keys/tls-sign-p384",
+        "resource_name": "tls-sign-p384",
+        "vault": "hsm-prod-01",
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-ae204b22ab1b9e2d86b1",
+        "asset_type": "key",
+        "asset_name": "key tls-sign-p384",
+        "algorithm": "ECDSA-P-384",
+        "key_size": null,
+        "cryptographic_purpose": "signature"
+      },
+      "severity": "informational",
+      "status": "informational",
+      "description": "ECDSA-P-384 relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+      "evidence": {
+        "evidence_id": "EV-5147CCDA32F3",
+        "collector_name": "azure-collector",
+        "source": "azure-keyvault-keys: KeyClient.get_key (public JWK parameters only)",
+        "observed_value": {
+          "algorithm": "ECDSA-P-384",
+          "quantum_classification": "quantum_vulnerable"
+        },
+        "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
+        "collection_time": "2026-12-21T09:21:58.375159Z",
+        "confidence": "high",
+        "related_resource": "https://hsm-prod-01.managedhsm.azure.net/keys/tls-sign-p384",
+        "collection_status": "collected"
+      },
+      "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+      "recommendation": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+      "references": [
+        {
+          "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+          "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        },
+        {
+          "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/203/final"
+        },
+        {
+          "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/204/final"
+        }
+      ],
+      "cwe": []
+    },
+    {
+      "finding_id": "CBOM-4126FB4CC8B1",
+      "finding_name": "Quantum-Vulnerable Public-Key Cryptography",
+      "category": "Post-Quantum Readiness",
+      "attack_name": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)",
+      "threat_scenario": "Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+      "affected_layer": "cloud",
+      "provider": "azure",
+      "location": {
+        "account": null,
+        "subscription": "00000000-1111-2222-3333-444444444444",
+        "project": null,
+        "region": "westeurope",
+        "resource_group": "rg-legacy-apps",
+        "service": "Azure SQL",
+        "resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Sql/servers/sql-legacy-reporting",
+        "resource_name": "sql-legacy-reporting",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": "sql-legacy-reporting.database.windows.net",
+        "ip_address": null,
+        "port": null,
+        "endpoint": "sql-legacy-reporting.database.windows.net:1433",
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-84a7391f0b198750586a",
+        "asset_type": "protocol",
+        "asset_name": "Azure SQL server sql-legacy-reporting TLS policy",
+        "algorithm": null,
+        "key_size": null,
+        "cryptographic_purpose": "transport_security"
+      },
+      "severity": "informational",
+      "status": "informational",
+      "description": "TLS relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+      "evidence": {
+        "evidence_id": "EV-0B1669DFC985",
+        "collector_name": "azure-collector",
+        "source": "azure-mgmt-sql: servers.list (minimal_tls_version)",
+        "observed_value": {
+          "algorithm": "TLS",
+          "quantum_classification": "quantum_vulnerable"
+        },
+        "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
+        "collection_time": "2026-12-21T09:21:58.787067Z",
+        "confidence": "high",
+        "related_resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Sql/servers/sql-legacy-reporting",
+        "collection_status": "collected"
+      },
+      "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+      "recommendation": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+      "references": [
+        {
+          "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+          "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        },
+        {
+          "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/203/final"
+        },
+        {
+          "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/204/final"
+        }
+      ],
+      "cwe": []
+    },
+    {
+      "finding_id": "CBOM-585F999E5DB2",
+      "finding_name": "Quantum-Vulnerable Public-Key Cryptography",
+      "category": "Post-Quantum Readiness",
+      "attack_name": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)",
+      "threat_scenario": "Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+      "affected_layer": "cloud",
+      "provider": "azure",
+      "location": {
+        "account": null,
+        "subscription": "00000000-1111-2222-3333-444444444444",
+        "project": null,
+        "region": "eastus",
+        "resource_group": "rg-prod-security",
+        "service": "Storage",
+        "resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-prod-security/providers/Microsoft.Storage/storageAccounts/stprodpayments",
+        "resource_name": "stprodpayments",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": "https://stprodpayments.blob.core.windows.net",
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-89bc9e398c40326267bb",
+        "asset_type": "protocol",
+        "asset_name": "Storage account stprodpayments TLS policy",
+        "algorithm": null,
+        "key_size": null,
+        "cryptographic_purpose": "transport_security"
+      },
+      "severity": "informational",
+      "status": "informational",
+      "description": "TLS relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+      "evidence": {
+        "evidence_id": "EV-2631931AB7B0",
+        "collector_name": "azure-collector",
+        "source": "azure-mgmt-storage: storage_accounts.list (minimum_tls_version, enable_https_traffic_only)",
+        "observed_value": {
+          "algorithm": "TLS",
+          "quantum_classification": "quantum_vulnerable"
+        },
+        "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
+        "collection_time": "2026-12-21T09:21:58.402911Z",
+        "confidence": "high",
+        "related_resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-prod-security/providers/Microsoft.Storage/storageAccounts/stprodpayments",
+        "collection_status": "collected"
+      },
+      "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+      "recommendation": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+      "references": [
+        {
+          "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+          "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        },
+        {
+          "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/203/final"
+        },
+        {
+          "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/204/final"
+        }
+      ],
+      "cwe": []
+    },
+    {
+      "finding_id": "CBOM-5A53E871EB5F",
+      "finding_name": "Quantum-Vulnerable Public-Key Cryptography",
+      "category": "Post-Quantum Readiness",
+      "attack_name": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)",
+      "threat_scenario": "Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+      "affected_layer": "cloud",
+      "provider": "azure",
+      "location": {
+        "account": null,
+        "subscription": "00000000-1111-2222-3333-444444444444",
+        "project": null,
+        "region": "eastus",
+        "resource_group": "rg-prod-security",
+        "service": "Key Vault",
+        "resource": "https://kv-prod-payments.vault.azure.net/keys/jwt-signing-ec",
+        "resource_name": "jwt-signing-ec",
+        "vault": "kv-prod-payments",
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-89152e7e47ba3c4564d7",
+        "asset_type": "key",
+        "asset_name": "key jwt-signing-ec",
+        "algorithm": "ECDSA-P-256",
+        "key_size": null,
+        "cryptographic_purpose": "signature"
+      },
+      "severity": "informational",
+      "status": "informational",
+      "description": "ECDSA-P-256 relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+      "evidence": {
+        "evidence_id": "EV-51A7158FBBAD",
+        "collector_name": "azure-collector",
+        "source": "azure-keyvault-keys: KeyClient.get_key (public JWK parameters only)",
+        "observed_value": {
+          "algorithm": "ECDSA-P-256",
+          "quantum_classification": "quantum_vulnerable"
+        },
+        "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
+        "collection_time": "2026-12-21T09:21:58.044802Z",
+        "confidence": "high",
+        "related_resource": "https://kv-prod-payments.vault.azure.net/keys/jwt-signing-ec",
+        "collection_status": "collected"
+      },
+      "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+      "recommendation": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+      "references": [
+        {
+          "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+          "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        },
+        {
+          "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/203/final"
+        },
+        {
+          "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/204/final"
+        }
+      ],
+      "cwe": []
+    },
+    {
+      "finding_id": "CBOM-5ED965239119",
+      "finding_name": "Quantum-Vulnerable Public-Key Cryptography",
+      "category": "Post-Quantum Readiness",
+      "attack_name": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)",
+      "threat_scenario": "Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+      "affected_layer": "cloud",
+      "provider": "azure",
+      "location": {
+        "account": null,
+        "subscription": "00000000-1111-2222-3333-444444444444",
+        "project": null,
+        "region": "westeurope",
+        "resource_group": "rg-legacy-apps",
+        "service": "Key Vault",
+        "resource": "https://kv-legacy-apps.vault.azure.net/certificates/api-ec-tls",
+        "resource_name": "api-ec-tls",
+        "vault": "kv-legacy-apps",
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-b19f1d4e9b706b469d9a",
+        "asset_type": "certificate",
+        "asset_name": "api-ec-tls (CN=api.qsafe-demo.example,O=QSafe Demo Corp,C=US)",
+        "algorithm": "ECDSA-P-256",
+        "key_size": 256,
+        "cryptographic_purpose": "authentication"
+      },
+      "severity": "informational",
+      "status": "informational",
+      "description": "ECDSA-P-256 relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+      "evidence": {
+        "evidence_id": "EV-4C22A673168D",
+        "collector_name": "azure-collector",
+        "source": "azure-keyvault-certificates: CertificateClient.get_certificate (public .cer)",
+        "observed_value": {
+          "algorithm": "ECDSA-P-256",
+          "quantum_classification": "quantum_vulnerable"
+        },
+        "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
+        "collection_time": "2026-12-21T09:21:58.126440Z",
+        "confidence": "high",
+        "related_resource": "https://kv-legacy-apps.vault.azure.net/certificates/api-ec-tls",
+        "collection_status": "collected"
+      },
+      "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+      "recommendation": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+      "references": [
+        {
+          "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+          "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        },
+        {
+          "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/203/final"
+        },
+        {
+          "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/204/final"
+        }
+      ],
+      "cwe": []
+    },
+    {
+      "finding_id": "CBOM-6B41BBAA7BA3",
+      "finding_name": "Quantum-Vulnerable Public-Key Cryptography",
+      "category": "Post-Quantum Readiness",
+      "attack_name": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)",
+      "threat_scenario": "Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+      "affected_layer": "cloud",
+      "provider": "azure",
+      "location": {
+        "account": null,
+        "subscription": "00000000-1111-2222-3333-444444444444",
+        "project": null,
+        "region": "eastus",
+        "resource_group": "rg-prod-security",
+        "service": "Key Vault",
+        "resource": "https://kv-prod-payments.vault.azure.net/certificates/legacy-partner",
+        "resource_name": "legacy-partner",
+        "vault": "kv-prod-payments",
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-1fc929969c3720f6ff6f",
+        "asset_type": "certificate",
+        "asset_name": "legacy-partner (CN=legacy-partner.qsafe-demo.example,O=QSafe Demo Corp,C=US)",
+        "algorithm": "RSA-1024",
+        "key_size": 1024,
+        "cryptographic_purpose": "authentication"
+      },
+      "severity": "informational",
+      "status": "informational",
+      "description": "RSA-1024 relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+      "evidence": {
+        "evidence_id": "EV-6A7ABEE9AE5B",
+        "collector_name": "azure-collector",
+        "source": "azure-keyvault-certificates: CertificateClient.get_certificate (public .cer)",
+        "observed_value": {
+          "algorithm": "RSA-1024",
+          "quantum_classification": "quantum_vulnerable"
+        },
+        "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
+        "collection_time": "2026-12-21T09:21:58.048086Z",
+        "confidence": "high",
+        "related_resource": "https://kv-prod-payments.vault.azure.net/certificates/legacy-partner",
+        "collection_status": "collected"
+      },
+      "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+      "recommendation": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+      "references": [
+        {
+          "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+          "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        },
+        {
+          "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/203/final"
+        },
+        {
+          "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/204/final"
+        }
+      ],
+      "cwe": []
+    },
+    {
+      "finding_id": "CBOM-83BEA01C4E70",
+      "finding_name": "Quantum-Vulnerable Public-Key Cryptography",
+      "category": "Post-Quantum Readiness",
+      "attack_name": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)",
+      "threat_scenario": "Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+      "affected_layer": "cloud",
+      "provider": "azure",
+      "location": {
+        "account": null,
+        "subscription": "00000000-1111-2222-3333-444444444444",
+        "project": null,
+        "region": "eastus",
+        "resource_group": "rg-prod-security",
+        "service": "Key Vault",
+        "resource": "https://kv-prod-payments.vault.azure.net/keys/legacy-signing-rsa1024",
+        "resource_name": "legacy-signing-rsa1024",
+        "vault": "kv-prod-payments",
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-9288f9c0adf567f39d27",
+        "asset_type": "key",
+        "asset_name": "key legacy-signing-rsa1024",
+        "algorithm": "RSA-1024",
+        "key_size": 1024,
+        "cryptographic_purpose": "signature"
+      },
+      "severity": "informational",
+      "status": "informational",
+      "description": "RSA-1024 relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+      "evidence": {
+        "evidence_id": "EV-0A3C296CAA50",
+        "collector_name": "azure-collector",
+        "source": "azure-keyvault-keys: KeyClient.get_key (public JWK parameters only)",
+        "observed_value": {
+          "algorithm": "RSA-1024",
+          "quantum_classification": "quantum_vulnerable"
+        },
+        "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
+        "collection_time": "2026-12-21T09:21:58.044983Z",
+        "confidence": "high",
+        "related_resource": "https://kv-prod-payments.vault.azure.net/keys/legacy-signing-rsa1024",
+        "collection_status": "collected"
+      },
+      "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+      "recommendation": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+      "references": [
+        {
+          "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+          "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        },
+        {
+          "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/203/final"
+        },
+        {
+          "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/204/final"
+        }
+      ],
+      "cwe": []
+    },
+    {
+      "finding_id": "CBOM-8D3871AEFCC6",
+      "finding_name": "Quantum-Vulnerable Public-Key Cryptography",
+      "category": "Post-Quantum Readiness",
+      "attack_name": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)",
+      "threat_scenario": "Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+      "affected_layer": "cloud",
+      "provider": "azure",
+      "location": {
+        "account": null,
+        "subscription": "00000000-1111-2222-3333-444444444444",
+        "project": null,
+        "region": "westeurope",
+        "resource_group": "rg-legacy-apps",
+        "service": "App Service",
+        "resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Web/sites/legacy-intranet",
+        "resource_name": "legacy-intranet",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": "legacy-intranet.azurewebsites.net",
+        "ip_address": null,
+        "port": null,
+        "endpoint": "https://legacy-intranet.azurewebsites.net",
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-9a840ff787dbcde7e1e6",
+        "asset_type": "protocol",
+        "asset_name": "App Service legacy-intranet TLS policy",
+        "algorithm": null,
+        "key_size": null,
+        "cryptographic_purpose": "transport_security"
+      },
+      "severity": "informational",
+      "status": "informational",
+      "description": "TLS relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+      "evidence": {
+        "evidence_id": "EV-A4E015CAE69F",
+        "collector_name": "azure-collector",
+        "source": "azure-mgmt-web: web_apps.list (https_only), web_apps.get_configuration (min_tls_version)",
+        "observed_value": {
+          "algorithm": "TLS",
+          "quantum_classification": "quantum_vulnerable"
+        },
+        "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
+        "collection_time": "2026-12-21T09:21:58.571959Z",
+        "confidence": "high",
+        "related_resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Web/sites/legacy-intranet",
+        "collection_status": "collected"
+      },
+      "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+      "recommendation": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+      "references": [
+        {
+          "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+          "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        },
+        {
+          "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/203/final"
+        },
+        {
+          "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/204/final"
+        }
+      ],
+      "cwe": []
+    },
+    {
+      "finding_id": "CBOM-99E69B02282F",
+      "finding_name": "Quantum-Vulnerable Public-Key Cryptography",
+      "category": "Post-Quantum Readiness",
+      "attack_name": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)",
+      "threat_scenario": "Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+      "affected_layer": "cloud",
+      "provider": "azure",
+      "location": {
+        "account": null,
+        "subscription": "00000000-1111-2222-3333-444444444444",
+        "project": null,
+        "region": "eastus",
+        "resource_group": "rg-prod-security",
+        "service": "Application Gateway",
+        "resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-prod-security/providers/Microsoft.Network/applicationGateways/agw-prod",
+        "resource_name": "agw-prod",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-d4e09ca6489eff872ac8",
+        "asset_type": "protocol",
+        "asset_name": "Application Gateway agw-prod TLS policy",
+        "algorithm": null,
+        "key_size": null,
+        "cryptographic_purpose": "transport_security"
+      },
+      "severity": "informational",
+      "status": "informational",
+      "description": "TLS relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+      "evidence": {
+        "evidence_id": "EV-313A390D62FF",
+        "collector_name": "azure-collector",
+        "source": "azure-mgmt-network: application_gateways.list_all (ssl_policy)",
+        "observed_value": {
+          "algorithm": "TLS",
+          "quantum_classification": "quantum_vulnerable"
+        },
+        "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
+        "collection_time": "2026-12-21T09:21:58.947599Z",
+        "confidence": "high",
+        "related_resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-prod-security/providers/Microsoft.Network/applicationGateways/agw-prod",
+        "collection_status": "collected"
+      },
+      "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+      "recommendation": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+      "references": [
+        {
+          "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+          "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        },
+        {
+          "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/203/final"
+        },
+        {
+          "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/204/final"
+        }
+      ],
+      "cwe": []
+    },
+    {
+      "finding_id": "CBOM-9ECE39E82D50",
+      "finding_name": "Quantum-Vulnerable Public-Key Cryptography",
+      "category": "Post-Quantum Readiness",
+      "attack_name": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)",
+      "threat_scenario": "Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+      "affected_layer": "cloud",
+      "provider": "azure",
+      "location": {
+        "account": null,
+        "subscription": "00000000-1111-2222-3333-444444444444",
+        "project": null,
+        "region": "westeurope",
+        "resource_group": "rg-legacy-apps",
+        "service": "Key Vault",
+        "resource": "https://kv-legacy-apps.vault.azure.net/keys/old-backup-key",
+        "resource_name": "old-backup-key",
+        "vault": "kv-legacy-apps",
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-4d834a2e3065056e5d19",
+        "asset_type": "key",
+        "asset_name": "key old-backup-key",
+        "algorithm": "RSA-2048",
+        "key_size": 2048,
+        "cryptographic_purpose": "key_wrapping"
+      },
+      "severity": "informational",
+      "status": "informational",
+      "description": "RSA-2048 relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+      "evidence": {
+        "evidence_id": "EV-ED177E02BF21",
+        "collector_name": "azure-collector",
+        "source": "azure-keyvault-keys: KeyClient.get_key (public JWK parameters only)",
+        "observed_value": {
+          "algorithm": "RSA-2048",
+          "quantum_classification": "quantum_vulnerable"
+        },
+        "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
+        "collection_time": "2026-12-21T09:21:58.123233Z",
+        "confidence": "high",
+        "related_resource": "https://kv-legacy-apps.vault.azure.net/keys/old-backup-key",
+        "collection_status": "collected"
+      },
+      "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+      "recommendation": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+      "references": [
+        {
+          "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+          "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        },
+        {
+          "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/203/final"
+        },
+        {
+          "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/204/final"
+        }
+      ],
+      "cwe": []
+    },
+    {
+      "finding_id": "CBOM-AF49E9D569A5",
+      "finding_name": "Quantum-Vulnerable Public-Key Cryptography",
+      "category": "Post-Quantum Readiness",
+      "attack_name": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)",
+      "threat_scenario": "Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+      "affected_layer": "cloud",
+      "provider": "azure",
+      "location": {
+        "account": null,
+        "subscription": "00000000-1111-2222-3333-444444444444",
+        "project": null,
+        "region": "westeurope",
+        "resource_group": "rg-legacy-apps",
+        "service": "Storage",
+        "resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Storage/storageAccounts/stlegacyexports",
+        "resource_name": "stlegacyexports",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": "https://stlegacyexports.blob.core.windows.net",
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-2822b2653fbdcfb2b5ce",
+        "asset_type": "protocol",
+        "asset_name": "Storage account stlegacyexports TLS policy",
+        "algorithm": null,
+        "key_size": null,
+        "cryptographic_purpose": "transport_security"
+      },
+      "severity": "informational",
+      "status": "informational",
+      "description": "TLS relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+      "evidence": {
+        "evidence_id": "EV-4B2D0E3E7C04",
+        "collector_name": "azure-collector",
+        "source": "azure-mgmt-storage: storage_accounts.list (minimum_tls_version, enable_https_traffic_only)",
+        "observed_value": {
+          "algorithm": "TLS",
+          "quantum_classification": "quantum_vulnerable"
+        },
+        "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
+        "collection_time": "2026-12-21T09:21:58.403117Z",
+        "confidence": "high",
+        "related_resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Storage/storageAccounts/stlegacyexports",
+        "collection_status": "collected"
+      },
+      "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+      "recommendation": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+      "references": [
+        {
+          "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+          "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        },
+        {
+          "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/203/final"
+        },
+        {
+          "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/204/final"
+        }
+      ],
+      "cwe": []
+    },
+    {
+      "finding_id": "CBOM-BF40B84979F1",
+      "finding_name": "Quantum-Vulnerable Public-Key Cryptography",
+      "category": "Post-Quantum Readiness",
+      "attack_name": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)",
+      "threat_scenario": "Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+      "affected_layer": "cloud",
+      "provider": "azure",
+      "location": {
+        "account": null,
+        "subscription": "00000000-1111-2222-3333-444444444444",
+        "project": null,
+        "region": "eastus",
+        "resource_group": "rg-prod-security",
+        "service": "Azure SQL",
+        "resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-prod-security/providers/Microsoft.Sql/servers/sql-prod-orders",
+        "resource_name": "sql-prod-orders",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": "sql-prod-orders.database.windows.net",
+        "ip_address": null,
+        "port": null,
+        "endpoint": "sql-prod-orders.database.windows.net:1433",
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-fe5683b95ec768366f31",
+        "asset_type": "protocol",
+        "asset_name": "Azure SQL server sql-prod-orders TLS policy",
+        "algorithm": null,
+        "key_size": null,
+        "cryptographic_purpose": "transport_security"
+      },
+      "severity": "informational",
+      "status": "informational",
+      "description": "TLS relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+      "evidence": {
+        "evidence_id": "EV-FDD839828686",
+        "collector_name": "azure-collector",
+        "source": "azure-mgmt-sql: servers.list (minimal_tls_version)",
+        "observed_value": {
+          "algorithm": "TLS",
+          "quantum_classification": "quantum_vulnerable"
+        },
+        "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
+        "collection_time": "2026-12-21T09:21:58.622556Z",
+        "confidence": "high",
+        "related_resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-prod-security/providers/Microsoft.Sql/servers/sql-prod-orders",
+        "collection_status": "collected"
+      },
+      "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+      "recommendation": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+      "references": [
+        {
+          "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+          "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        },
+        {
+          "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/203/final"
+        },
+        {
+          "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/204/final"
+        }
+      ],
+      "cwe": []
+    },
+    {
+      "finding_id": "CBOM-C2F2DF8D163B",
+      "finding_name": "Quantum-Vulnerable Public-Key Cryptography",
+      "category": "Post-Quantum Readiness",
+      "attack_name": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)",
+      "threat_scenario": "Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+      "affected_layer": "cloud",
+      "provider": "azure",
+      "location": {
+        "account": null,
+        "subscription": "00000000-1111-2222-3333-444444444444",
+        "project": null,
+        "region": "westeurope",
+        "resource_group": "rg-legacy-apps",
+        "service": "Key Vault",
+        "resource": "https://kv-legacy-apps.vault.azure.net/keys/app-encryption",
+        "resource_name": "app-encryption",
+        "vault": "kv-legacy-apps",
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-ea73cf4c78c42230c0a5",
+        "asset_type": "key",
+        "asset_name": "key app-encryption",
+        "algorithm": "RSA-2048",
+        "key_size": 2048,
+        "cryptographic_purpose": "encryption"
+      },
+      "severity": "informational",
+      "status": "informational",
+      "description": "RSA-2048 relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+      "evidence": {
+        "evidence_id": "EV-D09A140A2317",
+        "collector_name": "azure-collector",
+        "source": "azure-keyvault-keys: KeyClient.get_key (public JWK parameters only)",
+        "observed_value": {
+          "algorithm": "RSA-2048",
+          "quantum_classification": "quantum_vulnerable"
+        },
+        "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
+        "collection_time": "2026-12-21T09:21:58.082158Z",
+        "confidence": "high",
+        "related_resource": "https://kv-legacy-apps.vault.azure.net/keys/app-encryption",
+        "collection_status": "collected"
+      },
+      "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+      "recommendation": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+      "references": [
+        {
+          "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+          "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        },
+        {
+          "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/203/final"
+        },
+        {
+          "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/204/final"
+        }
+      ],
+      "cwe": []
+    },
+    {
+      "finding_id": "CBOM-E1CF937F5CC1",
+      "finding_name": "Quantum-Vulnerable Public-Key Cryptography",
+      "category": "Post-Quantum Readiness",
+      "attack_name": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)",
+      "threat_scenario": "Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+      "affected_layer": "cloud",
+      "provider": "azure",
+      "location": {
+        "account": null,
+        "subscription": "00000000-1111-2222-3333-444444444444",
+        "project": null,
+        "region": "eastus",
+        "resource_group": "rg-prod-security",
+        "service": "Key Vault",
+        "resource": "https://kv-prod-payments.vault.azure.net/certificates/payments-api-tls",
+        "resource_name": "payments-api-tls",
+        "vault": "kv-prod-payments",
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-8cfd5c3aed3b8f07cfd0",
+        "asset_type": "certificate",
+        "asset_name": "payments-api-tls (CN=payments.qsafe-demo.example,O=QSafe Demo Corp,C=US)",
+        "algorithm": "RSA-3072",
+        "key_size": 3072,
+        "cryptographic_purpose": "authentication"
+      },
+      "severity": "informational",
+      "status": "informational",
+      "description": "RSA-3072 relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+      "evidence": {
+        "evidence_id": "EV-51427D6E63FD",
+        "collector_name": "azure-collector",
+        "source": "azure-keyvault-certificates: CertificateClient.get_certificate (public .cer)",
+        "observed_value": {
+          "algorithm": "RSA-3072",
+          "quantum_classification": "quantum_vulnerable"
+        },
+        "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
+        "collection_time": "2026-12-21T09:21:58.046684Z",
+        "confidence": "high",
+        "related_resource": "https://kv-prod-payments.vault.azure.net/certificates/payments-api-tls",
+        "collection_status": "collected"
+      },
+      "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+      "recommendation": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+      "references": [
+        {
+          "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+          "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        },
+        {
+          "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/203/final"
+        },
+        {
+          "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/204/final"
+        }
+      ],
+      "cwe": []
+    },
+    {
+      "finding_id": "CBOM-F30D5E458B8F",
+      "finding_name": "Quantum-Vulnerable Public-Key Cryptography",
+      "category": "Post-Quantum Readiness",
+      "attack_name": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)",
+      "threat_scenario": "Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+      "affected_layer": "cloud",
+      "provider": "azure",
+      "location": {
+        "account": null,
+        "subscription": "00000000-1111-2222-3333-444444444444",
+        "project": null,
+        "region": "westeurope",
+        "resource_group": "rg-legacy-apps",
+        "service": "Application Gateway",
+        "resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Network/applicationGateways/agw-legacy",
+        "resource_name": "agw-legacy",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-166f02030f3a258dba20",
+        "asset_type": "protocol",
+        "asset_name": "Application Gateway agw-legacy TLS policy",
+        "algorithm": null,
+        "key_size": null,
+        "cryptographic_purpose": "transport_security"
+      },
+      "severity": "informational",
+      "status": "informational",
+      "description": "TLS relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+      "evidence": {
+        "evidence_id": "EV-13AEFC645979",
+        "collector_name": "azure-collector",
+        "source": "azure-mgmt-network: application_gateways.list_all (ssl_policy)",
+        "observed_value": {
+          "algorithm": "TLS",
+          "quantum_classification": "quantum_vulnerable"
+        },
+        "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
+        "collection_time": "2026-12-21T09:21:58.947430Z",
+        "confidence": "high",
+        "related_resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Network/applicationGateways/agw-legacy",
+        "collection_status": "collected"
+      },
+      "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+      "recommendation": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+      "references": [
+        {
+          "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+          "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        },
+        {
+          "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/203/final"
+        },
+        {
+          "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/204/final"
+        }
+      ],
+      "cwe": []
+    },
+    {
+      "finding_id": "CBOM-0701F3CF53BD",
+      "finding_name": "Resource Not Fully Assessed",
+      "category": "Assessment Coverage",
+      "attack_name": "Not directly applicable",
+      "threat_scenario": "No specific attack is implied. The finding records a condition that limits assurance or requires attention.",
+      "affected_layer": "cloud",
+      "provider": "azure",
+      "location": {
+        "account": null,
+        "subscription": "00000000-1111-2222-3333-444444444444",
+        "project": null,
+        "region": "eastus",
+        "resource_group": "rg-prod-security",
+        "service": "Application Gateway",
+        "resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-prod-security/providers/Microsoft.Network/applicationGateways/agw-internal",
+        "resource_name": "agw-internal",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": null,
+        "asset_type": "application_gateway",
+        "asset_name": "agw-internal",
+        "algorithm": null,
+        "key_size": null,
+        "cryptographic_purpose": null
+      },
+      "severity": "unknown",
+      "status": "unknown",
+      "description": "Application gateway 'agw-internal' was only partially inspected: No explicit TLS policy; effective default depends on API version and is not reported by ARM.",
+      "evidence": {
+        "evidence_id": "EV-7240BDE4EB95",
+        "collector_name": "azure-collector",
+        "source": "collector resource inventory",
+        "observed_value": {
+          "resource_status": "partial",
+          "detail": "No explicit TLS policy; effective default depends on API version and is not reported by ARM"
+        },
+        "expected_value": "Resource fully inspected",
+        "collection_time": "2026-12-21T09:21:58.947829Z",
+        "confidence": "high",
+        "related_resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-prod-security/providers/Microsoft.Network/applicationGateways/agw-internal",
+        "collection_status": "partial"
+      },
+      "security_impact": "Cryptographic posture of the resource is unknown; it must not be treated as secure.",
+      "recommendation": "Grant the documented read-only permissions or provide access to the resource, then re-scan.",
+      "references": [],
+      "cwe": []
+    },
+    {
+      "finding_id": "CBOM-8EAE9DC23468",
+      "finding_name": "Resource Not Fully Assessed",
+      "category": "Assessment Coverage",
+      "attack_name": "Not directly applicable",
+      "threat_scenario": "No specific attack is implied. The finding records a condition that limits assurance or requires attention.",
+      "affected_layer": "cloud",
+      "provider": "azure",
+      "location": {
+        "account": null,
+        "subscription": "00000000-1111-2222-3333-444444444444",
+        "project": null,
+        "region": "westeurope",
+        "resource_group": "rg-legacy-apps",
+        "service": "Key Vault",
+        "resource": "https://kv-legacy-apps.vault.azure.net/keys/app-encryption",
+        "resource_name": "app-encryption",
+        "vault": "kv-legacy-apps",
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": null,
+        "asset_type": "key",
+        "asset_name": "app-encryption",
+        "algorithm": null,
+        "key_size": null,
+        "cryptographic_purpose": null
+      },
+      "severity": "unknown",
+      "status": "unknown",
+      "description": "Key 'app-encryption' was only partially inspected: rotation policy not readable.",
+      "evidence": {
+        "evidence_id": "EV-D1C432E591F3",
+        "collector_name": "azure-collector",
+        "source": "collector resource inventory",
+        "observed_value": {
+          "resource_status": "partial",
+          "detail": "rotation policy not readable"
+        },
+        "expected_value": "Resource fully inspected",
+        "collection_time": "2026-12-21T09:21:58.082282Z",
+        "confidence": "high",
+        "related_resource": "https://kv-legacy-apps.vault.azure.net/keys/app-encryption",
+        "collection_status": "partial"
+      },
+      "security_impact": "Cryptographic posture of the resource is unknown; it must not be treated as secure.",
+      "recommendation": "Grant the documented read-only permissions or provide access to the resource, then re-scan.",
+      "references": [],
+      "cwe": []
+    },
+    {
+      "finding_id": "CBOM-9EB53B6248C6",
+      "finding_name": "Resource Not Fully Assessed",
+      "category": "Assessment Coverage",
+      "attack_name": "Not directly applicable",
+      "threat_scenario": "No specific attack is implied. The finding records a condition that limits assurance or requires attention.",
+      "affected_layer": "cloud",
+      "provider": "azure",
+      "location": {
+        "account": null,
+        "subscription": "00000000-1111-2222-3333-444444444444",
+        "project": null,
+        "region": "westeurope",
+        "resource_group": "rg-legacy-apps",
+        "service": "Key Vault",
+        "resource": "https://kv-legacy-apps.vault.azure.net/keys/old-backup-key",
+        "resource_name": "old-backup-key",
+        "vault": "kv-legacy-apps",
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": null,
+        "asset_type": "key",
+        "asset_name": "old-backup-key",
+        "algorithm": null,
+        "key_size": null,
+        "cryptographic_purpose": null
+      },
+      "severity": "unknown",
+      "status": "unknown",
+      "description": "Key 'old-backup-key' was only partially inspected: rotation policy not readable.",
+      "evidence": {
+        "evidence_id": "EV-3B78A30F4CC8",
+        "collector_name": "azure-collector",
+        "source": "collector resource inventory",
+        "observed_value": {
+          "resource_status": "partial",
+          "detail": "rotation policy not readable"
+        },
+        "expected_value": "Resource fully inspected",
+        "collection_time": "2026-12-21T09:21:58.124167Z",
+        "confidence": "high",
+        "related_resource": "https://kv-legacy-apps.vault.azure.net/keys/old-backup-key",
+        "collection_status": "partial"
+      },
+      "security_impact": "Cryptographic posture of the resource is unknown; it must not be treated as secure.",
+      "recommendation": "Grant the documented read-only permissions or provide access to the resource, then re-scan.",
+      "references": [],
+      "cwe": []
+    },
+    {
+      "finding_id": "CBOM-BFD3856350AC",
+      "finding_name": "Resource Not Fully Assessed",
+      "category": "Assessment Coverage",
+      "attack_name": "Not directly applicable",
+      "threat_scenario": "No specific attack is implied. The finding records a condition that limits assurance or requires attention.",
+      "affected_layer": "cloud",
+      "provider": "azure",
+      "location": {
+        "account": null,
+        "subscription": "00000000-1111-2222-3333-444444444444",
+        "project": null,
+        "region": "westeurope",
+        "resource_group": "rg-legacy-apps",
+        "service": "Key Vault",
+        "resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.KeyVault/vaults/kv-legacy-apps",
+        "resource_name": "kv-legacy-apps",
+        "vault": "kv-legacy-apps",
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": null,
+        "asset_type": "key_vault_secrets",
+        "asset_name": "https://kv-legacy-apps.vault.azure.net/secrets",
+        "algorithm": null,
+        "key_size": null,
+        "cryptographic_purpose": null
+      },
+      "severity": "unknown",
+      "status": "not_assessed",
+      "description": "Key vault secrets 'https://kv-legacy-apps.vault.azure.net/secrets' could not be inspected: Secret metadata not readable (permission_denied).",
+      "evidence": {
+        "evidence_id": "EV-0EF2AE6D30B9",
+        "collector_name": "azure-collector",
+        "source": "collector resource inventory",
+        "observed_value": {
+          "resource_status": "inaccessible",
+          "detail": "Secret metadata not readable (permission_denied)"
+        },
+        "expected_value": "Resource fully inspected",
+        "collection_time": "2026-12-21T09:21:58.158088Z",
+        "confidence": "high",
+        "related_resource": "https://kv-legacy-apps.vault.azure.net/secrets",
+        "collection_status": "unavailable"
+      },
+      "security_impact": "Cryptographic posture of the resource is unknown; it must not be treated as secure.",
+      "recommendation": "Grant the documented read-only permissions or provide access to the resource, then re-scan.",
+      "references": [],
+      "cwe": []
+    }
+  ]
+}

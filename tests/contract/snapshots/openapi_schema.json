@@ -353,6 +353,36 @@
       "default": "qsafe-cbom-readonly",
       "title": "Role Session Name",
       "type": "string"
+     },
+     "threat_lookback_hours": {
+      "default": 24,
+      "description": "Threat telemetry look-back window in hours (max 90 days)",
+      "maximum": 2160.0,
+      "minimum": 1.0,
+      "title": "Threat Lookback Hours",
+      "type": "integer"
+     },
+     "threat_max_events": {
+      "default": 500,
+      "description": "Maximum events read per telemetry source and scope",
+      "maximum": 10000.0,
+      "minimum": 1.0,
+      "title": "Threat Max Events",
+      "type": "integer"
+     },
+     "threat_sources": {
+      "description": "Opt-in threat telemetry sources (empty = cryptographic discovery only)",
+      "items": {
+       "enum": [
+        "guardduty",
+        "securityhub",
+        "cloudtrail",
+        "kms_audit"
+       ],
+       "type": "string"
+      },
+      "title": "Threat Sources",
+      "type": "array"
      }
     },
     "title": "AwsSettings",
@@ -504,6 +534,14 @@
       "title": "Key Vault Names",
       "type": "array"
      },
+     "log_analytics_workspace_ids": {
+      "description": "Log Analytics workspace ids for Entra sign-in/audit and Key Vault logs",
+      "items": {
+       "type": "string"
+      },
+      "title": "Log Analytics Workspace Ids",
+      "type": "array"
+     },
      "max_items_per_vault": {
       "default": 5000,
       "maximum": 100000.0,
@@ -525,6 +563,37 @@
        "type": "string"
       },
       "title": "Subscription Ids",
+      "type": "array"
+     },
+     "threat_lookback_hours": {
+      "default": 24,
+      "description": "Threat telemetry look-back window in hours (max 90 days)",
+      "maximum": 2160.0,
+      "minimum": 1.0,
+      "title": "Threat Lookback Hours",
+      "type": "integer"
+     },
+     "threat_max_events": {
+      "default": 500,
+      "description": "Maximum events read per telemetry source and scope",
+      "maximum": 10000.0,
+      "minimum": 1.0,
+      "title": "Threat Max Events",
+      "type": "integer"
+     },
+     "threat_sources": {
+      "description": "Opt-in threat telemetry sources (empty = cryptographic discovery only)",
+      "items": {
+       "enum": [
+        "defender",
+        "activity_log",
+        "entra_signin",
+        "entra_audit",
+        "keyvault_diagnostics"
+       ],
+       "type": "string"
+      },
+      "title": "Threat Sources",
       "type": "array"
      }
     },
@@ -1288,6 +1357,20 @@
    "GcpCredentials": {
     "additionalProperties": false,
     "properties": {
+     "external_account_json": {
+      "anyOf": [
+       {
+        "format": "password",
+        "type": "string",
+        "writeOnly": true
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Workload Identity Federation credential configuration (type external_account; contains no private key). Omit on GKE to use the metadata server.",
+      "title": "External Account Json"
+     },
      "service_account_json": {
       "anyOf": [
        {
@@ -1393,6 +1476,35 @@
       },
       "minItems": 0,
       "title": "Project Ids",
+      "type": "array"
+     },
+     "threat_lookback_hours": {
+      "default": 24,
+      "description": "Threat telemetry look-back window in hours (max 90 days)",
+      "maximum": 2160.0,
+      "minimum": 1.0,
+      "title": "Threat Lookback Hours",
+      "type": "integer"
+     },
+     "threat_max_events": {
+      "default": 500,
+      "description": "Maximum events read per telemetry source and scope",
+      "maximum": 10000.0,
+      "minimum": 1.0,
+      "title": "Threat Max Events",
+      "type": "integer"
+     },
+     "threat_sources": {
+      "description": "Opt-in threat telemetry sources (empty = cryptographic discovery only)",
+      "items": {
+       "enum": [
+        "scc",
+        "cloud_audit_logs",
+        "kms_audit"
+       ],
+       "type": "string"
+      },
+      "title": "Threat Sources",
       "type": "array"
      }
     },
@@ -1766,22 +1878,6 @@
      }
     },
     "title": "KubernetesSettings",
-    "type": "object"
-   },
-   "LicenseActivateIn": {
-    "additionalProperties": false,
-    "properties": {
-     "license_key": {
-      "maxLength": 10000,
-      "minLength": 20,
-      "title": "License Key",
-      "type": "string"
-     }
-    },
-    "required": [
-     "license_key"
-    ],
-    "title": "LicenseActivateIn",
     "type": "object"
    },
    "LoginIn": {
@@ -2280,6 +2376,44 @@
     "title": "RiskAnalyzeIn",
     "type": "object"
    },
+   "SampleScanIn": {
+    "additionalProperties": false,
+    "description": "Try Sample Scan: provider names only. Settings, fixtures and auth are pinned server-side.",
+    "properties": {
+     "name": {
+      "anyOf": [
+       {
+        "maxLength": 120,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     },
+     "providers": {
+      "items": {
+       "enum": [
+        "azure",
+        "aws",
+        "gcp",
+        "snowflake"
+       ],
+       "type": "string"
+      },
+      "maxItems": 4,
+      "minItems": 1,
+      "title": "Providers",
+      "type": "array"
+     }
+    },
+    "required": [
+     "providers"
+    ],
+    "title": "SampleScanIn",
+    "type": "object"
+   },
    "ScanCreateIn": {
     "additionalProperties": false,
     "properties": {
@@ -2770,6 +2904,31 @@
        }
       ],
       "title": "Role"
+     },
+     "threat_lookback_hours": {
+      "default": 24,
+      "description": "Threat telemetry look-back window in hours (max 90 days)",
+      "maximum": 2160.0,
+      "minimum": 1.0,
+      "title": "Threat Lookback Hours",
+      "type": "integer"
+     },
+     "threat_max_events": {
+      "default": 500,
+      "description": "Maximum events read per telemetry source and scope",
+      "maximum": 10000.0,
+      "minimum": 1.0,
+      "title": "Threat Max Events",
+      "type": "integer"
+     },
+     "threat_sources": {
+      "description": "Opt-in threat telemetry sources (empty = cryptographic discovery only)",
+      "items": {
+       "const": "login_history",
+       "type": "string"
+      },
+      "title": "Threat Sources",
+      "type": "array"
      },
      "user": {
       "anyOf": [
@@ -3651,6 +3810,34 @@
     ]
    }
   },
+  "/api/v1/cloud-security/capabilities": {
+   "get": {
+    "operationId": "capabilities_api_v1_cloud_security_capabilities_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Capabilities Api V1 Cloud Security Capabilities Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Supported threat telemetry sources, authentication methods and read-only permissions",
+    "tags": [
+     "cloud-security"
+    ]
+   }
+  },
   "/api/v1/compliance/controls": {
    "get": {
     "operationId": "compliance_controls_api_v1_compliance_controls_get",
@@ -4110,6 +4297,53 @@
      }
     ],
     "summary": "Create a connector (default: in the UI-managed configuration)",
+    "tags": [
+     "connectors"
+    ]
+   }
+  },
+  "/api/v1/connectors/sample-scan": {
+   "post": {
+    "description": "No credentials and no cloud access. Choose providers (azure, aws, gcp, snowflake); fixture data and settings are pinned server-side. Results are served by the normal scan endpoints, are labelled SYNTHETIC / DEMO DATA and never appear in dashboards, `latest` or `GET /scans` (use `GET /scans?sample=true`).",
+    "operationId": "sample_scan_api_v1_connectors_sample_scan_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SampleScanIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "202": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ScanOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Try Sample Scan: run the real pipeline over bundled SYNTHETIC / DEMO fixtures",
     "tags": [
      "connectors"
     ]
@@ -4582,84 +4816,6 @@
     "summary": "Submit customer feedback (public; held as pending_review until moderated)",
     "tags": [
      "feedback"
-    ]
-   }
-  },
-  "/api/v1/license": {
-   "get": {
-    "operationId": "license_status_api_v1_license_get",
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "additionalProperties": true,
-         "title": "Response License Status Api V1 License Get",
-         "type": "object"
-        }
-       }
-      },
-      "description": "Successful Response"
-     }
-    },
-    "security": [
-     {
-      "HTTPBearer": []
-     }
-    ],
-    "summary": "Current licence entitlement",
-    "tags": [
-     "auth",
-     "license"
-    ]
-   }
-  },
-  "/api/v1/license/activate": {
-   "post": {
-    "operationId": "license_activate_api_v1_license_activate_post",
-    "requestBody": {
-     "content": {
-      "application/json": {
-       "schema": {
-        "$ref": "#/components/schemas/LicenseActivateIn"
-       }
-      }
-     },
-     "required": true
-    },
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "additionalProperties": true,
-         "title": "Response License Activate Api V1 License Activate Post",
-         "type": "object"
-        }
-       }
-      },
-      "description": "Successful Response"
-     },
-     "422": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
-        }
-       }
-      },
-      "description": "Validation Error"
-     }
-    },
-    "security": [
-     {
-      "HTTPBearer": []
-     }
-    ],
-    "summary": "Activate a licence key",
-    "tags": [
-     "auth",
-     "license"
     ]
    }
   },
@@ -5342,6 +5498,18 @@
        "minimum": 1,
        "title": "Page Size",
        "type": "integer"
+      }
+     },
+     {
+      "description": "true = only SYNTHETIC / DEMO sample scans; default lists customer scans only",
+      "in": "query",
+      "name": "sample",
+      "required": false,
+      "schema": {
+       "default": false,
+       "description": "true = only SYNTHETIC / DEMO sample scans; default lists customer scans only",
+       "title": "Sample",
+       "type": "boolean"
       }
      }
     ],
@@ -6731,6 +6899,82 @@
     ]
    }
   },
+  "/api/v1/scans/{scan_id}/reports/security/{report_type}": {
+   "get": {
+    "operationId": "security_report_api_v1_scans__scan_id__reports_security__report_type__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "scan_id",
+      "required": true,
+      "schema": {
+       "title": "Scan Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "report_type",
+      "required": true,
+      "schema": {
+       "enum": [
+        "crypto_inventory",
+        "crypto_inventory_csv",
+        "pqc_readiness",
+        "cloud_vulnerability",
+        "threat_detection",
+        "enterprise_json",
+        "enterprise_html"
+       ],
+       "title": "Report Type",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "download",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Download",
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       },
+       "text/csv": {},
+       "text/html": {}
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Enterprise security reports: crypto inventory, PQC readiness, cloud vulnerability, threat detection and the combined enterprise report",
+    "tags": [
+     "cloud-security",
+     "reports"
+    ]
+   }
+  },
   "/api/v1/scans/{scan_id}/reports/summary": {
    "get": {
     "operationId": "report_summary_api_v1_scans__scan_id__reports_summary_get",
@@ -6786,6 +7030,190 @@
     ]
    }
   },
+  "/api/v1/scans/{scan_id}/risk-dimensions": {
+   "get": {
+    "operationId": "risk_dimensions_api_v1_scans__scan_id__risk_dimensions_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "scan_id",
+      "required": true,
+      "schema": {
+       "title": "Scan Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Risk Dimensions Api V1 Scans  Scan Id  Risk Dimensions Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Separate risk scores: cryptographic weakness, quantum vulnerability, attack indicators, cloud configuration and certificate lifecycle",
+    "tags": [
+     "cloud-security"
+    ]
+   }
+  },
+  "/api/v1/scans/{scan_id}/security-events": {
+   "get": {
+    "operationId": "list_events_api_v1_scans__scan_id__security_events_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "scan_id",
+      "required": true,
+      "schema": {
+       "title": "Scan Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "source",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 40,
+         "pattern": "^[a-z_.]+$",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Source"
+      }
+     },
+     {
+      "in": "query",
+      "name": "kind",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "enum": [
+          "alert",
+          "finding",
+          "audit",
+          "signin",
+          "posture"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Kind"
+      }
+     },
+     {
+      "in": "query",
+      "name": "outcome",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "enum": [
+          "success",
+          "failure",
+          "unknown"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Outcome"
+      }
+     },
+     {
+      "in": "query",
+      "name": "page",
+      "required": false,
+      "schema": {
+       "default": 1,
+       "maximum": 100000,
+       "minimum": 1,
+       "title": "Page",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "page_size",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 500,
+       "minimum": 1,
+       "title": "Page Size",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response List Events Api V1 Scans  Scan Id  Security Events Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Normalised security events collected by a scan",
+    "tags": [
+     "cloud-security"
+    ]
+   }
+  },
   "/api/v1/scans/{scan_id}/status": {
    "get": {
     "operationId": "scan_status_api_v1_scans__scan_id__status_get",
@@ -6833,6 +7261,203 @@
     ]
    }
   },
+  "/api/v1/scans/{scan_id}/threat-detections": {
+   "get": {
+    "operationId": "list_detections_api_v1_scans__scan_id__threat_detections_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "scan_id",
+      "required": true,
+      "schema": {
+       "title": "Scan Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "classification",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "enum": [
+          "confirmed_alert",
+          "suspicious_indicator",
+          "configuration_weakness",
+          "telemetry_gap"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Classification"
+      }
+     },
+     {
+      "in": "query",
+      "name": "severity",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "enum": [
+          "critical",
+          "high",
+          "medium",
+          "low",
+          "informational",
+          "unknown"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Severity"
+      }
+     },
+     {
+      "in": "query",
+      "name": "provider",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 20,
+         "pattern": "^[a-z]+$",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Provider"
+      }
+     },
+     {
+      "in": "query",
+      "name": "page",
+      "required": false,
+      "schema": {
+       "default": 1,
+       "maximum": 100000,
+       "minimum": 1,
+       "title": "Page",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "page_size",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 500,
+       "minimum": 1,
+       "title": "Page Size",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response List Detections Api V1 Scans  Scan Id  Threat Detections Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Explainable threat detections of a scan",
+    "tags": [
+     "cloud-security"
+    ]
+   }
+  },
+  "/api/v1/scans/{scan_id}/threat-detections/{detection_id}": {
+   "get": {
+    "operationId": "get_detection_api_v1_scans__scan_id__threat_detections__detection_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "scan_id",
+      "required": true,
+      "schema": {
+       "title": "Scan Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "detection_id",
+      "required": true,
+      "schema": {
+       "maxLength": 20,
+       "pattern": "^[A-Za-z0-9-]+$",
+       "title": "Detection Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Get Detection Api V1 Scans  Scan Id  Threat Detections  Detection Id  Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "One threat detection with evidence",
+    "tags": [
+     "cloud-security"
+    ]
+   }
+  },
   "/api/v1/system/status": {
    "get": {
     "operationId": "system_status_api_v1_system_status_get",
@@ -6855,7 +7480,7 @@
       "HTTPBearer": []
      }
     ],
-    "summary": "Application, scan and licence status for the UI shell",
+    "summary": "Application and scan status for the UI shell",
     "tags": [
      "dashboard"
     ]

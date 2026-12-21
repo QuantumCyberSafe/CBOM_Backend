@@ -20,8 +20,11 @@ os.environ.update({
     "JWT_SECRET_KEY": "test-only-jwt-secret-key-0123456789abcdef",
     "CREDENTIAL_ENCRYPTION_KEY": Fernet.generate_key().decode(),
     "GROQ_API_KEY": "",
+    # never use a developer's real e-mail provider from .env (tests must not send mail)
+    "RESEND_API_KEY": "",
+    "CONTACT_FROM_EMAIL": "",
+    "CONTACT_TO_EMAIL": "",
     "AI_AUTO_GENERATE": "false",
-    "LICENSE_ENFORCEMENT": "false",
     "RATE_LIMIT_ENABLED": "false",
     "API_DOCS_MODE": "public",
     "LOG_JSON": "false",

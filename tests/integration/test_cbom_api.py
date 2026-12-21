@@ -85,17 +85,10 @@ def test_tenant_isolation_roles_and_auth(client, auth, clock):
     assert client.get(CB).status_code == 401 and client.post(f"{CB}/export", json={"cbom_id": cid}).status_code == 401
 
 
-def test_licence_gate_matches_existing_cbom_route(client, auth, settings, clock, monkeypatch):
-    from cryptography.hazmat.primitives import serialization
-    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+def test_cbom_exports_have_no_licence_gate(client, auth, clock):
     sid = _scan_with_cbom(client, auth)
     cid = client.get(CB, headers=auth).json()["items"][0]["id"]
-    pem = Ed25519PrivateKey.generate().public_key().public_bytes(
-        serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo).decode()
-    monkeypatch.setattr(settings, "license_public_key_pem", pem)
-    monkeypatch.setattr(settings, "license_enforcement", True)                  # enforced, no licence activated
-    expected = client.get(f"/api/v1/scans/{sid}/cbom", headers=auth).status_code
-    assert expected in (402, 403)
-    assert client.get(f"{CB}/{cid}", headers=auth).status_code == expected
-    assert client.post(f"{CB}/export", headers=auth, json={"cbom_id": cid}).status_code == expected
+    assert client.get(f"/api/v1/scans/{sid}/cbom", headers=auth).status_code == 200
+    assert client.get(f"{CB}/{cid}", headers=auth).status_code == 200
+    assert client.post(f"{CB}/export", headers=auth, json={"cbom_id": cid}).status_code == 200
     assert client.get(CB, headers=auth).status_code == 200                      # metadata listing is not an export

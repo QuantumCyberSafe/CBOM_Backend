@@ -80,6 +80,11 @@ footer{font-size:12px;color:var(--text-secondary);text-align:center;padding:16px
 </head>
 <body>
 <div class="viz-root" id="root">
+{% if summary.scan.data_classification %}
+<div role="alert" style="background:#b45309;color:#fff;font-weight:700;padding:10px 16px;border-radius:8px;margin:8px 0;letter-spacing:.04em">
+ SYNTHETIC / DEMO DATA &mdash; generated from bundled sample fixtures, not from a customer cloud account.
+</div>
+{% endif %}
 <header class="top">
  <div><h1>Cryptographic Bill of Materials — Security Report</h1>
  <div class="muted">Scan {{ summary.scan.scan_id }}{% if summary.scan.name %} · {{ summary.scan.name }}{% endif %} · status <strong>{{ summary.scan.status }}</strong></div></div>

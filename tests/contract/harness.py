@@ -30,7 +30,7 @@ _UUID = re.compile(r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{
 _JWT = re.compile(r"\beyJ[\w-]+\.[\w-]+\.[\w-]+\b")
 _SHA256 = re.compile(r"\b[0-9a-f]{64}\b")
 _TS = re.compile(r"\b(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2}:\d{2})(\.\d+)?(Z|[+-]\d{2}:?\d{2})?\b")
-_VOLATILE_KEYS = {"duration_seconds", "request_id", "access_token", "latency_ms", "task_id", "license_id"}
+_VOLATILE_KEYS = {"duration_seconds", "request_id", "access_token", "latency_ms", "task_id"}
 # Lists whose order is produced by parallel collector completion (not a contract): sorted when recorded.
 _CONCURRENT_LISTS = {"history": ("status", "phase", "message"),
                      "provider_runs": ("provider", "label", "status")}

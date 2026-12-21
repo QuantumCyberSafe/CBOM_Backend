@@ -1,0 +1,163 @@
+{
+  "schema_version": "qsafe-summary/1.0",
+  "generated_at": "2026-12-21T09:22:01.143895+00:00",
+  "scan": {
+    "scan_id": "8eb4b332-b9de-4aba-9940-40af62a9d208",
+    "name": "[SYNTHETIC / DEMO DATA] Sample scan: AWS",
+    "status": "partial",
+    "started_at": "2026-12-21T09:22:00.367638+00:00",
+    "finished_at": "2026-12-21T09:22:00.959204+00:00",
+    "duration_seconds": 0.593,
+    "data_classification": "synthetic-demo",
+    "data_label": "SYNTHETIC / DEMO DATA",
+    "providers": [
+      "aws"
+    ]
+  },
+  "totals": {
+    "assets": 19,
+    "findings": 27,
+    "findings_by_severity": {
+      "critical": 0,
+      "high": 4,
+      "medium": 3,
+      "low": 5,
+      "informational": 14,
+      "unknown": 1
+    },
+    "findings_by_status": {
+      "confirmed_weakness": 12,
+      "potential_risk": 0,
+      "informational": 14,
+      "unknown": 0,
+      "not_assessed": 1
+    },
+    "collection_errors": 1
+  },
+  "zero_findings_explanation": null,
+  "algorithms": {
+    "detected": [
+      "AES-256-GCM",
+      "ECDH-P-384",
+      "ECDSA-P-256",
+      "HMAC-SHA-256",
+      "ML-DSA-65",
+      "RSA-1024",
+      "RSA-2048",
+      "RSA-3072"
+    ],
+    "detected_count": 8,
+    "quantum_vulnerable": [
+      "ECDH-P-384",
+      "ECDSA-P-256",
+      "RSA-1024",
+      "RSA-2048",
+      "RSA-3072"
+    ],
+    "post_quantum": [
+      "ML-DSA-65"
+    ]
+  },
+  "pq_readiness": {
+    "status": "assessed",
+    "label": "Assessed",
+    "pq_migration_readiness_pct": 7.1,
+    "quantum_resistant_share_pct": 31.6,
+    "classification_coverage_pct": 100.0,
+    "discovery_coverage_pct": 96.0,
+    "assessment_coverage_pct": 100.0,
+    "reasons": []
+  },
+  "coverage": {
+    "providers_succeeded": [
+      "aws-sample-threat"
+    ],
+    "providers_partial": [
+      "aws-sample"
+    ],
+    "providers_failed": [],
+    "resources": {
+      "inspected": 24,
+      "partial": 0,
+      "inaccessible": 1,
+      "unsupported": 0,
+      "skipped": 1
+    },
+    "provider_runs": [
+      {
+        "provider": "aws",
+        "label": "aws-sample",
+        "status": "partial",
+        "resources_discovered": 24,
+        "resources_inspected": 22,
+        "resources_partial": 0,
+        "resources_inaccessible": 1,
+        "resources_unsupported": 1,
+        "assets_found": 19,
+        "message": "1 collection error(s); 1 resource(s) not fully assessed"
+      },
+      {
+        "provider": "aws",
+        "label": "aws-sample-threat",
+        "status": "success",
+        "resources_discovered": 2,
+        "resources_inspected": 2,
+        "resources_partial": 0,
+        "resources_inaccessible": 0,
+        "resources_unsupported": 0,
+        "assets_found": 1,
+        "message": null
+      }
+    ]
+  },
+  "distribution": {
+    "findings_by_provider": {
+      "aws": 27
+    },
+    "findings_by_layer": {
+      "cloud": 27
+    },
+    "findings_by_category": {
+      "Post-Quantum Readiness": 13,
+      "Protocol Configuration": 5,
+      "Certificate Management": 5,
+      "Cryptographic Weakness": 2,
+      "Key Management": 1,
+      "Assessment Coverage": 1
+    },
+    "findings_by_attack": {
+      "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)": 13,
+      "Protocol downgrade / man-in-the-middle": 3,
+      "Certificate validation failure / impersonation risk": 3,
+      "RSA factoring attack": 2,
+      "Hash collision attack": 2,
+      "Cryptographic downgrade or traffic interception": 1,
+      "Increased exposure following key compromise": 1,
+      "Retrospective decryption after key compromise": 1,
+      "Not directly applicable": 1
+    },
+    "assets_by_type": {
+      "key": 9,
+      "certificate": 5,
+      "protocol": 5
+    },
+    "assets_by_quantum_classification": {
+      "quantum_vulnerable": 13,
+      "classical": 5,
+      "post_quantum": 1
+    },
+    "assets_by_provider": {
+      "aws": 19
+    }
+  },
+  "cbom": {
+    "valid": true,
+    "validator": "cyclonedx-python-lib JsonStrictValidator (CycloneDX 1.6)",
+    "errors": [],
+    "spec_version": "1.6"
+  },
+  "limitations": [
+    "AWS threat telemetry: CloudTrail LookupEvents returns management events only (no S3/Lambda data events); results are bounded by the configured look-back window and event limit.",
+    "CloudFront distributions using the default *.cloudfront.net certificate accept TLSv1 regardless of MinimumProtocolVersion (AWS documentation)."
+  ]
+}

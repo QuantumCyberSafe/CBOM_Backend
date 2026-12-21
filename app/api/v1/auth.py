@@ -1,4 +1,4 @@
-"""Authentication, users and licence endpoints."""
+"""Authentication and user endpoints."""
 from __future__ import annotations
 
 from datetime import datetime
@@ -13,9 +13,8 @@ from app.core.exceptions import (AuthenticationError, ConflictError, NotFoundErr
                                  ValidationFailedError)
 from app.core.security import create_access_token, hash_password, verify_password
 from app.models.user import AuditLog, Tenant, User
-from app.schemas.api import LicenseActivateIn, LoginIn, RegisterIn, TokenOut, UserCreateIn, UserOut
+from app.schemas.api import LoginIn, RegisterIn, TokenOut, UserCreateIn, UserOut
 from app.services.audit import audit
-from app.services.licensing import activate_license, check_user_limit, get_entitlement
 
 router = APIRouter(tags=["auth"])
 _DUMMY_HASH = hash_password("timing-equaliser-not-a-real-password")
@@ -74,7 +73,6 @@ def list_users(p: Admin, db: DB) -> list[User]:
 
 @router.post("/users", response_model=UserOut, status_code=201, tags=["users"], summary="Add a user")
 def create_user(body: UserCreateIn, p: Admin, db: DB) -> User:
-    check_user_limit(db, p.tenant_id, get_entitlement(db, p.tenant_id))
     email = body.email.lower()
     if db.scalar(select(func.count()).select_from(User).where(User.email == email)):
         raise ConflictError("An account with this email already exists.")
@@ -99,20 +97,6 @@ def deactivate_user(user_id: str, p: Admin, db: DB) -> None:
     user.is_active = False
     audit(db, tenant_id=p.tenant_id, user_id=p.user_id, action="user.deactivate", target_type="user", target_id=user_id)
     db.commit()
-
-
-@router.get("/license", tags=["license"], summary="Current licence entitlement")
-def license_status(p: CurrentUser, db: DB) -> dict:
-    return get_entitlement(db, p.tenant_id).public()
-
-
-@router.post("/license/activate", tags=["license"], summary="Activate a licence key")
-def license_activate(body: LicenseActivateIn, p: Admin, db: DB) -> dict:
-    lic = activate_license(db, p.tenant_id, p.user_id, body.license_key)
-    audit(db, tenant_id=p.tenant_id, user_id=p.user_id, action="license.activate", target_type="license",
-          target_id=lic.license_id, details={"plan": lic.plan})
-    db.commit()
-    return get_entitlement(db, p.tenant_id).public()
 
 
 class _AuditFilters:

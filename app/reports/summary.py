@@ -44,6 +44,8 @@ def build_summary(*, scan: dict[str, Any], assets: list[dict[str, Any]], finding
             "scan_id": scan["id"], "name": scan.get("name"), "status": scan["status"],
             "started_at": _iso(scan.get("started_at")), "finished_at": _iso(scan.get("finished_at")),
             "duration_seconds": scan.get("duration_seconds"),
+            **({"data_classification": scan["data_classification"], "data_label": "SYNTHETIC / DEMO DATA"}
+               if scan.get("data_classification") else {}),
             "providers": sorted({p["provider"] for p in provider_runs}),
         },
         "totals": {

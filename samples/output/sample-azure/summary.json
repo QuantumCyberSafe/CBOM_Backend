@@ -1,0 +1,155 @@
+{
+  "schema_version": "qsafe-summary/1.0",
+  "generated_at": "2026-12-21T09:21:59.217650+00:00",
+  "scan": {
+    "scan_id": "53559cf6-430b-4da2-9eae-3a061bc8c7f9",
+    "name": "[SYNTHETIC / DEMO DATA] Sample scan: Azure",
+    "status": "partial",
+    "started_at": "2026-12-21T09:21:58.007858+00:00",
+    "finished_at": "2026-12-21T09:21:59.023439+00:00",
+    "duration_seconds": 1.017,
+    "data_classification": "synthetic-demo",
+    "data_label": "SYNTHETIC / DEMO DATA",
+    "providers": [
+      "azure"
+    ]
+  },
+  "totals": {
+    "assets": 29,
+    "findings": 40,
+    "findings_by_severity": {
+      "critical": 0,
+      "high": 8,
+      "medium": 3,
+      "low": 6,
+      "informational": 19,
+      "unknown": 4
+    },
+    "findings_by_status": {
+      "confirmed_weakness": 17,
+      "potential_risk": 0,
+      "informational": 19,
+      "unknown": 3,
+      "not_assessed": 1
+    },
+    "collection_errors": 3
+  },
+  "zero_findings_explanation": null,
+  "algorithms": {
+    "detected": [
+      "AES",
+      "AES-256",
+      "ECDSA-P-256",
+      "ECDSA-P-384",
+      "RSA-1024",
+      "RSA-2048",
+      "RSA-3072",
+      "RSA-4096"
+    ],
+    "detected_count": 8,
+    "quantum_vulnerable": [
+      "ECDSA-P-256",
+      "ECDSA-P-384",
+      "RSA-1024",
+      "RSA-2048",
+      "RSA-3072",
+      "RSA-4096"
+    ],
+    "post_quantum": []
+  },
+  "pq_readiness": {
+    "status": "assessed",
+    "label": "Assessed",
+    "pq_migration_readiness_pct": 0.0,
+    "quantum_resistant_share_pct": 18.2,
+    "classification_coverage_pct": 91.7,
+    "discovery_coverage_pct": 96.7,
+    "assessment_coverage_pct": 91.7,
+    "reasons": []
+  },
+  "coverage": {
+    "providers_succeeded": [],
+    "providers_partial": [
+      "azure-sample"
+    ],
+    "providers_failed": [],
+    "resources": {
+      "inspected": 26,
+      "partial": 3,
+      "inaccessible": 1,
+      "unsupported": 0,
+      "skipped": 0
+    },
+    "provider_runs": [
+      {
+        "provider": "azure",
+        "label": "azure-sample",
+        "status": "partial",
+        "resources_discovered": 30,
+        "resources_inspected": 26,
+        "resources_partial": 3,
+        "resources_inaccessible": 1,
+        "resources_unsupported": 0,
+        "assets_found": 29,
+        "message": "3 collection error(s); 4 resource(s) not fully assessed"
+      }
+    ]
+  },
+  "distribution": {
+    "findings_by_provider": {
+      "azure": 40
+    },
+    "findings_by_layer": {
+      "cloud": 40
+    },
+    "findings_by_category": {
+      "Post-Quantum Readiness": 18,
+      "Protocol Configuration": 6,
+      "Key Management": 4,
+      "Assessment Coverage": 4,
+      "Data Protection": 3,
+      "Certificate Management": 3,
+      "Cryptographic Weakness": 2
+    },
+    "findings_by_attack": {
+      "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)": 18,
+      "Protocol downgrade / man-in-the-middle": 4,
+      "Not directly applicable": 4,
+      "Increased exposure following key compromise": 3,
+      "Cleartext transmission / interception": 2,
+      "Certificate validation failure / impersonation risk": 2,
+      "RSA factoring attack": 2,
+      "Data disclosure": 1,
+      "Cryptographic downgrade or traffic interception": 1,
+      "Malicious or accidental key destruction": 1,
+      "Retrospective decryption after key compromise": 1,
+      "Hash collision attack": 1
+    },
+    "assets_by_type": {
+      "protocol": 9,
+      "key": 7,
+      "certificate": 4,
+      "encryption_configuration": 4,
+      "key_management_service": 3,
+      "secret_metadata": 2
+    },
+    "assets_by_quantum_classification": {
+      "quantum_vulnerable": 18,
+      "not_assessed": 7,
+      "classical": 4
+    },
+    "assets_by_provider": {
+      "azure": 29
+    }
+  },
+  "cbom": {
+    "valid": true,
+    "validator": "cyclonedx-python-lib JsonStrictValidator (CycloneDX 1.6)",
+    "errors": [],
+    "spec_version": "1.6"
+  },
+  "limitations": [
+    "Azure Key Vault symmetric (oct) key sizes are not exposed by the data-plane API without key material and are reported as unknown.",
+    "Secret values are never read; only secret metadata (name, content type, dates) is inventoried."
+  ]
+}

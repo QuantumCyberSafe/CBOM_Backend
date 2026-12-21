@@ -1,0 +1,1037 @@
+{
+  "data_label": "SYNTHETIC / DEMO DATA",
+  "scan_id": "8eb4b332-b9de-4aba-9940-40af62a9d208",
+  "items": [
+    {
+      "finding_id": "CBOM-00BBC23A6B38",
+      "source": "deterministic_fallback",
+      "status": "fallback",
+      "model": null,
+      "generated_at": "2026-12-21T09:22:02.075828",
+      "content": {
+        "finding_id": "CBOM-00BBC23A6B38",
+        "explanation": "Self-signed certificate uses SHA1withRSA. A self-signature is not what establishes trust (trust anchors are accepted out of band, RFC 5280 \u00a76.1), so this is informational.",
+        "threat_analysis": "Hash collision attack: An adversary may construct colliding inputs (e.g. two certificates or documents with the same digest) and transfer a signature from one to the other.",
+        "security_impact": "Collision attacks could allow a forged certificate to carry a valid-looking signature.",
+        "recommendations": [
+          {
+            "priority": "low",
+            "action": "Re-issue the certificate with a SHA-256 (or stronger) signature.",
+            "technical_guidance": "",
+            "validation_steps": [
+              "Re-run the scan after the change and confirm this finding no longer appears."
+            ]
+          }
+        ],
+        "references": [
+          {
+            "title": "SHA-1 is a Shambles \u2014 chosen-prefix collision (Leurent & Peyrin, 2020)",
+            "url": "https://sha-mbles.github.io/"
+          },
+          {
+            "title": "NIST SP 800-131A Rev. 2 \u2014 Transitioning the Use of Cryptographic Algorithms and Key Lengths",
+            "url": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final"
+          }
+        ],
+        "limitations": [
+          "Generated from the scanner's deterministic rule guidance (AI not used for this item)."
+        ]
+      }
+    },
+    {
+      "finding_id": "CBOM-04C2DF1D7ED4",
+      "source": "deterministic_fallback",
+      "status": "fallback",
+      "model": null,
+      "generated_at": "2026-12-21T09:22:02.076901",
+      "content": {
+        "finding_id": "CBOM-04C2DF1D7ED4",
+        "explanation": "TLS relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+        "threat_analysis": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer): Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+        "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+        "recommendations": [
+          {
+            "priority": "low",
+            "action": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+            "technical_guidance": "",
+            "validation_steps": [
+              "Re-run the scan after the change and confirm this finding no longer appears."
+            ]
+          }
+        ],
+        "references": [
+          {
+            "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+            "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+          },
+          {
+            "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+            "url": "https://csrc.nist.gov/pubs/fips/203/final"
+          },
+          {
+            "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+            "url": "https://csrc.nist.gov/pubs/fips/204/final"
+          }
+        ],
+        "limitations": [
+          "Generated from the scanner's deterministic rule guidance (AI not used for this item)."
+        ]
+      }
+    },
+    {
+      "finding_id": "CBOM-05E520ED89D8",
+      "source": "deterministic_fallback",
+      "status": "fallback",
+      "model": null,
+      "generated_at": "2026-12-21T09:22:02.078193",
+      "content": {
+        "finding_id": "CBOM-05E520ED89D8",
+        "explanation": "Certificate expired 1756 day(s) before the scan (not_after 2022-03-01T00:00:00+00:00).",
+        "threat_analysis": "Certificate validation failure / impersonation risk: Clients may reject the service, or be configured to ignore validation errors, which increases the risk of impersonation and man-in-the-middle attacks.",
+        "security_impact": "Clients may fail validation or be pushed to bypass it, enabling impersonation.",
+        "recommendations": [
+          {
+            "priority": "low",
+            "action": "Renew or replace the certificate and remove expired certificates from service configuration.",
+            "technical_guidance": "",
+            "validation_steps": [
+              "Re-run the scan after the change and confirm this finding no longer appears."
+            ]
+          }
+        ],
+        "references": [
+          {
+            "title": "RFC 5280 \u2014 Internet X.509 PKI Certificate and CRL Profile",
+            "url": "https://www.rfc-editor.org/rfc/rfc5280"
+          }
+        ],
+        "limitations": [
+          "Generated from the scanner's deterministic rule guidance (AI not used for this item)."
+        ]
+      }
+    },
+    {
+      "finding_id": "CBOM-063312BC3634",
+      "source": "deterministic_fallback",
+      "status": "fallback",
+      "model": null,
+      "generated_at": "2026-12-21T09:22:02.079204",
+      "content": {
+        "finding_id": "CBOM-063312BC3634",
+        "explanation": "RSA-3072 relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+        "threat_analysis": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer): Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+        "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+        "recommendations": [
+          {
+            "priority": "low",
+            "action": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+            "technical_guidance": "",
+            "validation_steps": [
+              "Re-run the scan after the change and confirm this finding no longer appears."
+            ]
+          }
+        ],
+        "references": [
+          {
+            "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+            "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+          },
+          {
+            "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+            "url": "https://csrc.nist.gov/pubs/fips/203/final"
+          },
+          {
+            "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+            "url": "https://csrc.nist.gov/pubs/fips/204/final"
+          }
+        ],
+        "limitations": [
+          "Generated from the scanner's deterministic rule guidance (AI not used for this item)."
+        ]
+      }
+    },
+    {
+      "finding_id": "CBOM-0DE04F039EBA",
+      "source": "deterministic_fallback",
+      "status": "fallback",
+      "model": null,
+      "generated_at": "2026-12-21T09:22:02.080330",
+      "content": {
+        "finding_id": "CBOM-0DE04F039EBA",
+        "explanation": "ECDSA-P-256 relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+        "threat_analysis": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer): Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+        "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+        "recommendations": [
+          {
+            "priority": "low",
+            "action": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+            "technical_guidance": "",
+            "validation_steps": [
+              "Re-run the scan after the change and confirm this finding no longer appears."
+            ]
+          }
+        ],
+        "references": [
+          {
+            "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+            "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+          },
+          {
+            "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+            "url": "https://csrc.nist.gov/pubs/fips/203/final"
+          },
+          {
+            "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+            "url": "https://csrc.nist.gov/pubs/fips/204/final"
+          }
+        ],
+        "limitations": [
+          "Generated from the scanner's deterministic rule guidance (AI not used for this item)."
+        ]
+      }
+    },
+    {
+      "finding_id": "CBOM-187ED616302B",
+      "source": "deterministic_fallback",
+      "status": "fallback",
+      "model": null,
+      "generated_at": "2026-12-21T09:22:02.081392",
+      "content": {
+        "finding_id": "CBOM-187ED616302B",
+        "explanation": "Kms listing 'arn:aws:kms:eu-west-1:123456789012:key/*' could not be inspected: KMS listing failed (permission_denied).",
+        "threat_analysis": "Not directly applicable: No specific attack is implied. The finding records a condition that limits assurance or requires attention.",
+        "security_impact": "Cryptographic posture of the resource is unknown; it must not be treated as secure.",
+        "recommendations": [
+          {
+            "priority": "low",
+            "action": "Grant the documented read-only permissions or provide access to the resource, then re-scan.",
+            "technical_guidance": "",
+            "validation_steps": [
+              "Provide the required read-only access or data, then re-scan to assess this item."
+            ]
+          }
+        ],
+        "references": [],
+        "limitations": [
+          "Generated from the scanner's deterministic rule guidance (AI not used for this item)."
+        ]
+      }
+    },
+    {
+      "finding_id": "CBOM-1FDAC8119CDF",
+      "source": "deterministic_fallback",
+      "status": "fallback",
+      "model": null,
+      "generated_at": "2026-12-21T09:22:02.082597",
+      "content": {
+        "finding_id": "CBOM-1FDAC8119CDF",
+        "explanation": "Automatic key rotation is disabled.",
+        "threat_analysis": "Increased exposure following key compromise: If the key is compromised, the lack of rotation extends the period during which data protected by it remains exposed.",
+        "security_impact": "A compromised key remains usable for longer, increasing the amount of exposed data.",
+        "recommendations": [
+          {
+            "priority": "low",
+            "action": "Enable automatic rotation with a cryptoperiod that matches policy (for example 90-365 days).",
+            "technical_guidance": "",
+            "validation_steps": [
+              "Re-run the scan after the change and confirm this finding no longer appears."
+            ]
+          }
+        ],
+        "references": [
+          {
+            "title": "NIST SP 800-57 Part 1 Rev. 5 \u2014 Recommendation for Key Management",
+            "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
+          },
+          {
+            "title": "CWE-324",
+            "url": "https://cwe.mitre.org/data/definitions/324.html"
+          }
+        ],
+        "limitations": [
+          "Generated from the scanner's deterministic rule guidance (AI not used for this item)."
+        ]
+      }
+    },
+    {
+      "finding_id": "CBOM-24DEFED72E17",
+      "source": "deterministic_fallback",
+      "status": "fallback",
+      "model": null,
+      "generated_at": "2026-12-21T09:22:02.083562",
+      "content": {
+        "finding_id": "CBOM-24DEFED72E17",
+        "explanation": "RSA-1024 relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+        "threat_analysis": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer): Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+        "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+        "recommendations": [
+          {
+            "priority": "low",
+            "action": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+            "technical_guidance": "",
+            "validation_steps": [
+              "Re-run the scan after the change and confirm this finding no longer appears."
+            ]
+          }
+        ],
+        "references": [
+          {
+            "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+            "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+          },
+          {
+            "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+            "url": "https://csrc.nist.gov/pubs/fips/203/final"
+          },
+          {
+            "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+            "url": "https://csrc.nist.gov/pubs/fips/204/final"
+          }
+        ],
+        "limitations": [
+          "Generated from the scanner's deterministic rule guidance (AI not used for this item)."
+        ]
+      }
+    },
+    {
+      "finding_id": "CBOM-26AB3AE3C4E6",
+      "source": "deterministic_fallback",
+      "status": "fallback",
+      "model": null,
+      "generated_at": "2026-12-21T09:22:02.084572",
+      "content": {
+        "finding_id": "CBOM-26AB3AE3C4E6",
+        "explanation": "RSA-1024 relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+        "threat_analysis": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer): Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+        "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+        "recommendations": [
+          {
+            "priority": "low",
+            "action": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+            "technical_guidance": "",
+            "validation_steps": [
+              "Re-run the scan after the change and confirm this finding no longer appears."
+            ]
+          }
+        ],
+        "references": [
+          {
+            "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+            "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+          },
+          {
+            "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+            "url": "https://csrc.nist.gov/pubs/fips/203/final"
+          },
+          {
+            "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+            "url": "https://csrc.nist.gov/pubs/fips/204/final"
+          }
+        ],
+        "limitations": [
+          "Generated from the scanner's deterministic rule guidance (AI not used for this item)."
+        ]
+      }
+    },
+    {
+      "finding_id": "CBOM-507E9A787A1E",
+      "source": "deterministic_fallback",
+      "status": "fallback",
+      "model": null,
+      "generated_at": "2026-12-21T09:22:02.085762",
+      "content": {
+        "finding_id": "CBOM-507E9A787A1E",
+        "explanation": "RSA-2048 relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+        "threat_analysis": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer): Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+        "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+        "recommendations": [
+          {
+            "priority": "low",
+            "action": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+            "technical_guidance": "",
+            "validation_steps": [
+              "Re-run the scan after the change and confirm this finding no longer appears."
+            ]
+          }
+        ],
+        "references": [
+          {
+            "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+            "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+          },
+          {
+            "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+            "url": "https://csrc.nist.gov/pubs/fips/203/final"
+          },
+          {
+            "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+            "url": "https://csrc.nist.gov/pubs/fips/204/final"
+          }
+        ],
+        "limitations": [
+          "Generated from the scanner's deterministic rule guidance (AI not used for this item)."
+        ]
+      }
+    },
+    {
+      "finding_id": "CBOM-5AEEF5132497",
+      "source": "deterministic_fallback",
+      "status": "fallback",
+      "model": null,
+      "generated_at": "2026-12-21T09:22:02.086869",
+      "content": {
+        "finding_id": "CBOM-5AEEF5132497",
+        "explanation": "Deprecated protocol version(s) TLS1.0, TLS1.1 accepted.",
+        "threat_analysis": "Protocol downgrade / man-in-the-middle: If the service is reachable by an attacker on the network path, deprecated protocol versions may be negotiated and exploited using known protocol weaknesses.",
+        "security_impact": "Connections may be negotiated with protocol versions that have known attacks.",
+        "recommendations": [
+          {
+            "priority": "high",
+            "action": "Disable SSL 3.0, TLS 1.0 and TLS 1.1; set the minimum to TLS 1.2 and enable TLS 1.3.",
+            "technical_guidance": "",
+            "validation_steps": [
+              "Re-run the scan after the change and confirm this finding no longer appears."
+            ]
+          }
+        ],
+        "references": [
+          {
+            "title": "RFC 8996 \u2014 Deprecating TLS 1.0 and TLS 1.1",
+            "url": "https://www.rfc-editor.org/rfc/rfc8996"
+          },
+          {
+            "title": "RFC 7568 \u2014 Deprecating Secure Sockets Layer Version 3.0",
+            "url": "https://www.rfc-editor.org/rfc/rfc7568"
+          },
+          {
+            "title": "RFC 7457 \u2014 Summarizing Known Attacks on TLS and DTLS",
+            "url": "https://www.rfc-editor.org/rfc/rfc7457"
+          },
+          {
+            "title": "NIST SP 800-52 Rev. 2 \u2014 Guidelines for TLS Implementations",
+            "url": "https://csrc.nist.gov/pubs/sp/800/52/r2/final"
+          }
+        ],
+        "limitations": [
+          "Generated from the scanner's deterministic rule guidance (AI not used for this item)."
+        ]
+      }
+    },
+    {
+      "finding_id": "CBOM-6D5699CAB984",
+      "source": "deterministic_fallback",
+      "status": "fallback",
+      "model": null,
+      "generated_at": "2026-12-21T09:22:02.087890",
+      "content": {
+        "finding_id": "CBOM-6D5699CAB984",
+        "explanation": "Deprecated protocol version(s) TLS1.0, TLS1.1 allowed by the configured minimum.",
+        "threat_analysis": "Protocol downgrade / man-in-the-middle: If the service is reachable by an attacker on the network path, deprecated protocol versions may be negotiated and exploited using known protocol weaknesses.",
+        "security_impact": "Connections may be negotiated with protocol versions that have known attacks.",
+        "recommendations": [
+          {
+            "priority": "high",
+            "action": "Disable SSL 3.0, TLS 1.0 and TLS 1.1; set the minimum to TLS 1.2 and enable TLS 1.3.",
+            "technical_guidance": "",
+            "validation_steps": [
+              "Re-run the scan after the change and confirm this finding no longer appears."
+            ]
+          }
+        ],
+        "references": [
+          {
+            "title": "RFC 8996 \u2014 Deprecating TLS 1.0 and TLS 1.1",
+            "url": "https://www.rfc-editor.org/rfc/rfc8996"
+          },
+          {
+            "title": "RFC 7568 \u2014 Deprecating Secure Sockets Layer Version 3.0",
+            "url": "https://www.rfc-editor.org/rfc/rfc7568"
+          },
+          {
+            "title": "RFC 7457 \u2014 Summarizing Known Attacks on TLS and DTLS",
+            "url": "https://www.rfc-editor.org/rfc/rfc7457"
+          },
+          {
+            "title": "NIST SP 800-52 Rev. 2 \u2014 Guidelines for TLS Implementations",
+            "url": "https://csrc.nist.gov/pubs/sp/800/52/r2/final"
+          }
+        ],
+        "limitations": [
+          "Generated from the scanner's deterministic rule guidance (AI not used for this item)."
+        ]
+      }
+    },
+    {
+      "finding_id": "CBOM-7C8BCAA3E918",
+      "source": "deterministic_fallback",
+      "status": "fallback",
+      "model": null,
+      "generated_at": "2026-12-21T09:22:02.088925",
+      "content": {
+        "finding_id": "CBOM-7C8BCAA3E918",
+        "explanation": "RSA-2048 relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+        "threat_analysis": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer): Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+        "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+        "recommendations": [
+          {
+            "priority": "low",
+            "action": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+            "technical_guidance": "",
+            "validation_steps": [
+              "Re-run the scan after the change and confirm this finding no longer appears."
+            ]
+          }
+        ],
+        "references": [
+          {
+            "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+            "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+          },
+          {
+            "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+            "url": "https://csrc.nist.gov/pubs/fips/203/final"
+          },
+          {
+            "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+            "url": "https://csrc.nist.gov/pubs/fips/204/final"
+          }
+        ],
+        "limitations": [
+          "Generated from the scanner's deterministic rule guidance (AI not used for this item)."
+        ]
+      }
+    },
+    {
+      "finding_id": "CBOM-83B39B049561",
+      "source": "deterministic_fallback",
+      "status": "fallback",
+      "model": null,
+      "generated_at": "2026-12-21T09:22:02.089895",
+      "content": {
+        "finding_id": "CBOM-83B39B049561",
+        "explanation": "ECDH-P-384 relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+        "threat_analysis": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer): Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+        "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+        "recommendations": [
+          {
+            "priority": "low",
+            "action": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+            "technical_guidance": "",
+            "validation_steps": [
+              "Re-run the scan after the change and confirm this finding no longer appears."
+            ]
+          }
+        ],
+        "references": [
+          {
+            "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+            "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+          },
+          {
+            "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+            "url": "https://csrc.nist.gov/pubs/fips/203/final"
+          },
+          {
+            "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+            "url": "https://csrc.nist.gov/pubs/fips/204/final"
+          }
+        ],
+        "limitations": [
+          "Generated from the scanner's deterministic rule guidance (AI not used for this item)."
+        ]
+      }
+    },
+    {
+      "finding_id": "CBOM-84F0F0ED06E5",
+      "source": "deterministic_fallback",
+      "status": "fallback",
+      "model": null,
+      "generated_at": "2026-12-21T09:22:02.090877",
+      "content": {
+        "finding_id": "CBOM-84F0F0ED06E5",
+        "explanation": "TLS relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+        "threat_analysis": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer): Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+        "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+        "recommendations": [
+          {
+            "priority": "low",
+            "action": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+            "technical_guidance": "",
+            "validation_steps": [
+              "Re-run the scan after the change and confirm this finding no longer appears."
+            ]
+          }
+        ],
+        "references": [
+          {
+            "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+            "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+          },
+          {
+            "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+            "url": "https://csrc.nist.gov/pubs/fips/203/final"
+          },
+          {
+            "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+            "url": "https://csrc.nist.gov/pubs/fips/204/final"
+          }
+        ],
+        "limitations": [
+          "Generated from the scanner's deterministic rule guidance (AI not used for this item)."
+        ]
+      }
+    },
+    {
+      "finding_id": "CBOM-8CF21BA9258B",
+      "source": "deterministic_fallback",
+      "status": "fallback",
+      "model": null,
+      "generated_at": "2026-12-21T09:22:02.091877",
+      "content": {
+        "finding_id": "CBOM-8CF21BA9258B",
+        "explanation": "Certificate expired 1756 day(s) before the scan (not_after 2022-03-01T00:00:00+00:00).",
+        "threat_analysis": "Certificate validation failure / impersonation risk: Clients may reject the service, or be configured to ignore validation errors, which increases the risk of impersonation and man-in-the-middle attacks.",
+        "security_impact": "Clients may fail validation or be pushed to bypass it, enabling impersonation.",
+        "recommendations": [
+          {
+            "priority": "medium",
+            "action": "Renew or replace the certificate and remove expired certificates from service configuration.",
+            "technical_guidance": "",
+            "validation_steps": [
+              "Re-run the scan after the change and confirm this finding no longer appears."
+            ]
+          }
+        ],
+        "references": [
+          {
+            "title": "RFC 5280 \u2014 Internet X.509 PKI Certificate and CRL Profile",
+            "url": "https://www.rfc-editor.org/rfc/rfc5280"
+          }
+        ],
+        "limitations": [
+          "Generated from the scanner's deterministic rule guidance (AI not used for this item)."
+        ]
+      }
+    },
+    {
+      "finding_id": "CBOM-93BFA1386FB6",
+      "source": "deterministic_fallback",
+      "status": "fallback",
+      "model": null,
+      "generated_at": "2026-12-21T09:22:02.092924",
+      "content": {
+        "finding_id": "CBOM-93BFA1386FB6",
+        "explanation": "Certificate expires in 6 day(s) (not_after 2026-12-28T00:00:00+00:00).",
+        "threat_analysis": "Certificate validation failure / impersonation risk: Clients may reject the service, or be configured to ignore validation errors, which increases the risk of impersonation and man-in-the-middle attacks.",
+        "security_impact": "Service interruption or validation failures when the certificate expires.",
+        "recommendations": [
+          {
+            "priority": "medium",
+            "action": "Renew the certificate before expiry; automate renewal where possible.",
+            "technical_guidance": "",
+            "validation_steps": [
+              "Re-run the scan after the change and confirm this finding no longer appears."
+            ]
+          }
+        ],
+        "references": [
+          {
+            "title": "RFC 5280 \u2014 Internet X.509 PKI Certificate and CRL Profile",
+            "url": "https://www.rfc-editor.org/rfc/rfc5280"
+          }
+        ],
+        "limitations": [
+          "Generated from the scanner's deterministic rule guidance (AI not used for this item)."
+        ]
+      }
+    },
+    {
+      "finding_id": "CBOM-AB73175C8022",
+      "source": "deterministic_fallback",
+      "status": "fallback",
+      "model": null,
+      "generated_at": "2026-12-21T09:22:02.094273",
+      "content": {
+        "finding_id": "CBOM-AB73175C8022",
+        "explanation": "TLS relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+        "threat_analysis": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer): Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+        "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+        "recommendations": [
+          {
+            "priority": "low",
+            "action": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+            "technical_guidance": "",
+            "validation_steps": [
+              "Re-run the scan after the change and confirm this finding no longer appears."
+            ]
+          }
+        ],
+        "references": [
+          {
+            "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+            "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+          },
+          {
+            "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+            "url": "https://csrc.nist.gov/pubs/fips/203/final"
+          },
+          {
+            "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+            "url": "https://csrc.nist.gov/pubs/fips/204/final"
+          }
+        ],
+        "limitations": [
+          "Generated from the scanner's deterministic rule guidance (AI not used for this item)."
+        ]
+      }
+    },
+    {
+      "finding_id": "CBOM-B31010324B1C",
+      "source": "deterministic_fallback",
+      "status": "fallback",
+      "model": null,
+      "generated_at": "2026-12-21T09:22:02.107898",
+      "content": {
+        "finding_id": "CBOM-B31010324B1C",
+        "explanation": "RSA key with a 1024-bit modulus is below the 2048-bit minimum (NIST SP 800-131A).",
+        "threat_analysis": "RSA factoring attack: An adversary with sufficient computing resources may factor an undersized RSA modulus and recover the private key, enabling decryption or signature forgery.",
+        "security_impact": "Undersized RSA keys may be factored, exposing encrypted data or enabling signature forgery.",
+        "recommendations": [
+          {
+            "priority": "medium",
+            "action": "Replace the key with RSA-3072 (or ECDSA P-256 / Ed25519) and re-issue dependent certificates.",
+            "technical_guidance": "",
+            "validation_steps": [
+              "Re-run the scan after the change and confirm this finding no longer appears."
+            ]
+          }
+        ],
+        "references": [
+          {
+            "title": "NIST SP 800-131A Rev. 2 \u2014 Transitioning the Use of Cryptographic Algorithms and Key Lengths",
+            "url": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final"
+          },
+          {
+            "title": "NIST SP 800-57 Part 1 Rev. 5 \u2014 Recommendation for Key Management",
+            "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
+          }
+        ],
+        "limitations": [
+          "Generated from the scanner's deterministic rule guidance (AI not used for this item)."
+        ]
+      }
+    },
+    {
+      "finding_id": "CBOM-C17DAEB9904A",
+      "source": "deterministic_fallback",
+      "status": "fallback",
+      "model": null,
+      "generated_at": "2026-12-21T09:22:02.109506",
+      "content": {
+        "finding_id": "CBOM-C17DAEB9904A",
+        "explanation": "Cipher suites without forward secrecy (static RSA key exchange) are enabled.",
+        "threat_analysis": "Retrospective decryption after key compromise: If the server's long-term private key is later compromised, recorded sessions that used static RSA key transport could be decrypted.",
+        "security_impact": "Compromise of the server key would expose previously recorded sessions.",
+        "recommendations": [
+          {
+            "priority": "low",
+            "action": "Remove static-RSA key-exchange suites; prefer ECDHE.",
+            "technical_guidance": "",
+            "validation_steps": [
+              "Re-run the scan after the change and confirm this finding no longer appears."
+            ]
+          }
+        ],
+        "references": [
+          {
+            "title": "NIST SP 800-52 Rev. 2 \u2014 Guidelines for TLS Implementations",
+            "url": "https://csrc.nist.gov/pubs/sp/800/52/r2/final"
+          }
+        ],
+        "limitations": [
+          "Generated from the scanner's deterministic rule guidance (AI not used for this item)."
+        ]
+      }
+    },
+    {
+      "finding_id": "CBOM-CCD8CCDE67CA",
+      "source": "deterministic_fallback",
+      "status": "fallback",
+      "model": null,
+      "generated_at": "2026-12-21T09:22:02.115676",
+      "content": {
+        "finding_id": "CBOM-CCD8CCDE67CA",
+        "explanation": "RSA key with a 1024-bit modulus is below the 2048-bit minimum (NIST SP 800-131A).",
+        "threat_analysis": "RSA factoring attack: An adversary with sufficient computing resources may factor an undersized RSA modulus and recover the private key, enabling decryption or signature forgery.",
+        "security_impact": "Undersized RSA keys may be factored, exposing encrypted data or enabling signature forgery.",
+        "recommendations": [
+          {
+            "priority": "low",
+            "action": "Replace the key with RSA-3072 (or ECDSA P-256 / Ed25519) and re-issue dependent certificates.",
+            "technical_guidance": "",
+            "validation_steps": [
+              "Re-run the scan after the change and confirm this finding no longer appears."
+            ]
+          }
+        ],
+        "references": [
+          {
+            "title": "NIST SP 800-131A Rev. 2 \u2014 Transitioning the Use of Cryptographic Algorithms and Key Lengths",
+            "url": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final"
+          },
+          {
+            "title": "NIST SP 800-57 Part 1 Rev. 5 \u2014 Recommendation for Key Management",
+            "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
+          }
+        ],
+        "limitations": [
+          "Generated from the scanner's deterministic rule guidance (AI not used for this item)."
+        ]
+      }
+    },
+    {
+      "finding_id": "CBOM-D7E190A31E87",
+      "source": "deterministic_fallback",
+      "status": "fallback",
+      "model": null,
+      "generated_at": "2026-12-21T09:22:02.117320",
+      "content": {
+        "finding_id": "CBOM-D7E190A31E87",
+        "explanation": "TLS relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+        "threat_analysis": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer): Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+        "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+        "recommendations": [
+          {
+            "priority": "low",
+            "action": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+            "technical_guidance": "",
+            "validation_steps": [
+              "Re-run the scan after the change and confirm this finding no longer appears."
+            ]
+          }
+        ],
+        "references": [
+          {
+            "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+            "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+          },
+          {
+            "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+            "url": "https://csrc.nist.gov/pubs/fips/203/final"
+          },
+          {
+            "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+            "url": "https://csrc.nist.gov/pubs/fips/204/final"
+          }
+        ],
+        "limitations": [
+          "Generated from the scanner's deterministic rule guidance (AI not used for this item)."
+        ]
+      }
+    },
+    {
+      "finding_id": "CBOM-DCFB4A3D2B66",
+      "source": "deterministic_fallback",
+      "status": "fallback",
+      "model": null,
+      "generated_at": "2026-12-21T09:22:02.121360",
+      "content": {
+        "finding_id": "CBOM-DCFB4A3D2B66",
+        "explanation": "Deprecated protocol version(s) TLS1.0, TLS1.1 allowed by the configured minimum.",
+        "threat_analysis": "Protocol downgrade / man-in-the-middle: If the service is reachable by an attacker on the network path, deprecated protocol versions may be negotiated and exploited using known protocol weaknesses.",
+        "security_impact": "Connections may be negotiated with protocol versions that have known attacks.",
+        "recommendations": [
+          {
+            "priority": "high",
+            "action": "Disable SSL 3.0, TLS 1.0 and TLS 1.1; set the minimum to TLS 1.2 and enable TLS 1.3.",
+            "technical_guidance": "",
+            "validation_steps": [
+              "Re-run the scan after the change and confirm this finding no longer appears."
+            ]
+          }
+        ],
+        "references": [
+          {
+            "title": "RFC 8996 \u2014 Deprecating TLS 1.0 and TLS 1.1",
+            "url": "https://www.rfc-editor.org/rfc/rfc8996"
+          },
+          {
+            "title": "RFC 7568 \u2014 Deprecating Secure Sockets Layer Version 3.0",
+            "url": "https://www.rfc-editor.org/rfc/rfc7568"
+          },
+          {
+            "title": "RFC 7457 \u2014 Summarizing Known Attacks on TLS and DTLS",
+            "url": "https://www.rfc-editor.org/rfc/rfc7457"
+          },
+          {
+            "title": "NIST SP 800-52 Rev. 2 \u2014 Guidelines for TLS Implementations",
+            "url": "https://csrc.nist.gov/pubs/sp/800/52/r2/final"
+          }
+        ],
+        "limitations": [
+          "Generated from the scanner's deterministic rule guidance (AI not used for this item)."
+        ]
+      }
+    },
+    {
+      "finding_id": "CBOM-E52EFD03EF26",
+      "source": "deterministic_fallback",
+      "status": "fallback",
+      "model": null,
+      "generated_at": "2026-12-21T09:22:02.127866",
+      "content": {
+        "finding_id": "CBOM-E52EFD03EF26",
+        "explanation": "TLS relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+        "threat_analysis": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer): Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+        "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+        "recommendations": [
+          {
+            "priority": "low",
+            "action": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+            "technical_guidance": "",
+            "validation_steps": [
+              "Re-run the scan after the change and confirm this finding no longer appears."
+            ]
+          }
+        ],
+        "references": [
+          {
+            "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+            "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+          },
+          {
+            "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+            "url": "https://csrc.nist.gov/pubs/fips/203/final"
+          },
+          {
+            "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+            "url": "https://csrc.nist.gov/pubs/fips/204/final"
+          }
+        ],
+        "limitations": [
+          "Generated from the scanner's deterministic rule guidance (AI not used for this item)."
+        ]
+      }
+    },
+    {
+      "finding_id": "CBOM-EC4E07D40AF1",
+      "source": "deterministic_fallback",
+      "status": "fallback",
+      "model": null,
+      "generated_at": "2026-12-21T09:22:02.130381",
+      "content": {
+        "finding_id": "CBOM-EC4E07D40AF1",
+        "explanation": "ECDSA-P-256 relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+        "threat_analysis": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer): Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+        "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+        "recommendations": [
+          {
+            "priority": "low",
+            "action": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+            "technical_guidance": "",
+            "validation_steps": [
+              "Re-run the scan after the change and confirm this finding no longer appears."
+            ]
+          }
+        ],
+        "references": [
+          {
+            "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+            "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+          },
+          {
+            "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+            "url": "https://csrc.nist.gov/pubs/fips/203/final"
+          },
+          {
+            "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+            "url": "https://csrc.nist.gov/pubs/fips/204/final"
+          }
+        ],
+        "limitations": [
+          "Generated from the scanner's deterministic rule guidance (AI not used for this item)."
+        ]
+      }
+    },
+    {
+      "finding_id": "CBOM-F2C6E2A7A26D",
+      "source": "deterministic_fallback",
+      "status": "fallback",
+      "model": null,
+      "generated_at": "2026-12-21T09:22:02.132137",
+      "content": {
+        "finding_id": "CBOM-F2C6E2A7A26D",
+        "explanation": "Certificate is signed with SHA1withRSA, which relies on a hash with practical collision attacks.",
+        "threat_analysis": "Hash collision attack: An adversary may construct colliding inputs (e.g. two certificates or documents with the same digest) and transfer a signature from one to the other.",
+        "security_impact": "Collision attacks could allow a forged certificate to carry a valid-looking signature.",
+        "recommendations": [
+          {
+            "priority": "low",
+            "action": "Re-issue the certificate with a SHA-256 (or stronger) signature.",
+            "technical_guidance": "",
+            "validation_steps": [
+              "Re-run the scan after the change and confirm this finding no longer appears."
+            ]
+          }
+        ],
+        "references": [
+          {
+            "title": "SHA-1 is a Shambles \u2014 chosen-prefix collision (Leurent & Peyrin, 2020)",
+            "url": "https://sha-mbles.github.io/"
+          },
+          {
+            "title": "NIST SP 800-131A Rev. 2 \u2014 Transitioning the Use of Cryptographic Algorithms and Key Lengths",
+            "url": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final"
+          }
+        ],
+        "limitations": [
+          "Generated from the scanner's deterministic rule guidance (AI not used for this item)."
+        ]
+      }
+    },
+    {
+      "finding_id": "CBOM-F9566D41CA52",
+      "source": "deterministic_fallback",
+      "status": "fallback",
+      "model": null,
+      "generated_at": "2026-12-21T09:22:02.134138",
+      "content": {
+        "finding_id": "CBOM-F9566D41CA52",
+        "explanation": "Weak cipher suites are enabled: DES-CBC3-SHA.",
+        "threat_analysis": "Cryptographic downgrade or traffic interception: An on-path adversary may influence negotiation toward a weak cipher suite and decrypt or tamper with traffic protected by it.",
+        "security_impact": "Traffic could be decrypted or modified if a weak suite is negotiated.",
+        "recommendations": [
+          {
+            "priority": "high",
+            "action": "Restrict cipher suites to ECDHE with AES-GCM or ChaCha20-Poly1305.",
+            "technical_guidance": "",
+            "validation_steps": [
+              "Re-run the scan after the change and confirm this finding no longer appears."
+            ]
+          }
+        ],
+        "references": [
+          {
+            "title": "RFC 7465 \u2014 Prohibiting RC4 Cipher Suites",
+            "url": "https://www.rfc-editor.org/rfc/rfc7465"
+          },
+          {
+            "title": "Sweet32: Birthday attacks on 64-bit block ciphers",
+            "url": "https://sweet32.info/"
+          },
+          {
+            "title": "NIST SP 800-52 Rev. 2 \u2014 Guidelines for TLS Implementations",
+            "url": "https://csrc.nist.gov/pubs/sp/800/52/r2/final"
+          }
+        ],
+        "limitations": [
+          "Generated from the scanner's deterministic rule guidance (AI not used for this item)."
+        ]
+      }
+    }
+  ],
+  "page": 1,
+  "page_size": 500,
+  "total": 27,
+  "pages": 1
+}

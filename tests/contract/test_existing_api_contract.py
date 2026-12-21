@@ -30,12 +30,11 @@ UPDATE = os.environ.get("QSAFE_UPDATE_CONTRACT_SNAPSHOTS") == "1"
 API = "/api/v1"
 PASSWORD = "Sup3r-Secret-Passw0rd!"
 
-# Every existing operation (32 under /api/v1 + 3 unversioned). Used to prove the baseline is complete.
+# Every existing operation (30 under /api/v1 + 3 unversioned; the 2 licence operations were removed). Used to prove the baseline is complete.
 EXISTING_OPERATIONS = [
     ("GET", "/health"), ("GET", "/api/v1/openapi.json"), ("GET", "/docs"),
     ("POST", "/api/v1/auth/register"), ("POST", "/api/v1/auth/login"), ("GET", "/api/v1/auth/me"),
     ("GET", "/api/v1/users"), ("POST", "/api/v1/users"), ("DELETE", "/api/v1/users/{user_id}"),
-    ("GET", "/api/v1/license"), ("POST", "/api/v1/license/activate"),
     ("POST", "/api/v1/scans/configurations"), ("GET", "/api/v1/scans/configurations"),
     ("GET", "/api/v1/scans/configurations/{configuration_id}"),
     ("PUT", "/api/v1/scans/configurations/{configuration_id}"),
@@ -126,7 +125,7 @@ def test_existing_api_responses_match_baseline(client, settings, pinned_clock):
     R.call("me", "GET", f"{API}/auth/me", headers=admin)
     R.call("me.bad_token", "GET", f"{API}/auth/me", headers={"Authorization": "Bearer not-a-token"})
 
-    # ---- users / licence ---------------------------------------------------------
+    # ---- users --------------------------------------------------------------------
     R.call("users.list.initial", "GET", f"{API}/users", headers=admin)
     analyst_user = R.call("users.create.analyst", "POST", f"{API}/users", headers=admin,
                           json={"email": "ana@example.com", "password": PASSWORD, "role": "analyst"}).json()
@@ -137,9 +136,6 @@ def test_existing_api_responses_match_baseline(client, settings, pinned_clock):
     R.call("users.create.bad_role", "POST", f"{API}/users", headers=admin,
            json={"email": "z@example.com", "password": PASSWORD, "role": "root"})
     R.call("users.list.after", "GET", f"{API}/users", headers=admin)
-    R.call("license.get", "GET", f"{API}/license", headers=admin)
-    R.call("license.activate.invalid", "POST", f"{API}/license/activate", headers=admin,
-           json={"license_key": "qsafe1.not-a-valid-licence-key-at-all"})
 
     # ---- configurations / credentials -------------------------------------------
     cfg_body = {"name": "baseline", "description": "all fixture providers", "providers": fixture_provider_payload()}
@@ -282,40 +278,6 @@ def test_existing_api_responses_match_baseline(client, settings, pinned_clock):
     _check("api_responses", R.steps)
 
 
-def test_licence_activation_contract(client, settings, monkeypatch, pinned_clock):
-    """The success path of POST /license/activate needs a vendor-signed key (test key pair only)."""
-    from cryptography.hazmat.primitives import serialization
-    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
-
-    from scripts.issue_license import build_payload, sign_payload
-    key = Ed25519PrivateKey.generate()
-    pem = key.public_key().public_bytes(serialization.Encoding.PEM,
-                                        serialization.PublicFormat.SubjectPublicKeyInfo).decode()
-    monkeypatch.setattr(settings, "license_public_key_pem", pem)
-    monkeypatch.setattr(settings, "license_enforcement", True)
-    admin = register(client)
-    steps = {"license.get.not_activated": record(client.get(f"{API}/license", headers=admin))}
-    lic = sign_payload(key, build_payload("annual", "Example Org", days=365, max_users=10, max_scans=100))
-    steps["license.activate.ok"] = record(client.post(f"{API}/license/activate", headers=admin,
-                                                      json={"license_key": lic}))
-    steps["license.get.active"] = record(client.get(f"{API}/license", headers=admin))
-    for s in steps.values():   # expiry/issue dates are relative to now -> volatile
-        _strip_dates(s)
-    _check("license_contract", steps)
-
-
-def _strip_dates(obj: Any) -> None:
-    if isinstance(obj, dict):
-        for k in list(obj):
-            if k in ("expires_at", "issued_at", "activated_at", "last_validated_at", "days_remaining"):
-                obj[k] = f"<{k}>"
-            else:
-                _strip_dates(obj[k])
-    elif isinstance(obj, list):
-        for v in obj:
-            _strip_dates(v)
-
-
 # ========================================================= 2. auth matrix ==
 def test_existing_auth_matrix(client, settings, pinned_clock):
     admin = register(client)
@@ -343,7 +305,6 @@ def test_existing_auth_matrix(client, settings, pinned_clock):
                ("PUT", "/api/v1/scans/configurations/{configuration_id}"): dict(ids, configuration_id=throwaway_cfg["id"])}
     bodies: dict[tuple[str, str], Any] = {
         ("POST", "/api/v1/users"): {"email": "new@example.com", "password": PASSWORD, "role": "viewer"},
-        ("POST", "/api/v1/license/activate"): {"license_key": "qsafe1.not-a-valid-licence-key-at-all"},
         ("POST", "/api/v1/scans/configurations"): {"name": "x", "providers": fixture_provider_payload(["network"])},
         ("PUT", "/api/v1/scans/configurations/{configuration_id}"):
             {"name": "x", "providers": fixture_provider_payload(["network"])},

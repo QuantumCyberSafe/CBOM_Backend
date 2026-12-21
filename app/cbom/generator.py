@@ -291,7 +291,7 @@ def _vulnerability(f: FindingRecord, asset_refs: set[str]) -> dict[str, Any]:
 
 def generate_cbom(*, scan_id: str, tenant_name: str | None, assets: list[NormalizedAsset],
                   findings: list[FindingRecord], scan_started: datetime | None, scan_finished: datetime | None,
-                  scan_status: str, providers: list[str]) -> dict[str, Any]:
+                  scan_status: str, providers: list[str], data_classification: str | None = None) -> dict[str, Any]:
     b = _Builder()
     asset_components = [_asset_component(b, a) for a in assets]
     asset_refs = {c["bom-ref"] for c in asset_components}
@@ -309,6 +309,11 @@ def generate_cbom(*, scan_id: str, tenant_name: str | None, assets: list[Normali
                                    _prop("providers", ",".join(sorted(providers))),
                                    _prop("organization", tenant_name)) if p],
     }
+    if data_classification:                  # sample scans only: SYNTHETIC / DEMO DATA, never customer data
+        metadata["component"]["name"] = f"SYNTHETIC / DEMO DATA - CBOM sample scan {scan_id}"
+        metadata["component"]["description"] = ("Generated from bundled synthetic fixtures; not customer cloud data.")
+        metadata["properties"] += [p for p in (_prop("data_classification", data_classification),
+                                               _prop("data_label", "SYNTHETIC / DEMO DATA")) if p]
     ts = _iso(scan_finished or scan_started)
     if ts:
         metadata["timestamp"] = ts   # real scan time only; never invented

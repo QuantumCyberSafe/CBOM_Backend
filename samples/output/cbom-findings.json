@@ -1,12 +1,86 @@
 {
   "schema_version": "qsafe-findings/1.0",
-  "generated_at": "2026-12-14T08:54:51.148387+00:00",
-  "scan_id": "012fefb2-1e00-4373-857d-99044ea77da7",
+  "generated_at": "2026-12-21T09:21:31.111661+00:00",
+  "scan_id": "b8f02e24-37ca-45fb-85a0-912092de672d",
   "scan_status": "partial",
-  "scan_started_at": "2026-12-14T08:54:49.044421+00:00",
-  "scan_finished_at": "2026-12-14T08:54:50.475239+00:00",
-  "finding_count": 194,
+  "scan_started_at": "2026-12-21T09:21:27.132418+00:00",
+  "scan_finished_at": "2026-12-21T09:21:29.137123+00:00",
+  "finding_count": 197,
   "findings": [
+    {
+      "finding_id": "CBOM-56894BFB000C",
+      "finding_name": "Expired Certificate",
+      "category": "Certificate Management",
+      "attack_name": "Certificate validation failure / impersonation risk",
+      "threat_scenario": "Clients may reject the service, or be configured to ignore validation errors, which increases the risk of impersonation and man-in-the-middle attacks.",
+      "affected_layer": "kubernetes",
+      "provider": "kubernetes",
+      "location": {
+        "account": null,
+        "subscription": null,
+        "project": null,
+        "region": null,
+        "resource_group": null,
+        "service": null,
+        "resource": "k8s://aks-prod-eastus/web/certificate/web-tls",
+        "resource_name": null,
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": "aks-prod-eastus",
+        "namespace": "web",
+        "kubernetes_resource": "certificate/web-tls"
+      },
+      "affected_asset": {
+        "asset_id": "ast-f510ea80d8f53ac369af",
+        "asset_type": "certificate",
+        "asset_name": "cert-manager web/web-tls",
+        "algorithm": "RSA-2048",
+        "key_size": 2048,
+        "cryptographic_purpose": "authentication"
+      },
+      "severity": "high",
+      "status": "potential_risk",
+      "description": "Certificate expired 1 day(s) before the scan (not_after 2026-12-20T00:00:00+00:00). It is presented by / attached to a live service.",
+      "evidence": {
+        "evidence_id": "EV-A3C4051EA674",
+        "collector_name": "kubernetes-collector",
+        "source": "cert-manager.io/v1 Certificate spec/status; key algorithm from cert-manager documented default",
+        "observed_value": {
+          "not_after": "2026-12-20T00:00:00+00:00",
+          "in_use": true
+        },
+        "expected_value": "Valid, unexpired certificate",
+        "collection_time": "2026-12-21T09:21:28.164911Z",
+        "confidence": "medium",
+        "related_resource": "k8s://aks-prod-eastus/web/certificate/web-tls",
+        "collection_status": "collected"
+      },
+      "security_impact": "Clients may fail validation or be pushed to bypass it, enabling impersonation.",
+      "recommendation": "Renew or replace the certificate and remove expired certificates from service configuration.",
+      "references": [
+        {
+          "title": "RFC 5280 \u2014 Internet X.509 PKI Certificate and CRL Profile",
+          "url": "https://www.rfc-editor.org/rfc/rfc5280"
+        }
+      ],
+      "cwe": [
+        "CWE-298"
+      ]
+    },
     {
       "finding_id": "CBOM-E9DE4F5C4436",
       "finding_name": "Expired Certificate",
@@ -54,7 +128,7 @@
       },
       "severity": "high",
       "status": "confirmed_weakness",
-      "description": "Certificate expired 43 day(s) before the scan (not_after 2026-11-01T00:00:00+00:00). It is presented by / attached to a live service.",
+      "description": "Certificate expired 50 day(s) before the scan (not_after 2026-11-01T00:00:00+00:00). It is presented by / attached to a live service.",
       "evidence": {
         "evidence_id": "EV-FFCB5A439840",
         "collector_name": "kubernetes-collector",
@@ -64,7 +138,7 @@
           "in_use": true
         },
         "expected_value": "Valid, unexpired certificate",
-        "collection_time": "2026-12-14T08:54:49.176561Z",
+        "collection_time": "2026-12-21T09:21:28.165293Z",
         "confidence": "high",
         "related_resource": "k8s://aks-prod-eastus/legacy/certificate/legacy-mtls",
         "collection_status": "collected"
@@ -135,7 +209,7 @@
         "source": "static analysis (source code pattern)",
         "observed_value": "alg=none",
         "expected_value": "Explicit allow-list of signing algorithms (e.g. ES256, RS256, EdDSA)",
-        "collection_time": "2026-12-14T08:54:49.217371Z",
+        "collection_time": "2026-12-21T09:21:28.414037Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -210,7 +284,7 @@
         "source": "static analysis (source code pattern)",
         "observed_value": "alg=none",
         "expected_value": "Explicit allow-list of signing algorithms (e.g. ES256, RS256, EdDSA)",
-        "collection_time": "2026-12-14T08:54:49.164155Z",
+        "collection_time": "2026-12-21T09:21:28.258434Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -289,7 +363,7 @@
         "expected_value": {
           "https_only": true
         },
-        "collection_time": "2026-12-14T08:54:49.567301Z",
+        "collection_time": "2026-12-21T09:21:27.817486Z",
         "confidence": "high",
         "related_resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Web/sites/legacy-intranet",
         "collection_status": "collected"
@@ -368,7 +442,7 @@
         "expected_value": {
           "https_only": true
         },
-        "collection_time": "2026-12-14T08:54:49.417526Z",
+        "collection_time": "2026-12-21T09:21:27.667780Z",
         "confidence": "high",
         "related_resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Storage/storageAccounts/stlegacyexports",
         "collection_status": "collected"
@@ -445,7 +519,7 @@
           "tde_state": "Disabled"
         },
         "expected_value": "Encryption enabled",
-        "collection_time": "2026-12-14T08:54:49.939866Z",
+        "collection_time": "2026-12-21T09:21:28.167461Z",
         "confidence": "high",
         "related_resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Sql/servers/sql-legacy-reporting/databases/reporting",
         "collection_status": "collected"
@@ -519,7 +593,7 @@
           "value_length": null
         },
         "expected_value": "Keys held in a KMS / secret manager and injected at runtime",
-        "collection_time": "2026-12-14T08:54:49.173350Z",
+        "collection_time": "2026-12-21T09:21:28.269672Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -598,7 +672,7 @@
           "mode": "0644"
         },
         "expected_value": "Mode 0600 (owner only) or an HSM/KMS-backed key",
-        "collection_time": "2026-12-14T08:54:49.131398Z",
+        "collection_time": "2026-12-21T09:21:27.946323Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -677,7 +751,7 @@
           "mode": "0640"
         },
         "expected_value": "Mode 0600 (owner only) or an HSM/KMS-backed key",
-        "collection_time": "2026-12-14T08:54:49.133594Z",
+        "collection_time": "2026-12-21T09:21:27.948646Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -756,7 +830,7 @@
           "value_length": 38
         },
         "expected_value": "Keys held in a KMS / secret manager and injected at runtime",
-        "collection_time": "2026-12-14T08:54:49.177757Z",
+        "collection_time": "2026-12-21T09:21:28.270878Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -835,7 +909,7 @@
           "value_length": null
         },
         "expected_value": "Keys held in a KMS / secret manager and injected at runtime",
-        "collection_time": "2026-12-14T08:54:49.185925Z",
+        "collection_time": "2026-12-21T09:21:28.273148Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -917,7 +991,7 @@
           "minimum_version": "TLS1_0"
         },
         "expected_value": "TLS 1.2 minimum (TLS 1.3 preferred)",
-        "collection_time": "2026-12-14T08:54:49.417526Z",
+        "collection_time": "2026-12-21T09:21:27.667780Z",
         "confidence": "high",
         "related_resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Storage/storageAccounts/stlegacyexports",
         "collection_status": "collected"
@@ -1007,7 +1081,7 @@
           "minimum_version": "1.0"
         },
         "expected_value": "TLS 1.2 minimum (TLS 1.3 preferred)",
-        "collection_time": "2026-12-14T08:54:49.767114Z",
+        "collection_time": "2026-12-21T09:21:28.018364Z",
         "confidence": "high",
         "related_resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Sql/servers/sql-legacy-reporting",
         "collection_status": "collected"
@@ -1097,7 +1171,7 @@
           "minimum_version": null
         },
         "expected_value": "TLS 1.2 minimum (TLS 1.3 preferred)",
-        "collection_time": "2026-12-14T08:54:49.113244Z",
+        "collection_time": "2026-12-21T09:21:27.689567Z",
         "confidence": "high",
         "related_resource": "arn:aws:elasticloadbalancing:us-east-1:123456789012:listener/app/web-public/abc123/l-443",
         "collection_status": "collected"
@@ -1181,7 +1255,7 @@
         "source": "static analysis (source code pattern)",
         "observed_value": "const agent = new https.Agent({ rejectUnauthorized: false });",
         "expected_value": "Certificate and hostname verification enabled",
-        "collection_time": "2026-12-14T08:54:49.217371Z",
+        "collection_time": "2026-12-21T09:21:28.414037Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -1258,7 +1332,7 @@
           "minimum_version": "TLSv1"
         },
         "expected_value": "TLS 1.2 minimum (TLS 1.3 preferred)",
-        "collection_time": "2026-12-14T08:54:49.412786Z",
+        "collection_time": "2026-12-21T09:21:28.017212Z",
         "confidence": "high",
         "related_resource": "arn:aws:cloudfront::123456789012:distribution/E3DEFAULT0001",
         "collection_status": "collected"
@@ -1344,7 +1418,7 @@
           "TLS_RSA_WITH_3DES_EDE_CBC_SHA"
         ],
         "expected_value": "AEAD suites only (AES-GCM, ChaCha20-Poly1305) with ECDHE",
-        "collection_time": "2026-12-14T08:54:50.031467Z",
+        "collection_time": "2026-12-21T09:21:28.217327Z",
         "confidence": "high",
         "related_resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Network/applicationGateways/agw-legacy",
         "collection_status": "collected"
@@ -1429,7 +1503,7 @@
           "minimum_version": "TLSv1_0"
         },
         "expected_value": "TLS 1.2 minimum (TLS 1.3 preferred)",
-        "collection_time": "2026-12-14T08:54:50.031467Z",
+        "collection_time": "2026-12-21T09:21:28.217327Z",
         "confidence": "high",
         "related_resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Network/applicationGateways/agw-legacy",
         "collection_status": "collected"
@@ -1519,7 +1593,7 @@
           "minimum_version": "1.0"
         },
         "expected_value": "TLS 1.2 minimum (TLS 1.3 preferred)",
-        "collection_time": "2026-12-14T08:54:49.567301Z",
+        "collection_time": "2026-12-21T09:21:27.817486Z",
         "confidence": "high",
         "related_resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Web/sites/legacy-intranet",
         "collection_status": "collected"
@@ -1603,7 +1677,7 @@
         "source": "static analysis (source code pattern)",
         "observed_value": "return requests.get(url, timeout=10, verify=False).json()",
         "expected_value": "Certificate and hostname verification enabled",
-        "collection_time": "2026-12-14T08:54:49.164155Z",
+        "collection_time": "2026-12-21T09:21:28.258434Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -1674,7 +1748,7 @@
         "source": "static analysis (source code pattern)",
         "observed_value": "InsecureSkipVerify: true,",
         "expected_value": "Certificate and hostname verification enabled",
-        "collection_time": "2026-12-14T08:54:49.195194Z",
+        "collection_time": "2026-12-21T09:21:28.279082Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -1751,7 +1825,7 @@
           "minimum_version": "TLSv1"
         },
         "expected_value": "TLS 1.2 minimum (TLS 1.3 preferred)",
-        "collection_time": "2026-12-14T08:54:49.412651Z",
+        "collection_time": "2026-12-21T09:21:28.016987Z",
         "confidence": "high",
         "related_resource": "arn:aws:cloudfront::123456789012:distribution/E1LEGACY00001",
         "collection_status": "collected"
@@ -1837,7 +1911,7 @@
           "DES-CBC3-SHA"
         ],
         "expected_value": "AEAD suites only (AES-GCM, ChaCha20-Poly1305) with ECDHE",
-        "collection_time": "2026-12-14T08:54:49.113244Z",
+        "collection_time": "2026-12-21T09:21:27.689567Z",
         "confidence": "high",
         "related_resource": "arn:aws:elasticloadbalancing:us-east-1:123456789012:listener/app/web-public/abc123/l-443",
         "collection_status": "collected"
@@ -1860,80 +1934,6 @@
       ],
       "cwe": [
         "CWE-327"
-      ]
-    },
-    {
-      "finding_id": "CBOM-0C63F72EABF2",
-      "finding_name": "Certificate Expiring Soon",
-      "category": "Certificate Management",
-      "attack_name": "Certificate validation failure / impersonation risk",
-      "threat_scenario": "Clients may reject the service, or be configured to ignore validation errors, which increases the risk of impersonation and man-in-the-middle attacks.",
-      "affected_layer": "kubernetes",
-      "provider": "kubernetes",
-      "location": {
-        "account": null,
-        "subscription": null,
-        "project": null,
-        "region": null,
-        "resource_group": null,
-        "service": null,
-        "resource": "k8s://aks-prod-eastus/web/certificate/web-tls",
-        "resource_name": null,
-        "vault": null,
-        "key_ring": null,
-        "database": null,
-        "schema": null,
-        "table": null,
-        "account_parameter": null,
-        "repository": null,
-        "file_path": null,
-        "line_number": null,
-        "function": null,
-        "module": null,
-        "library": null,
-        "host": null,
-        "ip_address": null,
-        "port": null,
-        "endpoint": null,
-        "cluster": "aks-prod-eastus",
-        "namespace": "web",
-        "kubernetes_resource": "certificate/web-tls"
-      },
-      "affected_asset": {
-        "asset_id": "ast-f510ea80d8f53ac369af",
-        "asset_type": "certificate",
-        "asset_name": "cert-manager web/web-tls",
-        "algorithm": "RSA-2048",
-        "key_size": 2048,
-        "cryptographic_purpose": "authentication"
-      },
-      "severity": "medium",
-      "status": "potential_risk",
-      "description": "Certificate expires in 5 day(s) (not_after 2026-12-20T00:00:00+00:00).",
-      "evidence": {
-        "evidence_id": "EV-04190742CDB3",
-        "collector_name": "kubernetes-collector",
-        "source": "cert-manager.io/v1 Certificate spec/status; key algorithm from cert-manager documented default",
-        "observed_value": {
-          "not_after": "2026-12-20T00:00:00+00:00",
-          "in_use": true
-        },
-        "expected_value": "Renewal before expiry (warning window 30 days)",
-        "collection_time": "2026-12-14T08:54:49.176462Z",
-        "confidence": "medium",
-        "related_resource": "k8s://aks-prod-eastus/web/certificate/web-tls",
-        "collection_status": "collected"
-      },
-      "security_impact": "Service interruption or validation failures when the certificate expires.",
-      "recommendation": "Renew the certificate before expiry; automate renewal where possible.",
-      "references": [
-        {
-          "title": "RFC 5280 \u2014 Internet X.509 PKI Certificate and CRL Profile",
-          "url": "https://www.rfc-editor.org/rfc/rfc5280"
-        }
-      ],
-      "cwe": [
-        "CWE-298"
       ]
     },
     {
@@ -1983,7 +1983,7 @@
       },
       "severity": "medium",
       "status": "confirmed_weakness",
-      "description": "Certificate expires in 17 day(s) (not_after 2027-01-01T00:00:00+00:00).",
+      "description": "Certificate expires in 10 day(s) (not_after 2027-01-01T00:00:00+00:00).",
       "evidence": {
         "evidence_id": "EV-52B4EACEDAC8",
         "collector_name": "kubernetes-collector",
@@ -1993,7 +1993,7 @@
           "in_use": true
         },
         "expected_value": "Renewal before expiry (warning window 30 days)",
-        "collection_time": "2026-12-14T08:54:49.176340Z",
+        "collection_time": "2026-12-21T09:21:28.164676Z",
         "confidence": "high",
         "related_resource": "k8s://aks-prod-eastus/payments/certificate/api-tls",
         "collection_status": "collected"
@@ -2057,7 +2057,7 @@
       },
       "severity": "medium",
       "status": "confirmed_weakness",
-      "description": "Certificate expires in 13 day(s) (not_after 2026-12-28T00:00:00+00:00).",
+      "description": "Certificate expires in 6 day(s) (not_after 2026-12-28T00:00:00+00:00).",
       "evidence": {
         "evidence_id": "EV-CF32513E9FFA",
         "collector_name": "network-collector",
@@ -2067,7 +2067,7 @@
           "in_use": true
         },
         "expected_value": "Renewal before expiry (warning window 30 days)",
-        "collection_time": "2026-12-14T08:54:49.101643Z",
+        "collection_time": "2026-12-21T09:21:28.316196Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -2131,7 +2131,7 @@
       },
       "severity": "medium",
       "status": "potential_risk",
-      "description": "Certificate expired 347 day(s) before the scan (not_after 2026-01-01T00:00:00+00:00).",
+      "description": "Certificate expired 354 day(s) before the scan (not_after 2026-01-01T00:00:00+00:00).",
       "evidence": {
         "evidence_id": "EV-6E16486396E0",
         "collector_name": "application-collector",
@@ -2141,7 +2141,7 @@
           "in_use": null
         },
         "expected_value": "Valid, unexpired certificate",
-        "collection_time": "2026-12-14T08:54:49.185925Z",
+        "collection_time": "2026-12-21T09:21:28.273148Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -2205,7 +2205,7 @@
       },
       "severity": "medium",
       "status": "confirmed_weakness",
-      "description": "Certificate expired 1749 day(s) before the scan (not_after 2022-03-01T00:00:00+00:00).",
+      "description": "Certificate expired 1756 day(s) before the scan (not_after 2022-03-01T00:00:00+00:00).",
       "evidence": {
         "evidence_id": "EV-A1102D85EB6B",
         "collector_name": "host-collector",
@@ -2215,7 +2215,7 @@
           "in_use": null
         },
         "expected_value": "Valid, unexpired certificate",
-        "collection_time": "2026-12-14T08:54:49.127531Z",
+        "collection_time": "2026-12-21T09:21:27.942052Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -2279,7 +2279,7 @@
       },
       "severity": "medium",
       "status": "confirmed_weakness",
-      "description": "Certificate expired 1749 day(s) before the scan (not_after 2022-03-01T00:00:00+00:00).",
+      "description": "Certificate expired 1756 day(s) before the scan (not_after 2022-03-01T00:00:00+00:00).",
       "evidence": {
         "evidence_id": "EV-C3138D4A8A3B",
         "collector_name": "aws-collector",
@@ -2289,7 +2289,7 @@
           "in_use": null
         },
         "expected_value": "Valid, unexpired certificate",
-        "collection_time": "2026-12-14T08:54:49.513190Z",
+        "collection_time": "2026-12-21T09:21:28.018006Z",
         "confidence": "high",
         "related_resource": "arn:aws:iam::123456789012:server-certificate/legacy-partner-2019",
         "collection_status": "collected"
@@ -2353,7 +2353,7 @@
       },
       "severity": "medium",
       "status": "confirmed_weakness",
-      "description": "Certificate expires in 13 day(s) (not_after 2026-12-28T00:00:00+00:00).",
+      "description": "Certificate expires in 6 day(s) (not_after 2026-12-28T00:00:00+00:00).",
       "evidence": {
         "evidence_id": "EV-D634A268E58C",
         "collector_name": "aws-collector",
@@ -2363,7 +2363,7 @@
           "in_use": true
         },
         "expected_value": "Renewal before expiry (warning window 30 days)",
-        "collection_time": "2026-12-14T08:54:49.063945Z",
+        "collection_time": "2026-12-21T09:21:27.567023Z",
         "confidence": "high",
         "related_resource": "arn:aws:acm:us-east-1:123456789012:certificate/aaaaaaaa-0000-4000-8000-000000000001",
         "collection_status": "collected"
@@ -2427,7 +2427,7 @@
       },
       "severity": "medium",
       "status": "confirmed_weakness",
-      "description": "Certificate expired 1749 day(s) before the scan (not_after 2022-03-01T00:00:00+00:00). It is presented by / attached to a live service.",
+      "description": "Certificate expired 1756 day(s) before the scan (not_after 2022-03-01T00:00:00+00:00). It is presented by / attached to a live service.",
       "evidence": {
         "evidence_id": "EV-9EEC7E7E0C18",
         "collector_name": "network-collector",
@@ -2437,7 +2437,7 @@
           "in_use": true
         },
         "expected_value": "Valid, unexpired certificate",
-        "collection_time": "2026-12-14T08:54:49.100144Z",
+        "collection_time": "2026-12-21T09:21:28.310666Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -2501,7 +2501,7 @@
       },
       "severity": "medium",
       "status": "confirmed_weakness",
-      "description": "Certificate expired 1749 day(s) before the scan (not_after 2022-03-01T00:00:00+00:00).",
+      "description": "Certificate expired 1756 day(s) before the scan (not_after 2022-03-01T00:00:00+00:00).",
       "evidence": {
         "evidence_id": "EV-5BBB58DB9623",
         "collector_name": "azure-collector",
@@ -2511,7 +2511,7 @@
           "in_use": null
         },
         "expected_value": "Valid, unexpired certificate",
-        "collection_time": "2026-12-14T08:54:49.073761Z",
+        "collection_time": "2026-12-21T09:21:27.324527Z",
         "confidence": "high",
         "related_resource": "https://kv-prod-payments.vault.azure.net/certificates/legacy-partner",
         "collection_status": "collected"
@@ -2575,7 +2575,7 @@
       },
       "severity": "medium",
       "status": "potential_risk",
-      "description": "Certificate expired 1749 day(s) before the scan (not_after 2022-03-01T00:00:00+00:00).",
+      "description": "Certificate expired 1756 day(s) before the scan (not_after 2022-03-01T00:00:00+00:00).",
       "evidence": {
         "evidence_id": "EV-65DD5DE679F5",
         "collector_name": "application-collector",
@@ -2585,7 +2585,7 @@
           "in_use": null
         },
         "expected_value": "Valid, unexpired certificate",
-        "collection_time": "2026-12-14T08:54:49.187415Z",
+        "collection_time": "2026-12-21T09:21:28.274761Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -2656,7 +2656,7 @@
         "source": "azure-keyvault-keys: KeyClient.get_key (public JWK parameters only)",
         "observed_value": "RSA-1024",
         "expected_value": "RSA >= 2048 bits (3072+ recommended for long-term use)",
-        "collection_time": "2026-12-14T08:54:49.067938Z",
+        "collection_time": "2026-12-21T09:21:27.318193Z",
         "confidence": "high",
         "related_resource": "https://kv-prod-payments.vault.azure.net/keys/legacy-signing-rsa1024",
         "collection_status": "collected"
@@ -2731,7 +2731,7 @@
         "source": "azure-keyvault-certificates: CertificateClient.get_certificate (public .cer)",
         "observed_value": "RSA-1024",
         "expected_value": "RSA >= 2048 bits (3072+ recommended for long-term use)",
-        "collection_time": "2026-12-14T08:54:49.073761Z",
+        "collection_time": "2026-12-21T09:21:27.324527Z",
         "confidence": "high",
         "related_resource": "https://kv-prod-payments.vault.azure.net/certificates/legacy-partner",
         "collection_status": "collected"
@@ -2806,7 +2806,7 @@
         "source": "static analysis (source code pattern)",
         "observed_value": "3DES",
         "expected_value": "AES-GCM or ChaCha20-Poly1305",
-        "collection_time": "2026-12-14T08:54:49.217371Z",
+        "collection_time": "2026-12-21T09:21:28.414037Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -2885,7 +2885,7 @@
         "source": "static analysis (source code pattern)",
         "observed_value": "MD5",
         "expected_value": "SHA-256 or stronger",
-        "collection_time": "2026-12-14T08:54:49.164155Z",
+        "collection_time": "2026-12-21T09:21:28.258434Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -2958,7 +2958,7 @@
           "password_encryption": "md5"
         },
         "expected_value": "SCRAM-SHA-256 / caching_sha2_password, or Argon2id / scrypt / bcrypt / PBKDF2 for application passwords",
-        "collection_time": "2026-12-14T08:54:49.145563Z",
+        "collection_time": "2026-12-21T09:21:27.960200Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -3033,7 +3033,7 @@
         "source": "private key file header / public structure (key material not loaded)",
         "observed_value": "RSA-1024",
         "expected_value": "RSA >= 2048 bits (3072+ recommended for long-term use)",
-        "collection_time": "2026-12-14T08:54:49.131398Z",
+        "collection_time": "2026-12-21T09:21:27.946323Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -3108,7 +3108,7 @@
         "source": "static analysis (source code pattern)",
         "observed_value": "AES-ECB",
         "expected_value": "Authenticated mode (GCM/CCM) or CBC/CTR with a MAC",
-        "collection_time": "2026-12-14T08:54:49.202865Z",
+        "collection_time": "2026-12-21T09:21:28.284648Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -3179,7 +3179,7 @@
         "source": "static analysis (source code pattern)",
         "observed_value": "AES-ECB",
         "expected_value": "Authenticated mode (GCM/CCM) or CBC/CTR with a MAC",
-        "collection_time": "2026-12-14T08:54:49.164155Z",
+        "collection_time": "2026-12-21T09:21:28.258434Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -3250,7 +3250,7 @@
         "source": "certificate file in repository",
         "observed_value": "RSA-1024",
         "expected_value": "RSA >= 2048 bits (3072+ recommended for long-term use)",
-        "collection_time": "2026-12-14T08:54:49.187415Z",
+        "collection_time": "2026-12-21T09:21:28.274761Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -3325,7 +3325,7 @@
         "source": "X.509 certificate file",
         "observed_value": "RSA-1024",
         "expected_value": "RSA >= 2048 bits (3072+ recommended for long-term use)",
-        "collection_time": "2026-12-14T08:54:49.127531Z",
+        "collection_time": "2026-12-21T09:21:27.942052Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -3402,7 +3402,7 @@
           "plugin": "mysql_native_password"
         },
         "expected_value": "SCRAM-SHA-256 / caching_sha2_password, or Argon2id / scrypt / bcrypt / PBKDF2 for application passwords",
-        "collection_time": "2026-12-14T08:54:49.184265Z",
+        "collection_time": "2026-12-21T09:21:28.349166Z",
         "confidence": "high",
         "related_resource": "mysql://mysql-legacy-01.internal.example:3306",
         "collection_status": "collected"
@@ -3477,7 +3477,7 @@
         "source": "iam:GetServerCertificate (public body)",
         "observed_value": "RSA-1024",
         "expected_value": "RSA >= 2048 bits (3072+ recommended for long-term use)",
-        "collection_time": "2026-12-14T08:54:49.513190Z",
+        "collection_time": "2026-12-21T09:21:28.018006Z",
         "confidence": "high",
         "related_resource": "arn:aws:iam::123456789012:server-certificate/legacy-partner-2019",
         "collection_status": "collected"
@@ -3554,7 +3554,7 @@
           "password_encryption": "md5"
         },
         "expected_value": "SCRAM-SHA-256 / caching_sha2_password, or Argon2id / scrypt / bcrypt / PBKDF2 for application passwords",
-        "collection_time": "2026-12-14T08:54:49.179716Z",
+        "collection_time": "2026-12-21T09:21:28.169323Z",
         "confidence": "high",
         "related_resource": "postgresql://pg-prod-01.internal.example:5432",
         "collection_status": "collected"
@@ -3629,7 +3629,7 @@
         "source": "static analysis (source code pattern)",
         "observed_value": "MD5",
         "expected_value": "SHA-256 or stronger",
-        "collection_time": "2026-12-14T08:54:49.217371Z",
+        "collection_time": "2026-12-21T09:21:28.414037Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -3704,7 +3704,7 @@
           "ssl_cipher": null
         },
         "expected_value": "require_secure_transport=ON",
-        "collection_time": "2026-12-14T08:54:49.184265Z",
+        "collection_time": "2026-12-21T09:21:28.349166Z",
         "confidence": "high",
         "related_resource": "mysql://mysql-legacy-01.internal.example:3306",
         "collection_status": "collected"
@@ -3781,7 +3781,7 @@
           "3DES"
         ],
         "expected_value": "AEAD suites only (AES-GCM, ChaCha20-Poly1305) with ECDHE",
-        "collection_time": "2026-12-14T08:54:49.191047Z",
+        "collection_time": "2026-12-21T09:21:28.276526Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -3865,7 +3865,7 @@
           "minimum_version": "TLS1.0"
         },
         "expected_value": "TLS 1.2 minimum (TLS 1.3 preferred)",
-        "collection_time": "2026-12-14T08:54:49.195194Z",
+        "collection_time": "2026-12-21T09:21:28.279082Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -3951,7 +3951,7 @@
           "diffie-hellman-group1-sha1"
         ],
         "expected_value": "curve25519-sha256 / mlkem768x25519-sha256, ssh-ed25519 / rsa-sha2-512, AES-GCM / ChaCha20-Poly1305, hmac-sha2-*-etm",
-        "collection_time": "2026-12-14T08:54:49.138383Z",
+        "collection_time": "2026-12-21T09:21:27.950833Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -4027,7 +4027,7 @@
           "minimum_version": null
         },
         "expected_value": "TLS 1.2 minimum (TLS 1.3 preferred)",
-        "collection_time": "2026-12-14T08:54:49.164155Z",
+        "collection_time": "2026-12-21T09:21:28.258434Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -4116,7 +4116,7 @@
           "minimum_version": null
         },
         "expected_value": "TLS 1.2 minimum (TLS 1.3 preferred)",
-        "collection_time": "2026-12-14T08:54:49.191047Z",
+        "collection_time": "2026-12-21T09:21:28.276526Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -4202,7 +4202,7 @@
           "3DES"
         ],
         "expected_value": "AEAD suites only (AES-GCM, ChaCha20-Poly1305) with ECDHE",
-        "collection_time": "2026-12-14T08:54:49.145106Z",
+        "collection_time": "2026-12-21T09:21:27.959642Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -4287,7 +4287,7 @@
           "minimum_version": null
         },
         "expected_value": "TLS 1.2 minimum (TLS 1.3 preferred)",
-        "collection_time": "2026-12-14T08:54:49.184265Z",
+        "collection_time": "2026-12-21T09:21:28.349166Z",
         "confidence": "high",
         "related_resource": "mysql://mysql-legacy-01.internal.example:3306",
         "collection_status": "collected"
@@ -4377,7 +4377,7 @@
           "minimum_version": null
         },
         "expected_value": "TLS 1.2 minimum (TLS 1.3 preferred)",
-        "collection_time": "2026-12-14T08:54:49.145106Z",
+        "collection_time": "2026-12-21T09:21:27.959642Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -4466,7 +4466,7 @@
           "minimum_version": null
         },
         "expected_value": "TLS 1.2 minimum (TLS 1.3 preferred)",
-        "collection_time": "2026-12-14T08:54:49.202865Z",
+        "collection_time": "2026-12-21T09:21:28.284648Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -4543,7 +4543,7 @@
       },
       "severity": "low",
       "status": "confirmed_weakness",
-      "description": "Certificate expired 1749 day(s) before the scan (not_after 2022-03-01T00:00:00+00:00).",
+      "description": "Certificate expired 1756 day(s) before the scan (not_after 2022-03-01T00:00:00+00:00).",
       "evidence": {
         "evidence_id": "EV-EA32C70F8764",
         "collector_name": "aws-collector",
@@ -4553,7 +4553,7 @@
           "in_use": false
         },
         "expected_value": "Valid, unexpired certificate",
-        "collection_time": "2026-12-14T08:54:49.064312Z",
+        "collection_time": "2026-12-21T09:21:27.567442Z",
         "confidence": "high",
         "related_resource": "arn:aws:acm:us-east-1:123456789012:certificate/aaaaaaaa-0000-4000-8000-000000000003",
         "collection_status": "collected"
@@ -4617,7 +4617,7 @@
       },
       "severity": "low",
       "status": "confirmed_weakness",
-      "description": "Certificate expires in 13 day(s) (not_after 2026-12-28T00:00:00+00:00).",
+      "description": "Certificate expires in 6 day(s) (not_after 2026-12-28T00:00:00+00:00).",
       "evidence": {
         "evidence_id": "EV-9A73D5A035AF",
         "collector_name": "azure-collector",
@@ -4627,7 +4627,7 @@
           "in_use": null
         },
         "expected_value": "Renewal before expiry (warning window 30 days)",
-        "collection_time": "2026-12-14T08:54:49.073173Z",
+        "collection_time": "2026-12-21T09:21:27.324052Z",
         "confidence": "high",
         "related_resource": "https://kv-prod-payments.vault.azure.net/certificates/portal-tls",
         "collection_status": "collected"
@@ -4701,7 +4701,7 @@
           "self_signed": true
         },
         "expected_value": "Certificate chain to a trusted CA, matching the service name",
-        "collection_time": "2026-12-14T08:54:49.100144Z",
+        "collection_time": "2026-12-21T09:21:28.310666Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -4765,7 +4765,7 @@
       },
       "severity": "low",
       "status": "confirmed_weakness",
-      "description": "Certificate expires in 13 day(s) (not_after 2026-12-28T00:00:00+00:00).",
+      "description": "Certificate expires in 6 day(s) (not_after 2026-12-28T00:00:00+00:00).",
       "evidence": {
         "evidence_id": "EV-9718AAB310CE",
         "collector_name": "host-collector",
@@ -4775,7 +4775,7 @@
           "in_use": null
         },
         "expected_value": "Renewal before expiry (warning window 30 days)",
-        "collection_time": "2026-12-14T08:54:49.130013Z",
+        "collection_time": "2026-12-21T09:21:27.944978Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -4846,7 +4846,7 @@
         "source": "acm:DescribeCertificate",
         "observed_value": "SHA1withRSA",
         "expected_value": "sha256WithRSAEncryption / ecdsa-with-SHA256 or stronger",
-        "collection_time": "2026-12-14T08:54:49.064312Z",
+        "collection_time": "2026-12-21T09:21:27.567442Z",
         "confidence": "high",
         "related_resource": "arn:aws:acm:us-east-1:123456789012:certificate/aaaaaaaa-0000-4000-8000-000000000003",
         "collection_status": "collected"
@@ -4921,7 +4921,7 @@
         "source": "static analysis: non-cryptographic RNG near security-sensitive identifier",
         "observed_value": "Random rnd = new Random(); long [REDACTED];",
         "expected_value": "CSPRNG (e.g. secrets / SecureRandom / crypto.randomBytes / crypto/rand)",
-        "collection_time": "2026-12-14T08:54:49.202865Z",
+        "collection_time": "2026-12-21T09:21:28.284648Z",
         "confidence": "low",
         "related_resource": null,
         "collection_status": "collected"
@@ -4992,7 +4992,7 @@
         "source": "static analysis: non-cryptographic RNG near security-sensitive identifier",
         "observed_value": "reset_[REDACTED]",
         "expected_value": "CSPRNG (e.g. secrets / SecureRandom / crypto.randomBytes / crypto/rand)",
-        "collection_time": "2026-12-14T08:54:49.164155Z",
+        "collection_time": "2026-12-21T09:21:28.258434Z",
         "confidence": "low",
         "related_resource": null,
         "collection_status": "collected"
@@ -5063,7 +5063,7 @@
         "source": "static analysis (source code pattern)",
         "observed_value": "SHA-1",
         "expected_value": "SHA-256 or stronger",
-        "collection_time": "2026-12-14T08:54:49.211389Z",
+        "collection_time": "2026-12-21T09:21:28.412282Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -5134,7 +5134,7 @@
         "source": "static analysis (source code pattern)",
         "observed_value": "SHA-1",
         "expected_value": "SHA-256 or stronger",
-        "collection_time": "2026-12-14T08:54:49.202865Z",
+        "collection_time": "2026-12-21T09:21:28.284648Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -5205,7 +5205,7 @@
         "source": "static analysis (source code pattern)",
         "observed_value": "SHA-1",
         "expected_value": "SHA-256 or stronger",
-        "collection_time": "2026-12-14T08:54:49.195194Z",
+        "collection_time": "2026-12-21T09:21:28.279082Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -5276,7 +5276,7 @@
         "source": "static analysis (source code pattern)",
         "observed_value": "RSA-1024",
         "expected_value": "RSA >= 2048 bits (3072+ recommended for long-term use)",
-        "collection_time": "2026-12-14T08:54:49.202865Z",
+        "collection_time": "2026-12-21T09:21:28.284648Z",
         "confidence": "low",
         "related_resource": null,
         "collection_status": "collected"
@@ -5351,7 +5351,7 @@
         "source": "TLS handshake (certificate presented by endpoint)",
         "observed_value": "RSA-1024",
         "expected_value": "RSA >= 2048 bits (3072+ recommended for long-term use)",
-        "collection_time": "2026-12-14T08:54:49.100144Z",
+        "collection_time": "2026-12-21T09:21:28.310666Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -5426,7 +5426,7 @@
         "source": "acm:DescribeCertificate",
         "observed_value": "RSA-1024",
         "expected_value": "RSA >= 2048 bits (3072+ recommended for long-term use)",
-        "collection_time": "2026-12-14T08:54:49.064312Z",
+        "collection_time": "2026-12-21T09:21:27.567442Z",
         "confidence": "high",
         "related_resource": "arn:aws:acm:us-east-1:123456789012:certificate/aaaaaaaa-0000-4000-8000-000000000003",
         "collection_status": "collected"
@@ -5501,7 +5501,7 @@
         "source": "static analysis: non-cryptographic RNG near security-sensitive identifier",
         "observed_value": "const csrf[REDACTED];",
         "expected_value": "CSPRNG (e.g. secrets / SecureRandom / crypto.randomBytes / crypto/rand)",
-        "collection_time": "2026-12-14T08:54:49.217371Z",
+        "collection_time": "2026-12-21T09:21:28.414037Z",
         "confidence": "low",
         "related_resource": null,
         "collection_status": "collected"
@@ -5577,7 +5577,7 @@
           ]
         },
         "expected_value": "spec.tls configured or TLS termination verified upstream",
-        "collection_time": "2026-12-14T08:54:49.176945Z",
+        "collection_time": "2026-12-21T09:21:28.165804Z",
         "confidence": "medium",
         "related_resource": "k8s://aks-prod-eastus/legacy/ingress/legacy-admin",
         "collection_status": "collected"
@@ -5654,7 +5654,7 @@
           "mtls_mode": "PERMISSIVE"
         },
         "expected_value": "STRICT",
-        "collection_time": "2026-12-14T08:54:49.177159Z",
+        "collection_time": "2026-12-21T09:21:28.166060Z",
         "confidence": "high",
         "related_resource": "k8s://aks-prod-eastus/legacy/peerauthentication/legacy-permissive",
         "collection_status": "collected"
@@ -5732,7 +5732,7 @@
           "source": "kms:GetKeyRotationStatus"
         },
         "expected_value": "Automatic rotation within the organisation's cryptoperiod (e.g. <= 365 days)",
-        "collection_time": "2026-12-14T08:54:49.062564Z",
+        "collection_time": "2026-12-21T09:21:27.565322Z",
         "confidence": "high",
         "related_resource": "arn:aws:kms:us-east-1:123456789012:key/00000001-1111-4222-8333-000000000001",
         "collection_status": "collected"
@@ -5810,7 +5810,7 @@
           "source": "Key Vault rotation policy"
         },
         "expected_value": "Automatic rotation within the organisation's cryptoperiod (e.g. <= 365 days)",
-        "collection_time": "2026-12-14T08:54:49.067749Z",
+        "collection_time": "2026-12-21T09:21:27.318018Z",
         "confidence": "high",
         "related_resource": "https://kv-prod-payments.vault.azure.net/keys/jwt-signing-ec",
         "collection_status": "collected"
@@ -5888,7 +5888,7 @@
           "source": "CryptoKey.rotation_period"
         },
         "expected_value": "Automatic rotation within the organisation's cryptoperiod (e.g. <= 365 days)",
-        "collection_time": "2026-12-14T08:54:49.118057Z",
+        "collection_time": "2026-12-21T09:21:27.718413Z",
         "confidence": "high",
         "related_resource": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/logs-cmek",
         "collection_status": "collected"
@@ -5967,7 +5967,7 @@
         "expected_value": {
           "purge_protection_enabled": true
         },
-        "collection_time": "2026-12-14T08:54:49.074171Z",
+        "collection_time": "2026-12-21T09:21:27.324900Z",
         "confidence": "high",
         "related_resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.KeyVault/vaults/kv-legacy-apps",
         "collection_status": "collected"
@@ -5976,6 +5976,84 @@
       "recommendation": "Enable soft delete and purge protection on the vault.",
       "references": [],
       "cwe": []
+    },
+    {
+      "finding_id": "CBOM-9D38F81B2DFA",
+      "finding_name": "Key Rotation Not Enabled",
+      "category": "Key Management",
+      "attack_name": "Increased exposure following key compromise",
+      "threat_scenario": "If the key is compromised, the lack of rotation extends the period during which data protected by it remains exposed.",
+      "affected_layer": "cloud",
+      "provider": "gcp",
+      "location": {
+        "account": null,
+        "subscription": null,
+        "project": "qsafe-demo-prod",
+        "region": "us-east1",
+        "resource_group": null,
+        "service": "Cloud KMS",
+        "resource": "projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/backups-cmek",
+        "resource_name": "backups-cmek",
+        "vault": null,
+        "key_ring": "data-keys",
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-ed3063d80c7eedcda9a9",
+        "asset_type": "key",
+        "asset_name": "Cloud KMS key backups-cmek",
+        "algorithm": "AES-256-GCM",
+        "key_size": 256,
+        "cryptographic_purpose": "encryption"
+      },
+      "severity": "low",
+      "status": "confirmed_weakness",
+      "description": "Automatic key rotation is not configured.",
+      "evidence": {
+        "evidence_id": "EV-2A22F12D3229",
+        "collector_name": "gcp-collector",
+        "source": "cloudkms.cryptoKeys.list (versionTemplate, rotationPeriod)",
+        "observed_value": {
+          "rotation": "not_configured",
+          "source": "CryptoKey.rotation_period"
+        },
+        "expected_value": "Automatic rotation within the organisation's cryptoperiod (e.g. <= 365 days)",
+        "collection_time": "2026-12-21T09:21:27.722066Z",
+        "confidence": "high",
+        "related_resource": "projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/backups-cmek",
+        "collection_status": "collected"
+      },
+      "security_impact": "A compromised key remains usable for longer, increasing the amount of exposed data.",
+      "recommendation": "Enable automatic rotation with a cryptoperiod that matches policy (for example 90-365 days).",
+      "references": [
+        {
+          "title": "NIST SP 800-57 Part 1 Rev. 5 \u2014 Recommendation for Key Management",
+          "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
+        },
+        {
+          "title": "CWE-324",
+          "url": "https://cwe.mitre.org/data/definitions/324.html"
+        }
+      ],
+      "cwe": [
+        "CWE-324"
+      ]
     },
     {
       "finding_id": "CBOM-A0C1A5E02096",
@@ -6034,7 +6112,7 @@
           "source": "Key Vault rotation policy"
         },
         "expected_value": "Automatic rotation within the organisation's cryptoperiod (e.g. <= 365 days)",
-        "collection_time": "2026-12-14T08:54:49.067938Z",
+        "collection_time": "2026-12-21T09:21:27.318193Z",
         "confidence": "high",
         "related_resource": "https://kv-prod-payments.vault.azure.net/keys/legacy-signing-rsa1024",
         "collection_status": "collected"
@@ -6112,7 +6190,7 @@
           "source": "Key Vault rotation policy"
         },
         "expected_value": "Automatic rotation within the organisation's cryptoperiod (e.g. <= 365 days)",
-        "collection_time": "2026-12-14T08:54:49.368236Z",
+        "collection_time": "2026-12-21T09:21:27.617313Z",
         "confidence": "high",
         "related_resource": "https://hsm-prod-01.managedhsm.azure.net/keys/tls-sign-p384",
         "collection_status": "collected"
@@ -6190,7 +6268,7 @@
           "source": "cert-manager privateKey.rotationPolicy"
         },
         "expected_value": "Automatic rotation within the organisation's cryptoperiod (e.g. <= 365 days)",
-        "collection_time": "2026-12-14T08:54:49.176561Z",
+        "collection_time": "2026-12-21T09:21:28.165293Z",
         "confidence": "high",
         "related_resource": "k8s://aks-prod-eastus/legacy/certificate/legacy-mtls",
         "collection_status": "collected"
@@ -6267,7 +6345,7 @@
           "3DES"
         ],
         "expected_value": "curve25519-sha256 / mlkem768x25519-sha256, ssh-ed25519 / rsa-sha2-512, AES-GCM / ChaCha20-Poly1305, hmac-sha2-*-etm",
-        "collection_time": "2026-12-14T08:54:49.138383Z",
+        "collection_time": "2026-12-21T09:21:27.950833Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -6340,7 +6418,7 @@
           "AES128-SHA"
         ],
         "expected_value": "ECDHE or DHE key exchange only",
-        "collection_time": "2026-12-14T08:54:49.191047Z",
+        "collection_time": "2026-12-21T09:21:28.276526Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -6411,7 +6489,7 @@
           "ssh-rsa"
         ],
         "expected_value": "curve25519-sha256 / mlkem768x25519-sha256, ssh-ed25519 / rsa-sha2-512, AES-GCM / ChaCha20-Poly1305, hmac-sha2-*-etm",
-        "collection_time": "2026-12-14T08:54:49.138383Z",
+        "collection_time": "2026-12-21T09:21:27.950833Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -6488,7 +6566,7 @@
           "hmac-md5"
         ],
         "expected_value": "curve25519-sha256 / mlkem768x25519-sha256, ssh-ed25519 / rsa-sha2-512, AES-GCM / ChaCha20-Poly1305, hmac-sha2-*-etm",
-        "collection_time": "2026-12-14T08:54:49.102827Z",
+        "collection_time": "2026-12-21T09:21:28.646845Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -6565,7 +6643,7 @@
           "minimum_version": null
         },
         "expected_value": "TLS 1.2 minimum (TLS 1.3 preferred)",
-        "collection_time": "2026-12-14T08:54:49.099419Z",
+        "collection_time": "2026-12-21T09:21:28.309229Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -6651,7 +6729,7 @@
           "HMAC-MD5"
         ],
         "expected_value": "curve25519-sha256 / mlkem768x25519-sha256, ssh-ed25519 / rsa-sha2-512, AES-GCM / ChaCha20-Poly1305, hmac-sha2-*-etm",
-        "collection_time": "2026-12-14T08:54:49.138383Z",
+        "collection_time": "2026-12-21T09:21:27.950833Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -6725,7 +6803,7 @@
           "EDH-RSA-DES-CBC3-SHA"
         ],
         "expected_value": "AEAD suites only (AES-GCM, ChaCha20-Poly1305) with ECDHE",
-        "collection_time": "2026-12-14T08:54:49.099419Z",
+        "collection_time": "2026-12-21T09:21:28.309229Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -6810,7 +6888,7 @@
           "DES-CBC3-SHA"
         ],
         "expected_value": "ECDHE or DHE key exchange only",
-        "collection_time": "2026-12-14T08:54:49.113244Z",
+        "collection_time": "2026-12-21T09:21:27.689567Z",
         "confidence": "high",
         "related_resource": "arn:aws:elasticloadbalancing:us-east-1:123456789012:listener/app/web-public/abc123/l-443",
         "collection_status": "collected"
@@ -6883,7 +6961,7 @@
           "DES-CBC3-SHA"
         ],
         "expected_value": "ECDHE or DHE key exchange only",
-        "collection_time": "2026-12-14T08:54:49.099419Z",
+        "collection_time": "2026-12-21T09:21:28.309229Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -6955,7 +7033,7 @@
           "TLS_RSA_WITH_AES_128_CBC_SHA"
         ],
         "expected_value": "ECDHE or DHE key exchange only",
-        "collection_time": "2026-12-14T08:54:50.031467Z",
+        "collection_time": "2026-12-21T09:21:28.217327Z",
         "confidence": "high",
         "related_resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Network/applicationGateways/agw-legacy",
         "collection_status": "collected"
@@ -7024,7 +7102,7 @@
         "source": "TLS handshake (certificate presented by endpoint)",
         "observed_value": "SHA1withRSA",
         "expected_value": "SHA-256 or stronger",
-        "collection_time": "2026-12-14T08:54:49.100144Z",
+        "collection_time": "2026-12-21T09:21:28.310666Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -7099,7 +7177,7 @@
         "source": "iam:GetServerCertificate (public body)",
         "observed_value": "SHA1withRSA",
         "expected_value": "SHA-256 or stronger",
-        "collection_time": "2026-12-14T08:54:49.513190Z",
+        "collection_time": "2026-12-21T09:21:28.018006Z",
         "confidence": "high",
         "related_resource": "arn:aws:iam::123456789012:server-certificate/legacy-partner-2019",
         "collection_status": "collected"
@@ -7174,7 +7252,7 @@
         "source": "azure-keyvault-certificates: CertificateClient.get_certificate (public .cer)",
         "observed_value": "SHA1withRSA",
         "expected_value": "SHA-256 or stronger",
-        "collection_time": "2026-12-14T08:54:49.073761Z",
+        "collection_time": "2026-12-21T09:21:27.324527Z",
         "confidence": "high",
         "related_resource": "https://kv-prod-payments.vault.azure.net/certificates/legacy-partner",
         "collection_status": "collected"
@@ -7249,7 +7327,7 @@
         "source": "X.509 certificate file",
         "observed_value": "SHA1withRSA",
         "expected_value": "SHA-256 or stronger",
-        "collection_time": "2026-12-14T08:54:49.127531Z",
+        "collection_time": "2026-12-21T09:21:27.942052Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -7324,7 +7402,7 @@
         "source": "certificate file in repository",
         "observed_value": "SHA1withRSA",
         "expected_value": "SHA-256 or stronger",
-        "collection_time": "2026-12-14T08:54:49.187415Z",
+        "collection_time": "2026-12-21T09:21:28.274761Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -7344,6 +7422,70 @@
       "cwe": [
         "CWE-328"
       ]
+    },
+    {
+      "finding_id": "CBOM-F21BFB16CA79",
+      "finding_name": "Legacy HMAC Construction",
+      "category": "Cryptographic Weakness",
+      "attack_name": "Not directly applicable",
+      "threat_scenario": "No specific attack is implied. The finding records a condition that limits assurance or requires attention.",
+      "affected_layer": "cloud",
+      "provider": "gcp",
+      "location": {
+        "account": null,
+        "subscription": null,
+        "project": "qsafe-demo-prod",
+        "region": "global",
+        "resource_group": null,
+        "service": "Cloud KMS",
+        "resource": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/legacy-webhook-hmac-sha1",
+        "resource_name": "legacy-webhook-hmac-sha1",
+        "vault": null,
+        "key_ring": "app-keys",
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-dc5bbd9577c4ccc5d625",
+        "asset_type": "key",
+        "asset_name": "Cloud KMS key legacy-webhook-hmac-sha1",
+        "algorithm": "HMAC-SHA-1",
+        "key_size": null,
+        "cryptographic_purpose": "mac"
+      },
+      "severity": "informational",
+      "status": "informational",
+      "description": "HMAC-SHA-1 remains secure as a MAC (HMAC does not rely on collision resistance) but is a legacy construction.",
+      "evidence": {
+        "evidence_id": "EV-D1E3E456DEEB",
+        "collector_name": "gcp-collector",
+        "source": "cloudkms.cryptoKeys.list (versionTemplate, rotationPeriod)",
+        "observed_value": "HMAC-SHA-1",
+        "expected_value": "HMAC-SHA-256 or stronger",
+        "collection_time": "2026-12-21T09:21:27.720360Z",
+        "confidence": "high",
+        "related_resource": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/legacy-webhook-hmac-sha1",
+        "collection_status": "collected"
+      },
+      "security_impact": "No practical attack on HMAC-SHA1 is known; this is a hygiene item.",
+      "recommendation": "Plan migration to HMAC-SHA-256 during routine maintenance.",
+      "references": [],
+      "cwe": []
     },
     {
       "finding_id": "CBOM-DD159F454039",
@@ -7402,7 +7544,7 @@
           "summary": "No customer-managed key is registered (Tri-Secret Secure not in use)."
         },
         "expected_value": "Optional: customer-managed key if required by policy",
-        "collection_time": "2026-12-14T08:54:49.081526Z",
+        "collection_time": "2026-12-21T09:21:27.725502Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -7469,7 +7611,7 @@
           "mode": "0600"
         },
         "expected_value": "Owner-only permissions (met); consider HSM/KMS-backed keys",
-        "collection_time": "2026-12-14T08:54:49.134688Z",
+        "collection_time": "2026-12-21T09:21:27.949854Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -7548,7 +7690,7 @@
           "mode": "0600"
         },
         "expected_value": "Owner-only permissions (met); consider HSM/KMS-backed keys",
-        "collection_time": "2026-12-14T08:54:49.131992Z",
+        "collection_time": "2026-12-21T09:21:27.946833Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -7627,7 +7769,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.131992Z",
+        "collection_time": "2026-12-21T09:21:27.946833Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -7707,7 +7849,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.215300Z",
+        "collection_time": "2026-12-21T09:21:27.778435Z",
         "confidence": "high",
         "related_resource": "arn:aws:elasticloadbalancing:us-east-1:123456789012:listener/net/svc-internal/def456/l-8443",
         "collection_status": "collected"
@@ -7787,7 +7929,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.138383Z",
+        "collection_time": "2026-12-21T09:21:27.950833Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -7867,7 +8009,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.563303Z",
+        "collection_time": "2026-12-21T09:21:28.158074Z",
         "confidence": "high",
         "related_resource": "arn:aws:iam::123456789012:server-certificate/payments-2026",
         "collection_status": "collected"
@@ -7947,7 +8089,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.202865Z",
+        "collection_time": "2026-12-21T09:21:28.284648Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -8027,7 +8169,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.184265Z",
+        "collection_time": "2026-12-21T09:21:28.349166Z",
         "confidence": "high",
         "related_resource": "mysql://mysql-legacy-01.internal.example:3306",
         "collection_status": "collected"
@@ -8107,7 +8249,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.099419Z",
+        "collection_time": "2026-12-21T09:21:28.309229Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -8187,7 +8329,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.073173Z",
+        "collection_time": "2026-12-21T09:21:27.324052Z",
         "confidence": "high",
         "related_resource": "https://kv-prod-payments.vault.azure.net/certificates/portal-tls",
         "collection_status": "collected"
@@ -8267,7 +8409,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.202865Z",
+        "collection_time": "2026-12-21T09:21:28.284648Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -8347,7 +8489,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.517223Z",
+        "collection_time": "2026-12-21T09:21:27.767322Z",
         "confidence": "high",
         "related_resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-prod-security/providers/Microsoft.Web/sites/payments-portal",
         "collection_status": "collected"
@@ -8427,7 +8569,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.063165Z",
+        "collection_time": "2026-12-21T09:21:27.565982Z",
         "confidence": "high",
         "related_resource": "arn:aws:kms:us-east-1:123456789012:key/00000005-1111-4222-8333-000000000005",
         "collection_status": "collected"
@@ -8507,7 +8649,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.130013Z",
+        "collection_time": "2026-12-21T09:21:27.944978Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -8587,7 +8729,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.120704Z",
+        "collection_time": "2026-12-21T09:21:27.721956Z",
         "confidence": "high",
         "related_resource": "projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/legacy-ec-secp256k1",
         "collection_status": "collected"
@@ -8667,7 +8809,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.132627Z",
+        "collection_time": "2026-12-21T09:21:27.947598Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -8747,7 +8889,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.067518Z",
+        "collection_time": "2026-12-21T09:21:27.317786Z",
         "confidence": "high",
         "related_resource": "https://kv-prod-payments.vault.azure.net/keys/payments-cmk",
         "collection_status": "collected"
@@ -8827,7 +8969,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.145106Z",
+        "collection_time": "2026-12-21T09:21:27.959642Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -8907,7 +9049,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.368236Z",
+        "collection_time": "2026-12-21T09:21:27.617313Z",
         "confidence": "high",
         "related_resource": "https://hsm-prod-01.managedhsm.azure.net/keys/tls-sign-p384",
         "collection_status": "collected"
@@ -8987,7 +9129,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.101087Z",
+        "collection_time": "2026-12-21T09:21:28.311082Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -9067,7 +9209,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.102431Z",
+        "collection_time": "2026-12-21T09:21:28.316799Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -9147,7 +9289,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.131398Z",
+        "collection_time": "2026-12-21T09:21:27.946323Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -9227,7 +9369,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.135295Z",
+        "collection_time": "2026-12-21T09:21:27.950565Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -9307,7 +9449,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.132900Z",
+        "collection_time": "2026-12-21T09:21:27.947876Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -9387,7 +9529,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.064312Z",
+        "collection_time": "2026-12-21T09:21:27.567442Z",
         "confidence": "high",
         "related_resource": "arn:aws:acm:us-east-1:123456789012:certificate/aaaaaaaa-0000-4000-8000-000000000003",
         "collection_status": "collected"
@@ -9467,7 +9609,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.513190Z",
+        "collection_time": "2026-12-21T09:21:28.018006Z",
         "confidence": "high",
         "related_resource": "arn:aws:iam::123456789012:server-certificate/legacy-partner-2019",
         "collection_status": "collected"
@@ -9547,7 +9689,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.081526Z",
+        "collection_time": "2026-12-21T09:21:27.725502Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -9627,7 +9769,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.142377Z",
+        "collection_time": "2026-12-21T09:21:27.955342Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -9707,7 +9849,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.767114Z",
+        "collection_time": "2026-12-21T09:21:28.018364Z",
         "confidence": "high",
         "related_resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Sql/servers/sql-legacy-reporting",
         "collection_status": "collected"
@@ -9787,7 +9929,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.097734Z",
+        "collection_time": "2026-12-21T09:21:28.151540Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -9867,7 +10009,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.195194Z",
+        "collection_time": "2026-12-21T09:21:28.279082Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -9947,7 +10089,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.063945Z",
+        "collection_time": "2026-12-21T09:21:27.567023Z",
         "confidence": "high",
         "related_resource": "arn:aws:acm:us-east-1:123456789012:certificate/aaaaaaaa-0000-4000-8000-000000000001",
         "collection_status": "collected"
@@ -10027,7 +10169,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.417370Z",
+        "collection_time": "2026-12-21T09:21:27.667469Z",
         "confidence": "high",
         "related_resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-prod-security/providers/Microsoft.Storage/storageAccounts/stprodpayments",
         "collection_status": "collected"
@@ -10107,7 +10249,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.067749Z",
+        "collection_time": "2026-12-21T09:21:27.318018Z",
         "confidence": "high",
         "related_resource": "https://kv-prod-payments.vault.azure.net/keys/jwt-signing-ec",
         "collection_status": "collected"
@@ -10187,7 +10329,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.077888Z",
+        "collection_time": "2026-12-21T09:21:27.327415Z",
         "confidence": "high",
         "related_resource": "https://kv-legacy-apps.vault.azure.net/certificates/api-ec-tls",
         "collection_status": "collected"
@@ -10267,7 +10409,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.073761Z",
+        "collection_time": "2026-12-21T09:21:27.324527Z",
         "confidence": "high",
         "related_resource": "https://kv-prod-payments.vault.azure.net/certificates/legacy-partner",
         "collection_status": "collected"
@@ -10347,7 +10489,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.176462Z",
+        "collection_time": "2026-12-21T09:21:28.164911Z",
         "confidence": "medium",
         "related_resource": "k8s://aks-prod-eastus/web/certificate/web-tls",
         "collection_status": "collected"
@@ -10427,7 +10569,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.138383Z",
+        "collection_time": "2026-12-21T09:21:27.950833Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -10507,7 +10649,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.202865Z",
+        "collection_time": "2026-12-21T09:21:28.284648Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -10587,7 +10729,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.063046Z",
+        "collection_time": "2026-12-21T09:21:27.565811Z",
         "confidence": "high",
         "related_resource": "arn:aws:kms:us-east-1:123456789012:key/00000004-1111-4222-8333-000000000004",
         "collection_status": "collected"
@@ -10667,7 +10809,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.138383Z",
+        "collection_time": "2026-12-21T09:21:27.950833Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -10747,7 +10889,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.133594Z",
+        "collection_time": "2026-12-21T09:21:27.948646Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -10827,7 +10969,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.063710Z",
+        "collection_time": "2026-12-21T09:21:27.566746Z",
         "confidence": "high",
         "related_resource": "arn:aws:kms:us-east-1:123456789012:key/0000000a-1111-4222-8333-00000000000a",
         "collection_status": "collected"
@@ -10907,7 +11049,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.067938Z",
+        "collection_time": "2026-12-21T09:21:27.318193Z",
         "confidence": "high",
         "related_resource": "https://kv-prod-payments.vault.azure.net/keys/legacy-signing-rsa1024",
         "collection_status": "collected"
@@ -10987,7 +11129,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.119098Z",
+        "collection_time": "2026-12-21T09:21:27.719805Z",
         "confidence": "high",
         "related_resource": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/envelope-rsa-oaep",
         "collection_status": "collected"
@@ -11067,7 +11209,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.412786Z",
+        "collection_time": "2026-12-21T09:21:28.017212Z",
         "confidence": "high",
         "related_resource": "arn:aws:cloudfront::123456789012:distribution/E3DEFAULT0001",
         "collection_status": "collected"
@@ -11147,7 +11289,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.118973Z",
+        "collection_time": "2026-12-21T09:21:27.719667Z",
         "confidence": "high",
         "related_resource": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/token-signing-ec",
         "collection_status": "collected"
@@ -11227,7 +11369,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.567301Z",
+        "collection_time": "2026-12-21T09:21:27.817486Z",
         "confidence": "high",
         "related_resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Web/sites/legacy-intranet",
         "collection_status": "collected"
@@ -11307,9 +11449,89 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.176638Z",
+        "collection_time": "2026-12-21T09:21:28.165406Z",
         "confidence": "high",
         "related_resource": "k8s://aks-prod-eastus/istio-system/certificate/mesh-gw-ed25519",
+        "collection_status": "collected"
+      },
+      "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+      "recommendation": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+      "references": [
+        {
+          "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+          "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        },
+        {
+          "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/203/final"
+        },
+        {
+          "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/204/final"
+        }
+      ],
+      "cwe": []
+    },
+    {
+      "finding_id": "CBOM-95380267C534",
+      "finding_name": "Quantum-Vulnerable Public-Key Cryptography",
+      "category": "Post-Quantum Readiness",
+      "attack_name": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)",
+      "threat_scenario": "Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+      "affected_layer": "cloud",
+      "provider": "gcp",
+      "location": {
+        "account": null,
+        "subscription": null,
+        "project": "qsafe-demo-prod",
+        "region": "global",
+        "resource_group": null,
+        "service": "Cloud KMS",
+        "resource": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/partner-envelope-rsa2048",
+        "resource_name": "partner-envelope-rsa2048",
+        "vault": null,
+        "key_ring": "app-keys",
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-a3c11c3ed5fca3e3e2cf",
+        "asset_type": "key",
+        "asset_name": "Cloud KMS key partner-envelope-rsa2048",
+        "algorithm": "RSA-2048",
+        "key_size": 2048,
+        "cryptographic_purpose": "encryption"
+      },
+      "severity": "informational",
+      "status": "informational",
+      "description": "RSA-2048 relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+      "evidence": {
+        "evidence_id": "EV-0E715F53F839",
+        "collector_name": "gcp-collector",
+        "source": "cloudkms.cryptoKeys.list (versionTemplate, rotationPeriod)",
+        "observed_value": {
+          "algorithm": "RSA-2048",
+          "quantum_classification": "quantum_vulnerable"
+        },
+        "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
+        "collection_time": "2026-12-21T09:21:27.720488Z",
+        "confidence": "high",
+        "related_resource": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/partner-envelope-rsa2048",
         "collection_status": "collected"
       },
       "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
@@ -11387,7 +11609,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:50.031613Z",
+        "collection_time": "2026-12-21T09:21:28.217477Z",
         "confidence": "high",
         "related_resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-prod-security/providers/Microsoft.Network/applicationGateways/agw-prod",
         "collection_status": "collected"
@@ -11467,7 +11689,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.075666Z",
+        "collection_time": "2026-12-21T09:21:27.326555Z",
         "confidence": "high",
         "related_resource": "https://kv-legacy-apps.vault.azure.net/keys/old-backup-key",
         "collection_status": "collected"
@@ -11547,7 +11769,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.135066Z",
+        "collection_time": "2026-12-21T09:21:27.950256Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -11627,7 +11849,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.202865Z",
+        "collection_time": "2026-12-21T09:21:28.284648Z",
         "confidence": "low",
         "related_resource": null,
         "collection_status": "collected"
@@ -11707,7 +11929,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.128240Z",
+        "collection_time": "2026-12-21T09:21:27.942826Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -11787,7 +12009,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.412732Z",
+        "collection_time": "2026-12-21T09:21:28.017123Z",
         "confidence": "high",
         "related_resource": "arn:aws:cloudfront::123456789012:distribution/E2PROD000001",
         "collection_status": "collected"
@@ -11867,7 +12089,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.176340Z",
+        "collection_time": "2026-12-21T09:21:28.164676Z",
         "confidence": "high",
         "related_resource": "k8s://aks-prod-eastus/payments/certificate/api-tls",
         "collection_status": "collected"
@@ -11947,7 +12169,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.138383Z",
+        "collection_time": "2026-12-21T09:21:27.950833Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -12027,7 +12249,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.417526Z",
+        "collection_time": "2026-12-21T09:21:27.667780Z",
         "confidence": "high",
         "related_resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Storage/storageAccounts/stlegacyexports",
         "collection_status": "collected"
@@ -12107,7 +12329,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.176561Z",
+        "collection_time": "2026-12-21T09:21:28.165293Z",
         "confidence": "high",
         "related_resource": "k8s://aks-prod-eastus/legacy/certificate/legacy-mtls",
         "collection_status": "collected"
@@ -12187,7 +12409,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.136740Z",
+        "collection_time": "2026-12-21T09:21:28.144530Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -12267,7 +12489,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.127531Z",
+        "collection_time": "2026-12-21T09:21:27.942052Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -12347,7 +12569,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.138383Z",
+        "collection_time": "2026-12-21T09:21:27.950833Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -12427,7 +12649,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.617061Z",
+        "collection_time": "2026-12-21T09:21:27.867484Z",
         "confidence": "high",
         "related_resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-prod-security/providers/Microsoft.Sql/servers/sql-prod-orders",
         "collection_status": "collected"
@@ -12507,7 +12729,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.137863Z",
+        "collection_time": "2026-12-21T09:21:28.149523Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -12587,7 +12809,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.075028Z",
+        "collection_time": "2026-12-21T09:21:27.325676Z",
         "confidence": "high",
         "related_resource": "https://kv-legacy-apps.vault.azure.net/keys/app-encryption",
         "collection_status": "collected"
@@ -12667,7 +12889,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.101643Z",
+        "collection_time": "2026-12-21T09:21:28.316196Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -12747,7 +12969,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.147334Z",
+        "collection_time": "2026-12-21T09:21:27.963030Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -12827,7 +13049,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.118662Z",
+        "collection_time": "2026-12-21T09:21:27.719286Z",
         "confidence": "high",
         "related_resource": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/code-signing-rsa",
         "collection_status": "collected"
@@ -12907,7 +13129,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.113244Z",
+        "collection_time": "2026-12-21T09:21:27.689567Z",
         "confidence": "high",
         "related_resource": "arn:aws:elasticloadbalancing:us-east-1:123456789012:listener/app/web-public/abc123/l-443",
         "collection_status": "collected"
@@ -12987,7 +13209,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.100144Z",
+        "collection_time": "2026-12-21T09:21:28.310666Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -13067,7 +13289,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.195194Z",
+        "collection_time": "2026-12-21T09:21:28.279082Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -13147,7 +13369,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.164155Z",
+        "collection_time": "2026-12-21T09:21:28.258434Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -13227,7 +13449,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.072467Z",
+        "collection_time": "2026-12-21T09:21:27.323445Z",
         "confidence": "high",
         "related_resource": "https://kv-prod-payments.vault.azure.net/certificates/payments-api-tls",
         "collection_status": "collected"
@@ -13307,7 +13529,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.187415Z",
+        "collection_time": "2026-12-21T09:21:28.274761Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -13387,7 +13609,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.126701Z",
+        "collection_time": "2026-12-21T09:21:27.940762Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -13467,7 +13689,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.195194Z",
+        "collection_time": "2026-12-21T09:21:28.279082Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -13547,7 +13769,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.412651Z",
+        "collection_time": "2026-12-21T09:21:28.016987Z",
         "confidence": "high",
         "related_resource": "arn:aws:cloudfront::123456789012:distribution/E1LEGACY00001",
         "collection_status": "collected"
@@ -13627,7 +13849,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.130013Z",
+        "collection_time": "2026-12-21T09:21:27.944978Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -13707,7 +13929,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.134688Z",
+        "collection_time": "2026-12-21T09:21:27.949854Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -13787,7 +14009,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.137313Z",
+        "collection_time": "2026-12-21T09:21:28.145369Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -13867,7 +14089,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.195194Z",
+        "collection_time": "2026-12-21T09:21:28.279082Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -13947,7 +14169,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.064169Z",
+        "collection_time": "2026-12-21T09:21:27.567254Z",
         "confidence": "high",
         "related_resource": "arn:aws:acm:us-east-1:123456789012:certificate/aaaaaaaa-0000-4000-8000-000000000002",
         "collection_status": "collected"
@@ -14027,7 +14249,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:50.031467Z",
+        "collection_time": "2026-12-21T09:21:28.217327Z",
         "confidence": "high",
         "related_resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-legacy-apps/providers/Microsoft.Network/applicationGateways/agw-legacy",
         "collection_status": "collected"
@@ -14107,7 +14329,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.191047Z",
+        "collection_time": "2026-12-21T09:21:28.276526Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -14187,7 +14409,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.195194Z",
+        "collection_time": "2026-12-21T09:21:28.279082Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -14267,7 +14489,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.102827Z",
+        "collection_time": "2026-12-21T09:21:28.646845Z",
         "confidence": "high",
         "related_resource": null,
         "collection_status": "collected"
@@ -14347,7 +14569,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.185925Z",
+        "collection_time": "2026-12-21T09:21:28.273148Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -14427,7 +14649,7 @@
           "quantum_classification": "quantum_vulnerable"
         },
         "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
-        "collection_time": "2026-12-14T08:54:49.138383Z",
+        "collection_time": "2026-12-21T09:21:27.950833Z",
         "confidence": "medium",
         "related_resource": null,
         "collection_status": "collected"
@@ -14507,7 +14729,7 @@
           "detail": "No explicit TLS policy; effective default depends on API version and is not reported by ARM"
         },
         "expected_value": "Resource fully inspected",
-        "collection_time": "2026-12-14T08:54:50.032404Z",
+        "collection_time": "2026-12-21T09:21:28.217683Z",
         "confidence": "high",
         "related_resource": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/rg-prod-security/providers/Microsoft.Network/applicationGateways/agw-internal",
         "collection_status": "partial"
@@ -14574,7 +14796,7 @@
           "detail": "KMS listing failed (permission_denied)"
         },
         "expected_value": "Resource fully inspected",
-        "collection_time": "2026-12-14T08:54:49.263501Z",
+        "collection_time": "2026-12-21T09:21:27.871153Z",
         "confidence": "high",
         "related_resource": "arn:aws:kms:eu-west-1:123456789012:key/*",
         "collection_status": "unavailable"
@@ -14641,7 +14863,7 @@
           "detail": "keystore contents not inspected (password-protected)"
         },
         "expected_value": "Resource fully inspected",
-        "collection_time": "2026-12-14T08:54:49.147206Z",
+        "collection_time": "2026-12-21T09:21:27.962876Z",
         "confidence": "high",
         "related_resource": "/opt/app/conf/client-auth.p12",
         "collection_status": "partial"
@@ -14708,7 +14930,7 @@
           "detail": "keystore contents not inspected (password-protected)"
         },
         "expected_value": "Resource fully inspected",
-        "collection_time": "2026-12-14T08:54:49.147321Z",
+        "collection_time": "2026-12-21T09:21:27.963015Z",
         "confidence": "high",
         "related_resource": "/opt/app/conf/keystore.jks",
         "collection_status": "partial"
@@ -14775,7 +14997,7 @@
           "detail": "rotation policy not readable"
         },
         "expected_value": "Resource fully inspected",
-        "collection_time": "2026-12-14T08:54:49.075124Z",
+        "collection_time": "2026-12-21T09:21:27.325819Z",
         "confidence": "high",
         "related_resource": "https://kv-legacy-apps.vault.azure.net/keys/app-encryption",
         "collection_status": "partial"
@@ -14842,7 +15064,7 @@
           "detail": "External stage storage encryption not inspected"
         },
         "expected_value": "Resource fully inspected",
-        "collection_time": "2026-12-14T08:54:49.082187Z",
+        "collection_time": "2026-12-21T09:21:27.726193Z",
         "confidence": "high",
         "related_resource": "snowflake://QSAFE_DEMO/ANALYTICS.EXPORTS.PARTNER_EXPORT_S3",
         "collection_status": "partial"
@@ -14909,7 +15131,7 @@
           "detail": "certificate content not inspected (metadata only)"
         },
         "expected_value": "Resource fully inspected",
-        "collection_time": "2026-12-14T08:54:49.176159Z",
+        "collection_time": "2026-12-21T09:21:28.164473Z",
         "confidence": "high",
         "related_resource": "k8s://aks-prod-eastus/legacy/secret/manually-uploaded-tls",
         "collection_status": "partial"
@@ -14976,7 +15198,7 @@
           "detail": "rotation policy not readable"
         },
         "expected_value": "Resource fully inspected",
-        "collection_time": "2026-12-14T08:54:49.076219Z",
+        "collection_time": "2026-12-21T09:21:27.326700Z",
         "confidence": "high",
         "related_resource": "https://kv-legacy-apps.vault.azure.net/keys/old-backup-key",
         "collection_status": "partial"
@@ -15043,7 +15265,7 @@
           "detail": "Secret metadata not readable (permission_denied)"
         },
         "expected_value": "Resource fully inspected",
-        "collection_time": "2026-12-14T08:54:49.079036Z",
+        "collection_time": "2026-12-21T09:21:27.329489Z",
         "confidence": "high",
         "related_resource": "https://kv-legacy-apps.vault.azure.net/secrets",
         "collection_status": "unavailable"
@@ -15110,7 +15332,7 @@
           "detail": "Key ring listing failed (permission_denied)"
         },
         "expected_value": "Resource fully inspected",
-        "collection_time": "2026-12-14T08:54:49.121785Z",
+        "collection_time": "2026-12-21T09:21:27.723171Z",
         "confidence": "high",
         "related_resource": "projects/qsafe-demo-analytics/locations/us-east1",
         "collection_status": "unavailable"

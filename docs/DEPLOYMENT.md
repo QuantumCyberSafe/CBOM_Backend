@@ -4,8 +4,9 @@ Supported models, in order of preference:
 
 1. **SaaS**, operated by the vendor (recommended). Customers never receive code or images.
 2. **Private cloud**, a single-tenant deployment the vendor operates in the customer's cloud account.
-3. **Self-hosted**: the customer runs the container image under a licence key. Only the compiled
-   application image is delivered. No sources, tests, fixtures, docs or vendor scripts are included.
+3. **Self-hosted**: the customer runs the container image. Only the compiled
+   application image is delivered. No sources, tests, docs or vendor scripts are included; the only
+   fixtures shipped are the synthetic cloud fixtures used by Connectors "Try Sample Scan".
 
 ## Components
 
@@ -23,8 +24,9 @@ Supported models, in order of preference:
 `ENVIRONMENT=production` makes the API **refuse to start** unless all of the following hold:
 
 * `JWT_SECRET_KEY` is random and at least 32 characters, and `CREDENTIAL_ENCRYPTION_KEY` (a Fernet key) is set.
-* `LICENSE_ENFORCEMENT=true` and `LICENSE_PUBLIC_KEY_PEM` is set.
-* `ENABLE_FIXTURE_PROVIDERS=false`.
+* `ENABLE_FIXTURE_PROVIDERS=false` (fixture connectors are refused). `SAMPLE_SCANS_ENABLED` (default `true`)
+  independently allows only `POST /connectors/sample-scan`, which uses server-pinned synthetic fixtures and
+  labels every output SYNTHETIC / DEMO DATA; set it to `false` to disable sample scans.
 * `API_DOCS_MODE` is `authenticated` (admin-only `/docs` and OpenAPI) or `disabled`.
 * `DATABASE_URL` points to PostgreSQL (not SQLite).
 
@@ -66,8 +68,8 @@ Key rotation:
   by root, so it is read-only for the app user.
 * Runs as non-root UID 10001, with `tini` as PID 1.
 * `read_only: true` root filesystem, `tmpfs /tmp`, `cap_drop: [ALL]`, `no-new-privileges`.
-* `.dockerignore` excludes `.env`, keys, tests, samples, docs and `scripts/` (including the vendor
-  licence signer).
+* `.dockerignore` excludes `.env`, keys, tests, sample outputs, docs and `scripts/`. Only
+  `samples/fixtures/{aws,azure,gcp,snowflake}` are copied (sample scans).
 * A health check calls `/health`. The `Server` header and stack traces are never sent to clients.
 * The compose file publishes the API on `127.0.0.1` only. Expose it through your TLS proxy.
 

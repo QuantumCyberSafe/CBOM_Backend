@@ -29,8 +29,11 @@ def _dumps(obj: Any) -> bytes:
 
 
 def _header(kind: str, scan: dict[str, Any], generated_at: datetime, organization: str | None) -> dict[str, Any]:
-    return {"schema_version": SCHEMA, "report": kind, "generated_at": generated_at, "organization": organization,
-            "scan": {k: scan.get(k) for k in ("id", "name", "status", "started_at", "finished_at")}}
+    h = {"schema_version": SCHEMA, "report": kind, "generated_at": generated_at, "organization": organization,
+         "scan": {k: scan.get(k) for k in ("id", "name", "status", "started_at", "finished_at")}}
+    if scan.get("data_classification"):          # sample scans: SYNTHETIC / DEMO DATA
+        h["scan"].update(data_classification=scan["data_classification"], data_label="SYNTHETIC / DEMO DATA")
+    return h
 
 
 def _sev_counts(items: list[dict[str, Any]]) -> dict[str, int]:
@@ -269,7 +272,9 @@ h2{font-size:1.15rem;margin-top:2rem;border-bottom:1px solid #d0d7de;padding-bot
 table{border-collapse:collapse;width:100%;font-size:.85rem;margin:.5rem 0}th,td{border:1px solid #d0d7de;
 padding:.35rem .5rem;text-align:left;vertical-align:top}th{background:#f6f8fa}.muted{color:#57606a}
 .tag{display:inline-block;padding:0 .4rem;border-radius:.3rem;background:#eef1f4;font-size:.8rem}</style></head>
-<body><h1>QuantumCyberSafe Enterprise Security Report</h1>
+<body>{% if r.scan.data_classification %}<p role="alert" style="background:#b45309;color:#fff;font-weight:700;
+padding:.6rem 1rem;border-radius:.4rem">SYNTHETIC / DEMO DATA &mdash; generated from bundled sample fixtures, not from
+a customer cloud account.</p>{% endif %}<h1>QuantumCyberSafe Enterprise Security Report</h1>
 <p class="muted">{{ organization or "" }} · scan {{ r.scan.name or r.scan.id }} ({{ r.scan.status }}) ·
 generated {{ r.generated_at }}</p>
 <h2>Risk dimensions</h2><p class="muted">Each dimension is scored separately (0-100); no composite score is

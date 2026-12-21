@@ -1,0 +1,2146 @@
+{
+  "data_classification": "synthetic-demo",
+  "data_label": "SYNTHETIC / DEMO DATA",
+  "schema_version": "qsafe-findings/1.0",
+  "generated_at": "2026-12-21T09:22:01.143895+00:00",
+  "scan_id": "8eb4b332-b9de-4aba-9940-40af62a9d208",
+  "scan_status": "partial",
+  "scan_started_at": "2026-12-21T09:22:00.367638+00:00",
+  "scan_finished_at": "2026-12-21T09:22:00.959204+00:00",
+  "finding_count": 27,
+  "findings": [
+    {
+      "finding_id": "CBOM-5AEEF5132497",
+      "finding_name": "Deprecated TLS/SSL Protocol Version",
+      "category": "Protocol Configuration",
+      "attack_name": "Protocol downgrade / man-in-the-middle",
+      "threat_scenario": "If the service is reachable by an attacker on the network path, deprecated protocol versions may be negotiated and exploited using known protocol weaknesses.",
+      "affected_layer": "cloud",
+      "provider": "aws",
+      "location": {
+        "account": "123456789012",
+        "subscription": null,
+        "project": null,
+        "region": "us-east-1",
+        "resource_group": null,
+        "service": "ELBv2",
+        "resource": "arn:aws:elasticloadbalancing:us-east-1:123456789012:listener/app/web-public/abc123/l-443",
+        "resource_name": "web-public",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": "web-public-1234567890.us-east-1.elb.amazonaws.com",
+        "ip_address": null,
+        "port": 443,
+        "endpoint": "web-public-1234567890.us-east-1.elb.amazonaws.com:443",
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-ebb11e71b5627d78bc91",
+        "asset_type": "protocol",
+        "asset_name": "ELB listener web-public:443",
+        "algorithm": null,
+        "key_size": null,
+        "cryptographic_purpose": "transport_security"
+      },
+      "severity": "high",
+      "status": "confirmed_weakness",
+      "description": "Deprecated protocol version(s) TLS1.0, TLS1.1 accepted.",
+      "evidence": {
+        "evidence_id": "EV-846DA5233756",
+        "collector_name": "aws-collector",
+        "source": "elasticloadbalancing:DescribeListeners + DescribeSSLPolicies",
+        "observed_value": {
+          "versions": [
+            "TLS1.0",
+            "TLS1.1"
+          ],
+          "minimum_version": null
+        },
+        "expected_value": "TLS 1.2 minimum (TLS 1.3 preferred)",
+        "collection_time": "2026-12-21T09:22:00.442297Z",
+        "confidence": "high",
+        "related_resource": "arn:aws:elasticloadbalancing:us-east-1:123456789012:listener/app/web-public/abc123/l-443",
+        "collection_status": "collected"
+      },
+      "security_impact": "Connections may be negotiated with protocol versions that have known attacks.",
+      "recommendation": "Disable SSL 3.0, TLS 1.0 and TLS 1.1; set the minimum to TLS 1.2 and enable TLS 1.3.",
+      "references": [
+        {
+          "title": "RFC 8996 \u2014 Deprecating TLS 1.0 and TLS 1.1",
+          "url": "https://www.rfc-editor.org/rfc/rfc8996"
+        },
+        {
+          "title": "RFC 7568 \u2014 Deprecating Secure Sockets Layer Version 3.0",
+          "url": "https://www.rfc-editor.org/rfc/rfc7568"
+        },
+        {
+          "title": "RFC 7457 \u2014 Summarizing Known Attacks on TLS and DTLS",
+          "url": "https://www.rfc-editor.org/rfc/rfc7457"
+        },
+        {
+          "title": "NIST SP 800-52 Rev. 2 \u2014 Guidelines for TLS Implementations",
+          "url": "https://csrc.nist.gov/pubs/sp/800/52/r2/final"
+        }
+      ],
+      "cwe": [
+        "CWE-327",
+        "CWE-757"
+      ]
+    },
+    {
+      "finding_id": "CBOM-6D5699CAB984",
+      "finding_name": "Deprecated TLS/SSL Protocol Version",
+      "category": "Protocol Configuration",
+      "attack_name": "Protocol downgrade / man-in-the-middle",
+      "threat_scenario": "If the service is reachable by an attacker on the network path, deprecated protocol versions may be negotiated and exploited using known protocol weaknesses.",
+      "affected_layer": "cloud",
+      "provider": "aws",
+      "location": {
+        "account": "123456789012",
+        "subscription": null,
+        "project": null,
+        "region": null,
+        "resource_group": null,
+        "service": "CloudFront",
+        "resource": "arn:aws:cloudfront::123456789012:distribution/E3DEFAULT0001",
+        "resource_name": "E3DEFAULT0001",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": "d333333abcdef8.cloudfront.net",
+        "ip_address": null,
+        "port": null,
+        "endpoint": "https://d333333abcdef8.cloudfront.net",
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-dcc788ad307916dda766",
+        "asset_type": "protocol",
+        "asset_name": "CloudFront E3DEFAULT0001 viewer TLS policy",
+        "algorithm": null,
+        "key_size": null,
+        "cryptographic_purpose": "transport_security"
+      },
+      "severity": "high",
+      "status": "confirmed_weakness",
+      "description": "Deprecated protocol version(s) TLS1.0, TLS1.1 allowed by the configured minimum.",
+      "evidence": {
+        "evidence_id": "EV-EFFAF78EA4AA",
+        "collector_name": "aws-collector",
+        "source": "cloudfront:ListDistributions (ViewerCertificate)",
+        "observed_value": {
+          "versions": [
+            "TLS1.0",
+            "TLS1.1"
+          ],
+          "minimum_version": "TLSv1"
+        },
+        "expected_value": "TLS 1.2 minimum (TLS 1.3 preferred)",
+        "collection_time": "2026-12-21T09:22:00.743462Z",
+        "confidence": "high",
+        "related_resource": "arn:aws:cloudfront::123456789012:distribution/E3DEFAULT0001",
+        "collection_status": "collected"
+      },
+      "security_impact": "Connections may be negotiated with protocol versions that have known attacks.",
+      "recommendation": "Disable SSL 3.0, TLS 1.0 and TLS 1.1; set the minimum to TLS 1.2 and enable TLS 1.3.",
+      "references": [
+        {
+          "title": "RFC 8996 \u2014 Deprecating TLS 1.0 and TLS 1.1",
+          "url": "https://www.rfc-editor.org/rfc/rfc8996"
+        },
+        {
+          "title": "RFC 7568 \u2014 Deprecating Secure Sockets Layer Version 3.0",
+          "url": "https://www.rfc-editor.org/rfc/rfc7568"
+        },
+        {
+          "title": "RFC 7457 \u2014 Summarizing Known Attacks on TLS and DTLS",
+          "url": "https://www.rfc-editor.org/rfc/rfc7457"
+        },
+        {
+          "title": "NIST SP 800-52 Rev. 2 \u2014 Guidelines for TLS Implementations",
+          "url": "https://csrc.nist.gov/pubs/sp/800/52/r2/final"
+        }
+      ],
+      "cwe": [
+        "CWE-327",
+        "CWE-757"
+      ]
+    },
+    {
+      "finding_id": "CBOM-DCFB4A3D2B66",
+      "finding_name": "Deprecated TLS/SSL Protocol Version",
+      "category": "Protocol Configuration",
+      "attack_name": "Protocol downgrade / man-in-the-middle",
+      "threat_scenario": "If the service is reachable by an attacker on the network path, deprecated protocol versions may be negotiated and exploited using known protocol weaknesses.",
+      "affected_layer": "cloud",
+      "provider": "aws",
+      "location": {
+        "account": "123456789012",
+        "subscription": null,
+        "project": null,
+        "region": null,
+        "resource_group": null,
+        "service": "CloudFront",
+        "resource": "arn:aws:cloudfront::123456789012:distribution/E1LEGACY00001",
+        "resource_name": "E1LEGACY00001",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": "d111111abcdef8.cloudfront.net",
+        "ip_address": null,
+        "port": null,
+        "endpoint": "https://d111111abcdef8.cloudfront.net",
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-c7e8ac853f5898395025",
+        "asset_type": "protocol",
+        "asset_name": "CloudFront E1LEGACY00001 viewer TLS policy",
+        "algorithm": null,
+        "key_size": null,
+        "cryptographic_purpose": "transport_security"
+      },
+      "severity": "high",
+      "status": "confirmed_weakness",
+      "description": "Deprecated protocol version(s) TLS1.0, TLS1.1 allowed by the configured minimum.",
+      "evidence": {
+        "evidence_id": "EV-34AFE09E83C5",
+        "collector_name": "aws-collector",
+        "source": "cloudfront:ListDistributions (ViewerCertificate)",
+        "observed_value": {
+          "versions": [
+            "TLS1.0",
+            "TLS1.1"
+          ],
+          "minimum_version": "TLSv1"
+        },
+        "expected_value": "TLS 1.2 minimum (TLS 1.3 preferred)",
+        "collection_time": "2026-12-21T09:22:00.743283Z",
+        "confidence": "high",
+        "related_resource": "arn:aws:cloudfront::123456789012:distribution/E1LEGACY00001",
+        "collection_status": "collected"
+      },
+      "security_impact": "Connections may be negotiated with protocol versions that have known attacks.",
+      "recommendation": "Disable SSL 3.0, TLS 1.0 and TLS 1.1; set the minimum to TLS 1.2 and enable TLS 1.3.",
+      "references": [
+        {
+          "title": "RFC 8996 \u2014 Deprecating TLS 1.0 and TLS 1.1",
+          "url": "https://www.rfc-editor.org/rfc/rfc8996"
+        },
+        {
+          "title": "RFC 7568 \u2014 Deprecating Secure Sockets Layer Version 3.0",
+          "url": "https://www.rfc-editor.org/rfc/rfc7568"
+        },
+        {
+          "title": "RFC 7457 \u2014 Summarizing Known Attacks on TLS and DTLS",
+          "url": "https://www.rfc-editor.org/rfc/rfc7457"
+        },
+        {
+          "title": "NIST SP 800-52 Rev. 2 \u2014 Guidelines for TLS Implementations",
+          "url": "https://csrc.nist.gov/pubs/sp/800/52/r2/final"
+        }
+      ],
+      "cwe": [
+        "CWE-327",
+        "CWE-757"
+      ]
+    },
+    {
+      "finding_id": "CBOM-F9566D41CA52",
+      "finding_name": "Weak TLS Cipher Suites Enabled",
+      "category": "Protocol Configuration",
+      "attack_name": "Cryptographic downgrade or traffic interception",
+      "threat_scenario": "An on-path adversary may influence negotiation toward a weak cipher suite and decrypt or tamper with traffic protected by it.",
+      "affected_layer": "cloud",
+      "provider": "aws",
+      "location": {
+        "account": "123456789012",
+        "subscription": null,
+        "project": null,
+        "region": "us-east-1",
+        "resource_group": null,
+        "service": "ELBv2",
+        "resource": "arn:aws:elasticloadbalancing:us-east-1:123456789012:listener/app/web-public/abc123/l-443",
+        "resource_name": "web-public",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": "web-public-1234567890.us-east-1.elb.amazonaws.com",
+        "ip_address": null,
+        "port": 443,
+        "endpoint": "web-public-1234567890.us-east-1.elb.amazonaws.com:443",
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-ebb11e71b5627d78bc91",
+        "asset_type": "protocol",
+        "asset_name": "ELB listener web-public:443",
+        "algorithm": null,
+        "key_size": null,
+        "cryptographic_purpose": "transport_security"
+      },
+      "severity": "high",
+      "status": "confirmed_weakness",
+      "description": "Weak cipher suites are enabled: DES-CBC3-SHA.",
+      "evidence": {
+        "evidence_id": "EV-505F09BFDDAC",
+        "collector_name": "aws-collector",
+        "source": "elasticloadbalancing:DescribeListeners + DescribeSSLPolicies",
+        "observed_value": [
+          "DES-CBC3-SHA"
+        ],
+        "expected_value": "AEAD suites only (AES-GCM, ChaCha20-Poly1305) with ECDHE",
+        "collection_time": "2026-12-21T09:22:00.442297Z",
+        "confidence": "high",
+        "related_resource": "arn:aws:elasticloadbalancing:us-east-1:123456789012:listener/app/web-public/abc123/l-443",
+        "collection_status": "collected"
+      },
+      "security_impact": "Traffic could be decrypted or modified if a weak suite is negotiated.",
+      "recommendation": "Restrict cipher suites to ECDHE with AES-GCM or ChaCha20-Poly1305.",
+      "references": [
+        {
+          "title": "RFC 7465 \u2014 Prohibiting RC4 Cipher Suites",
+          "url": "https://www.rfc-editor.org/rfc/rfc7465"
+        },
+        {
+          "title": "Sweet32: Birthday attacks on 64-bit block ciphers",
+          "url": "https://sweet32.info/"
+        },
+        {
+          "title": "NIST SP 800-52 Rev. 2 \u2014 Guidelines for TLS Implementations",
+          "url": "https://csrc.nist.gov/pubs/sp/800/52/r2/final"
+        }
+      ],
+      "cwe": [
+        "CWE-327"
+      ]
+    },
+    {
+      "finding_id": "CBOM-8CF21BA9258B",
+      "finding_name": "Expired Certificate",
+      "category": "Certificate Management",
+      "attack_name": "Certificate validation failure / impersonation risk",
+      "threat_scenario": "Clients may reject the service, or be configured to ignore validation errors, which increases the risk of impersonation and man-in-the-middle attacks.",
+      "affected_layer": "cloud",
+      "provider": "aws",
+      "location": {
+        "account": "123456789012",
+        "subscription": null,
+        "project": null,
+        "region": null,
+        "resource_group": null,
+        "service": "IAM",
+        "resource": "arn:aws:iam::123456789012:server-certificate/legacy-partner-2019",
+        "resource_name": "legacy-partner-2019",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-155ff819d7e9649ac770",
+        "asset_type": "certificate",
+        "asset_name": "IAM server certificate legacy-partner-2019",
+        "algorithm": "RSA-1024",
+        "key_size": 1024,
+        "cryptographic_purpose": "authentication"
+      },
+      "severity": "medium",
+      "status": "confirmed_weakness",
+      "description": "Certificate expired 1756 day(s) before the scan (not_after 2022-03-01T00:00:00+00:00).",
+      "evidence": {
+        "evidence_id": "EV-C3138D4A8A3B",
+        "collector_name": "aws-collector",
+        "source": "iam:GetServerCertificate (public body)",
+        "observed_value": {
+          "not_after": "2022-03-01T00:00:00+00:00",
+          "in_use": null
+        },
+        "expected_value": "Valid, unexpired certificate",
+        "collection_time": "2026-12-21T09:22:00.855699Z",
+        "confidence": "high",
+        "related_resource": "arn:aws:iam::123456789012:server-certificate/legacy-partner-2019",
+        "collection_status": "collected"
+      },
+      "security_impact": "Clients may fail validation or be pushed to bypass it, enabling impersonation.",
+      "recommendation": "Renew or replace the certificate and remove expired certificates from service configuration.",
+      "references": [
+        {
+          "title": "RFC 5280 \u2014 Internet X.509 PKI Certificate and CRL Profile",
+          "url": "https://www.rfc-editor.org/rfc/rfc5280"
+        }
+      ],
+      "cwe": [
+        "CWE-298"
+      ]
+    },
+    {
+      "finding_id": "CBOM-93BFA1386FB6",
+      "finding_name": "Certificate Expiring Soon",
+      "category": "Certificate Management",
+      "attack_name": "Certificate validation failure / impersonation risk",
+      "threat_scenario": "Clients may reject the service, or be configured to ignore validation errors, which increases the risk of impersonation and man-in-the-middle attacks.",
+      "affected_layer": "cloud",
+      "provider": "aws",
+      "location": {
+        "account": "123456789012",
+        "subscription": null,
+        "project": null,
+        "region": "us-east-1",
+        "resource_group": null,
+        "service": "ACM",
+        "resource": "arn:aws:acm:us-east-1:123456789012:certificate/aaaaaaaa-0000-4000-8000-000000000001",
+        "resource_name": "portal.qsafe-demo.example",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-a3994b0e33e7ae3a9353",
+        "asset_type": "certificate",
+        "asset_name": "ACM portal.qsafe-demo.example",
+        "algorithm": "RSA-2048",
+        "key_size": 2048,
+        "cryptographic_purpose": "authentication"
+      },
+      "severity": "medium",
+      "status": "confirmed_weakness",
+      "description": "Certificate expires in 6 day(s) (not_after 2026-12-28T00:00:00+00:00).",
+      "evidence": {
+        "evidence_id": "EV-D634A268E58C",
+        "collector_name": "aws-collector",
+        "source": "acm:DescribeCertificate",
+        "observed_value": {
+          "not_after": "2026-12-28T00:00:00+00:00",
+          "in_use": true
+        },
+        "expected_value": "Renewal before expiry (warning window 30 days)",
+        "collection_time": "2026-12-21T09:22:00.394601Z",
+        "confidence": "high",
+        "related_resource": "arn:aws:acm:us-east-1:123456789012:certificate/aaaaaaaa-0000-4000-8000-000000000001",
+        "collection_status": "collected"
+      },
+      "security_impact": "Service interruption or validation failures when the certificate expires.",
+      "recommendation": "Renew the certificate before expiry; automate renewal where possible.",
+      "references": [
+        {
+          "title": "RFC 5280 \u2014 Internet X.509 PKI Certificate and CRL Profile",
+          "url": "https://www.rfc-editor.org/rfc/rfc5280"
+        }
+      ],
+      "cwe": [
+        "CWE-298"
+      ]
+    },
+    {
+      "finding_id": "CBOM-B31010324B1C",
+      "finding_name": "Weak RSA Key Size",
+      "category": "Cryptographic Weakness",
+      "attack_name": "RSA factoring attack",
+      "threat_scenario": "An adversary with sufficient computing resources may factor an undersized RSA modulus and recover the private key, enabling decryption or signature forgery.",
+      "affected_layer": "cloud",
+      "provider": "aws",
+      "location": {
+        "account": "123456789012",
+        "subscription": null,
+        "project": null,
+        "region": null,
+        "resource_group": null,
+        "service": "IAM",
+        "resource": "arn:aws:iam::123456789012:server-certificate/legacy-partner-2019",
+        "resource_name": "legacy-partner-2019",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-155ff819d7e9649ac770",
+        "asset_type": "certificate",
+        "asset_name": "IAM server certificate legacy-partner-2019",
+        "algorithm": "RSA-1024",
+        "key_size": 1024,
+        "cryptographic_purpose": "authentication"
+      },
+      "severity": "medium",
+      "status": "confirmed_weakness",
+      "description": "RSA key with a 1024-bit modulus is below the 2048-bit minimum (NIST SP 800-131A).",
+      "evidence": {
+        "evidence_id": "EV-1D2AB5B959E8",
+        "collector_name": "aws-collector",
+        "source": "iam:GetServerCertificate (public body)",
+        "observed_value": "RSA-1024",
+        "expected_value": "RSA >= 2048 bits (3072+ recommended for long-term use)",
+        "collection_time": "2026-12-21T09:22:00.855699Z",
+        "confidence": "high",
+        "related_resource": "arn:aws:iam::123456789012:server-certificate/legacy-partner-2019",
+        "collection_status": "collected"
+      },
+      "security_impact": "Undersized RSA keys may be factored, exposing encrypted data or enabling signature forgery.",
+      "recommendation": "Replace the key with RSA-3072 (or ECDSA P-256 / Ed25519) and re-issue dependent certificates.",
+      "references": [
+        {
+          "title": "NIST SP 800-131A Rev. 2 \u2014 Transitioning the Use of Cryptographic Algorithms and Key Lengths",
+          "url": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final"
+        },
+        {
+          "title": "NIST SP 800-57 Part 1 Rev. 5 \u2014 Recommendation for Key Management",
+          "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
+        }
+      ],
+      "cwe": [
+        "CWE-326"
+      ]
+    },
+    {
+      "finding_id": "CBOM-05E520ED89D8",
+      "finding_name": "Expired Certificate",
+      "category": "Certificate Management",
+      "attack_name": "Certificate validation failure / impersonation risk",
+      "threat_scenario": "Clients may reject the service, or be configured to ignore validation errors, which increases the risk of impersonation and man-in-the-middle attacks.",
+      "affected_layer": "cloud",
+      "provider": "aws",
+      "location": {
+        "account": "123456789012",
+        "subscription": null,
+        "project": null,
+        "region": "us-east-1",
+        "resource_group": null,
+        "service": "ACM",
+        "resource": "arn:aws:acm:us-east-1:123456789012:certificate/aaaaaaaa-0000-4000-8000-000000000003",
+        "resource_name": "legacy-partner.qsafe-demo.example",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-cb9b891b401875ec3461",
+        "asset_type": "certificate",
+        "asset_name": "ACM legacy-partner.qsafe-demo.example",
+        "algorithm": "RSA-1024",
+        "key_size": 1024,
+        "cryptographic_purpose": "authentication"
+      },
+      "severity": "low",
+      "status": "confirmed_weakness",
+      "description": "Certificate expired 1756 day(s) before the scan (not_after 2022-03-01T00:00:00+00:00).",
+      "evidence": {
+        "evidence_id": "EV-EA32C70F8764",
+        "collector_name": "aws-collector",
+        "source": "acm:DescribeCertificate",
+        "observed_value": {
+          "not_after": "2022-03-01T00:00:00+00:00",
+          "in_use": false
+        },
+        "expected_value": "Valid, unexpired certificate",
+        "collection_time": "2026-12-21T09:22:00.395273Z",
+        "confidence": "high",
+        "related_resource": "arn:aws:acm:us-east-1:123456789012:certificate/aaaaaaaa-0000-4000-8000-000000000003",
+        "collection_status": "collected"
+      },
+      "security_impact": "Clients may fail validation or be pushed to bypass it, enabling impersonation.",
+      "recommendation": "Renew or replace the certificate and remove expired certificates from service configuration.",
+      "references": [
+        {
+          "title": "RFC 5280 \u2014 Internet X.509 PKI Certificate and CRL Profile",
+          "url": "https://www.rfc-editor.org/rfc/rfc5280"
+        }
+      ],
+      "cwe": [
+        "CWE-298"
+      ]
+    },
+    {
+      "finding_id": "CBOM-F2C6E2A7A26D",
+      "finding_name": "Weak Certificate Signature Algorithm",
+      "category": "Certificate Management",
+      "attack_name": "Hash collision attack",
+      "threat_scenario": "An adversary may construct colliding inputs (e.g. two certificates or documents with the same digest) and transfer a signature from one to the other.",
+      "affected_layer": "cloud",
+      "provider": "aws",
+      "location": {
+        "account": "123456789012",
+        "subscription": null,
+        "project": null,
+        "region": "us-east-1",
+        "resource_group": null,
+        "service": "ACM",
+        "resource": "arn:aws:acm:us-east-1:123456789012:certificate/aaaaaaaa-0000-4000-8000-000000000003",
+        "resource_name": "legacy-partner.qsafe-demo.example",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-cb9b891b401875ec3461",
+        "asset_type": "certificate",
+        "asset_name": "ACM legacy-partner.qsafe-demo.example",
+        "algorithm": "RSA-1024",
+        "key_size": 1024,
+        "cryptographic_purpose": "authentication"
+      },
+      "severity": "low",
+      "status": "confirmed_weakness",
+      "description": "Certificate is signed with SHA1withRSA, which relies on a hash with practical collision attacks.",
+      "evidence": {
+        "evidence_id": "EV-52A0EBA09D1B",
+        "collector_name": "aws-collector",
+        "source": "acm:DescribeCertificate",
+        "observed_value": "SHA1withRSA",
+        "expected_value": "sha256WithRSAEncryption / ecdsa-with-SHA256 or stronger",
+        "collection_time": "2026-12-21T09:22:00.395273Z",
+        "confidence": "high",
+        "related_resource": "arn:aws:acm:us-east-1:123456789012:certificate/aaaaaaaa-0000-4000-8000-000000000003",
+        "collection_status": "collected"
+      },
+      "security_impact": "Collision attacks could allow a forged certificate to carry a valid-looking signature.",
+      "recommendation": "Re-issue the certificate with a SHA-256 (or stronger) signature.",
+      "references": [
+        {
+          "title": "SHA-1 is a Shambles \u2014 chosen-prefix collision (Leurent & Peyrin, 2020)",
+          "url": "https://sha-mbles.github.io/"
+        },
+        {
+          "title": "NIST SP 800-131A Rev. 2 \u2014 Transitioning the Use of Cryptographic Algorithms and Key Lengths",
+          "url": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final"
+        }
+      ],
+      "cwe": [
+        "CWE-328"
+      ]
+    },
+    {
+      "finding_id": "CBOM-CCD8CCDE67CA",
+      "finding_name": "Weak RSA Key Size",
+      "category": "Cryptographic Weakness",
+      "attack_name": "RSA factoring attack",
+      "threat_scenario": "An adversary with sufficient computing resources may factor an undersized RSA modulus and recover the private key, enabling decryption or signature forgery.",
+      "affected_layer": "cloud",
+      "provider": "aws",
+      "location": {
+        "account": "123456789012",
+        "subscription": null,
+        "project": null,
+        "region": "us-east-1",
+        "resource_group": null,
+        "service": "ACM",
+        "resource": "arn:aws:acm:us-east-1:123456789012:certificate/aaaaaaaa-0000-4000-8000-000000000003",
+        "resource_name": "legacy-partner.qsafe-demo.example",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-cb9b891b401875ec3461",
+        "asset_type": "certificate",
+        "asset_name": "ACM legacy-partner.qsafe-demo.example",
+        "algorithm": "RSA-1024",
+        "key_size": 1024,
+        "cryptographic_purpose": "authentication"
+      },
+      "severity": "low",
+      "status": "confirmed_weakness",
+      "description": "RSA key with a 1024-bit modulus is below the 2048-bit minimum (NIST SP 800-131A).",
+      "evidence": {
+        "evidence_id": "EV-7BF3811D08D7",
+        "collector_name": "aws-collector",
+        "source": "acm:DescribeCertificate",
+        "observed_value": "RSA-1024",
+        "expected_value": "RSA >= 2048 bits (3072+ recommended for long-term use)",
+        "collection_time": "2026-12-21T09:22:00.395273Z",
+        "confidence": "high",
+        "related_resource": "arn:aws:acm:us-east-1:123456789012:certificate/aaaaaaaa-0000-4000-8000-000000000003",
+        "collection_status": "collected"
+      },
+      "security_impact": "Undersized RSA keys may be factored, exposing encrypted data or enabling signature forgery.",
+      "recommendation": "Replace the key with RSA-3072 (or ECDSA P-256 / Ed25519) and re-issue dependent certificates.",
+      "references": [
+        {
+          "title": "NIST SP 800-131A Rev. 2 \u2014 Transitioning the Use of Cryptographic Algorithms and Key Lengths",
+          "url": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final"
+        },
+        {
+          "title": "NIST SP 800-57 Part 1 Rev. 5 \u2014 Recommendation for Key Management",
+          "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
+        }
+      ],
+      "cwe": [
+        "CWE-326"
+      ]
+    },
+    {
+      "finding_id": "CBOM-1FDAC8119CDF",
+      "finding_name": "Key Rotation Not Enabled",
+      "category": "Key Management",
+      "attack_name": "Increased exposure following key compromise",
+      "threat_scenario": "If the key is compromised, the lack of rotation extends the period during which data protected by it remains exposed.",
+      "affected_layer": "cloud",
+      "provider": "aws",
+      "location": {
+        "account": "123456789012",
+        "subscription": null,
+        "project": null,
+        "region": "us-east-1",
+        "resource_group": null,
+        "service": "KMS",
+        "resource": "arn:aws:kms:us-east-1:123456789012:key/00000001-1111-4222-8333-000000000001",
+        "resource_name": "00000001-1111-4222-8333-000000000001",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-adfae75df463538d75da",
+        "asset_type": "key",
+        "asset_name": "KMS key orders-db CMK (rotation disabled)",
+        "algorithm": "AES-256-GCM",
+        "key_size": 256,
+        "cryptographic_purpose": "encryption"
+      },
+      "severity": "low",
+      "status": "confirmed_weakness",
+      "description": "Automatic key rotation is disabled.",
+      "evidence": {
+        "evidence_id": "EV-AE3C1C51AE73",
+        "collector_name": "aws-collector",
+        "source": "kms:DescribeKey, kms:GetKeyRotationStatus",
+        "observed_value": {
+          "rotation": "disabled",
+          "source": "kms:GetKeyRotationStatus"
+        },
+        "expected_value": "Automatic rotation within the organisation's cryptoperiod (e.g. <= 365 days)",
+        "collection_time": "2026-12-21T09:22:00.392320Z",
+        "confidence": "high",
+        "related_resource": "arn:aws:kms:us-east-1:123456789012:key/00000001-1111-4222-8333-000000000001",
+        "collection_status": "collected"
+      },
+      "security_impact": "A compromised key remains usable for longer, increasing the amount of exposed data.",
+      "recommendation": "Enable automatic rotation with a cryptoperiod that matches policy (for example 90-365 days).",
+      "references": [
+        {
+          "title": "NIST SP 800-57 Part 1 Rev. 5 \u2014 Recommendation for Key Management",
+          "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
+        },
+        {
+          "title": "CWE-324",
+          "url": "https://cwe.mitre.org/data/definitions/324.html"
+        }
+      ],
+      "cwe": [
+        "CWE-324"
+      ]
+    },
+    {
+      "finding_id": "CBOM-C17DAEB9904A",
+      "finding_name": "Cipher Suites Without Forward Secrecy",
+      "category": "Protocol Configuration",
+      "attack_name": "Retrospective decryption after key compromise",
+      "threat_scenario": "If the server's long-term private key is later compromised, recorded sessions that used static RSA key transport could be decrypted.",
+      "affected_layer": "cloud",
+      "provider": "aws",
+      "location": {
+        "account": "123456789012",
+        "subscription": null,
+        "project": null,
+        "region": "us-east-1",
+        "resource_group": null,
+        "service": "ELBv2",
+        "resource": "arn:aws:elasticloadbalancing:us-east-1:123456789012:listener/app/web-public/abc123/l-443",
+        "resource_name": "web-public",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": "web-public-1234567890.us-east-1.elb.amazonaws.com",
+        "ip_address": null,
+        "port": 443,
+        "endpoint": "web-public-1234567890.us-east-1.elb.amazonaws.com:443",
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-ebb11e71b5627d78bc91",
+        "asset_type": "protocol",
+        "asset_name": "ELB listener web-public:443",
+        "algorithm": null,
+        "key_size": null,
+        "cryptographic_purpose": "transport_security"
+      },
+      "severity": "low",
+      "status": "confirmed_weakness",
+      "description": "Cipher suites without forward secrecy (static RSA key exchange) are enabled.",
+      "evidence": {
+        "evidence_id": "EV-2839C96AB6E7",
+        "collector_name": "aws-collector",
+        "source": "elasticloadbalancing:DescribeListeners + DescribeSSLPolicies",
+        "observed_value": [
+          "AES128-GCM-SHA256",
+          "AES128-SHA",
+          "AES128-SHA256",
+          "AES256-SHA",
+          "DES-CBC3-SHA"
+        ],
+        "expected_value": "ECDHE or DHE key exchange only",
+        "collection_time": "2026-12-21T09:22:00.442297Z",
+        "confidence": "high",
+        "related_resource": "arn:aws:elasticloadbalancing:us-east-1:123456789012:listener/app/web-public/abc123/l-443",
+        "collection_status": "collected"
+      },
+      "security_impact": "Compromise of the server key would expose previously recorded sessions.",
+      "recommendation": "Remove static-RSA key-exchange suites; prefer ECDHE.",
+      "references": [
+        {
+          "title": "NIST SP 800-52 Rev. 2 \u2014 Guidelines for TLS Implementations",
+          "url": "https://csrc.nist.gov/pubs/sp/800/52/r2/final"
+        }
+      ],
+      "cwe": []
+    },
+    {
+      "finding_id": "CBOM-00BBC23A6B38",
+      "finding_name": "Weak Certificate Signature Algorithm",
+      "category": "Certificate Management",
+      "attack_name": "Hash collision attack",
+      "threat_scenario": "An adversary may construct colliding inputs (e.g. two certificates or documents with the same digest) and transfer a signature from one to the other.",
+      "affected_layer": "cloud",
+      "provider": "aws",
+      "location": {
+        "account": "123456789012",
+        "subscription": null,
+        "project": null,
+        "region": null,
+        "resource_group": null,
+        "service": "IAM",
+        "resource": "arn:aws:iam::123456789012:server-certificate/legacy-partner-2019",
+        "resource_name": "legacy-partner-2019",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-155ff819d7e9649ac770",
+        "asset_type": "certificate",
+        "asset_name": "IAM server certificate legacy-partner-2019",
+        "algorithm": "RSA-1024",
+        "key_size": 1024,
+        "cryptographic_purpose": "authentication"
+      },
+      "severity": "informational",
+      "status": "informational",
+      "description": "Self-signed certificate uses SHA1withRSA. A self-signature is not what establishes trust (trust anchors are accepted out of band, RFC 5280 \u00a76.1), so this is informational.",
+      "evidence": {
+        "evidence_id": "EV-08C4F2FC44A8",
+        "collector_name": "aws-collector",
+        "source": "iam:GetServerCertificate (public body)",
+        "observed_value": "SHA1withRSA",
+        "expected_value": "SHA-256 or stronger",
+        "collection_time": "2026-12-21T09:22:00.855699Z",
+        "confidence": "high",
+        "related_resource": "arn:aws:iam::123456789012:server-certificate/legacy-partner-2019",
+        "collection_status": "collected"
+      },
+      "security_impact": "Collision attacks could allow a forged certificate to carry a valid-looking signature.",
+      "recommendation": "Re-issue the certificate with a SHA-256 (or stronger) signature.",
+      "references": [
+        {
+          "title": "SHA-1 is a Shambles \u2014 chosen-prefix collision (Leurent & Peyrin, 2020)",
+          "url": "https://sha-mbles.github.io/"
+        },
+        {
+          "title": "NIST SP 800-131A Rev. 2 \u2014 Transitioning the Use of Cryptographic Algorithms and Key Lengths",
+          "url": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final"
+        }
+      ],
+      "cwe": [
+        "CWE-328"
+      ]
+    },
+    {
+      "finding_id": "CBOM-04C2DF1D7ED4",
+      "finding_name": "Quantum-Vulnerable Public-Key Cryptography",
+      "category": "Post-Quantum Readiness",
+      "attack_name": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)",
+      "threat_scenario": "Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+      "affected_layer": "cloud",
+      "provider": "aws",
+      "location": {
+        "account": "123456789012",
+        "subscription": null,
+        "project": null,
+        "region": "us-east-1",
+        "resource_group": null,
+        "service": "ELBv2",
+        "resource": "arn:aws:elasticloadbalancing:us-east-1:123456789012:listener/net/svc-internal/def456/l-8443",
+        "resource_name": "svc-internal",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": "svc-internal-abcdef.elb.us-east-1.amazonaws.com",
+        "ip_address": null,
+        "port": 8443,
+        "endpoint": "svc-internal-abcdef.elb.us-east-1.amazonaws.com:8443",
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-d23e10176244f1d6fcca",
+        "asset_type": "protocol",
+        "asset_name": "ELB listener svc-internal:8443",
+        "algorithm": null,
+        "key_size": null,
+        "cryptographic_purpose": "transport_security"
+      },
+      "severity": "informational",
+      "status": "informational",
+      "description": "TLS relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+      "evidence": {
+        "evidence_id": "EV-FB1B5F0A93F8",
+        "collector_name": "aws-collector",
+        "source": "elasticloadbalancing:DescribeListeners + DescribeSSLPolicies",
+        "observed_value": {
+          "algorithm": "TLS",
+          "quantum_classification": "quantum_vulnerable"
+        },
+        "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
+        "collection_time": "2026-12-21T09:22:00.544289Z",
+        "confidence": "high",
+        "related_resource": "arn:aws:elasticloadbalancing:us-east-1:123456789012:listener/net/svc-internal/def456/l-8443",
+        "collection_status": "collected"
+      },
+      "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+      "recommendation": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+      "references": [
+        {
+          "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+          "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        },
+        {
+          "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/203/final"
+        },
+        {
+          "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/204/final"
+        }
+      ],
+      "cwe": []
+    },
+    {
+      "finding_id": "CBOM-063312BC3634",
+      "finding_name": "Quantum-Vulnerable Public-Key Cryptography",
+      "category": "Post-Quantum Readiness",
+      "attack_name": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)",
+      "threat_scenario": "Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+      "affected_layer": "cloud",
+      "provider": "aws",
+      "location": {
+        "account": "123456789012",
+        "subscription": null,
+        "project": null,
+        "region": null,
+        "resource_group": null,
+        "service": "IAM",
+        "resource": "arn:aws:iam::123456789012:server-certificate/payments-2026",
+        "resource_name": "payments-2026",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-f40a0e8be0a1f09e00f6",
+        "asset_type": "certificate",
+        "asset_name": "IAM server certificate payments-2026",
+        "algorithm": "RSA-3072",
+        "key_size": 3072,
+        "cryptographic_purpose": "authentication"
+      },
+      "severity": "informational",
+      "status": "informational",
+      "description": "RSA-3072 relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+      "evidence": {
+        "evidence_id": "EV-96914D652A0B",
+        "collector_name": "aws-collector",
+        "source": "iam:GetServerCertificate (public body)",
+        "observed_value": {
+          "algorithm": "RSA-3072",
+          "quantum_classification": "quantum_vulnerable"
+        },
+        "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
+        "collection_time": "2026-12-21T09:22:00.906714Z",
+        "confidence": "high",
+        "related_resource": "arn:aws:iam::123456789012:server-certificate/payments-2026",
+        "collection_status": "collected"
+      },
+      "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+      "recommendation": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+      "references": [
+        {
+          "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+          "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        },
+        {
+          "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/203/final"
+        },
+        {
+          "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/204/final"
+        }
+      ],
+      "cwe": []
+    },
+    {
+      "finding_id": "CBOM-0DE04F039EBA",
+      "finding_name": "Quantum-Vulnerable Public-Key Cryptography",
+      "category": "Post-Quantum Readiness",
+      "attack_name": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)",
+      "threat_scenario": "Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+      "affected_layer": "cloud",
+      "provider": "aws",
+      "location": {
+        "account": "123456789012",
+        "subscription": null,
+        "project": null,
+        "region": "us-east-1",
+        "resource_group": null,
+        "service": "KMS",
+        "resource": "arn:aws:kms:us-east-1:123456789012:key/00000005-1111-4222-8333-000000000005",
+        "resource_name": "00000005-1111-4222-8333-000000000005",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-82fc1b7c2effba9022b1",
+        "asset_type": "key",
+        "asset_name": "KMS key jwt-signing ECC",
+        "algorithm": "ECDSA-P-256",
+        "key_size": 256,
+        "cryptographic_purpose": "signature"
+      },
+      "severity": "informational",
+      "status": "informational",
+      "description": "ECDSA-P-256 relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+      "evidence": {
+        "evidence_id": "EV-8D9C8441A420",
+        "collector_name": "aws-collector",
+        "source": "kms:DescribeKey",
+        "observed_value": {
+          "algorithm": "ECDSA-P-256",
+          "quantum_classification": "quantum_vulnerable"
+        },
+        "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
+        "collection_time": "2026-12-21T09:22:00.393129Z",
+        "confidence": "high",
+        "related_resource": "arn:aws:kms:us-east-1:123456789012:key/00000005-1111-4222-8333-000000000005",
+        "collection_status": "collected"
+      },
+      "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+      "recommendation": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+      "references": [
+        {
+          "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+          "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        },
+        {
+          "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/203/final"
+        },
+        {
+          "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/204/final"
+        }
+      ],
+      "cwe": []
+    },
+    {
+      "finding_id": "CBOM-24DEFED72E17",
+      "finding_name": "Quantum-Vulnerable Public-Key Cryptography",
+      "category": "Post-Quantum Readiness",
+      "attack_name": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)",
+      "threat_scenario": "Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+      "affected_layer": "cloud",
+      "provider": "aws",
+      "location": {
+        "account": "123456789012",
+        "subscription": null,
+        "project": null,
+        "region": "us-east-1",
+        "resource_group": null,
+        "service": "ACM",
+        "resource": "arn:aws:acm:us-east-1:123456789012:certificate/aaaaaaaa-0000-4000-8000-000000000003",
+        "resource_name": "legacy-partner.qsafe-demo.example",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-cb9b891b401875ec3461",
+        "asset_type": "certificate",
+        "asset_name": "ACM legacy-partner.qsafe-demo.example",
+        "algorithm": "RSA-1024",
+        "key_size": 1024,
+        "cryptographic_purpose": "authentication"
+      },
+      "severity": "informational",
+      "status": "informational",
+      "description": "RSA-1024 relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+      "evidence": {
+        "evidence_id": "EV-8A46BACF910F",
+        "collector_name": "aws-collector",
+        "source": "acm:DescribeCertificate",
+        "observed_value": {
+          "algorithm": "RSA-1024",
+          "quantum_classification": "quantum_vulnerable"
+        },
+        "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
+        "collection_time": "2026-12-21T09:22:00.395273Z",
+        "confidence": "high",
+        "related_resource": "arn:aws:acm:us-east-1:123456789012:certificate/aaaaaaaa-0000-4000-8000-000000000003",
+        "collection_status": "collected"
+      },
+      "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+      "recommendation": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+      "references": [
+        {
+          "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+          "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        },
+        {
+          "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/203/final"
+        },
+        {
+          "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/204/final"
+        }
+      ],
+      "cwe": []
+    },
+    {
+      "finding_id": "CBOM-26AB3AE3C4E6",
+      "finding_name": "Quantum-Vulnerable Public-Key Cryptography",
+      "category": "Post-Quantum Readiness",
+      "attack_name": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)",
+      "threat_scenario": "Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+      "affected_layer": "cloud",
+      "provider": "aws",
+      "location": {
+        "account": "123456789012",
+        "subscription": null,
+        "project": null,
+        "region": null,
+        "resource_group": null,
+        "service": "IAM",
+        "resource": "arn:aws:iam::123456789012:server-certificate/legacy-partner-2019",
+        "resource_name": "legacy-partner-2019",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-155ff819d7e9649ac770",
+        "asset_type": "certificate",
+        "asset_name": "IAM server certificate legacy-partner-2019",
+        "algorithm": "RSA-1024",
+        "key_size": 1024,
+        "cryptographic_purpose": "authentication"
+      },
+      "severity": "informational",
+      "status": "informational",
+      "description": "RSA-1024 relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+      "evidence": {
+        "evidence_id": "EV-3C830B0D4FFD",
+        "collector_name": "aws-collector",
+        "source": "iam:GetServerCertificate (public body)",
+        "observed_value": {
+          "algorithm": "RSA-1024",
+          "quantum_classification": "quantum_vulnerable"
+        },
+        "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
+        "collection_time": "2026-12-21T09:22:00.855699Z",
+        "confidence": "high",
+        "related_resource": "arn:aws:iam::123456789012:server-certificate/legacy-partner-2019",
+        "collection_status": "collected"
+      },
+      "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+      "recommendation": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+      "references": [
+        {
+          "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+          "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        },
+        {
+          "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/203/final"
+        },
+        {
+          "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/204/final"
+        }
+      ],
+      "cwe": []
+    },
+    {
+      "finding_id": "CBOM-507E9A787A1E",
+      "finding_name": "Quantum-Vulnerable Public-Key Cryptography",
+      "category": "Post-Quantum Readiness",
+      "attack_name": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)",
+      "threat_scenario": "Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+      "affected_layer": "cloud",
+      "provider": "aws",
+      "location": {
+        "account": "123456789012",
+        "subscription": null,
+        "project": null,
+        "region": "us-east-1",
+        "resource_group": null,
+        "service": "ACM",
+        "resource": "arn:aws:acm:us-east-1:123456789012:certificate/aaaaaaaa-0000-4000-8000-000000000001",
+        "resource_name": "portal.qsafe-demo.example",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-a3994b0e33e7ae3a9353",
+        "asset_type": "certificate",
+        "asset_name": "ACM portal.qsafe-demo.example",
+        "algorithm": "RSA-2048",
+        "key_size": 2048,
+        "cryptographic_purpose": "authentication"
+      },
+      "severity": "informational",
+      "status": "informational",
+      "description": "RSA-2048 relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+      "evidence": {
+        "evidence_id": "EV-53ED0CA2F1E2",
+        "collector_name": "aws-collector",
+        "source": "acm:DescribeCertificate",
+        "observed_value": {
+          "algorithm": "RSA-2048",
+          "quantum_classification": "quantum_vulnerable"
+        },
+        "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
+        "collection_time": "2026-12-21T09:22:00.394601Z",
+        "confidence": "high",
+        "related_resource": "arn:aws:acm:us-east-1:123456789012:certificate/aaaaaaaa-0000-4000-8000-000000000001",
+        "collection_status": "collected"
+      },
+      "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+      "recommendation": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+      "references": [
+        {
+          "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+          "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        },
+        {
+          "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/203/final"
+        },
+        {
+          "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/204/final"
+        }
+      ],
+      "cwe": []
+    },
+    {
+      "finding_id": "CBOM-7C8BCAA3E918",
+      "finding_name": "Quantum-Vulnerable Public-Key Cryptography",
+      "category": "Post-Quantum Readiness",
+      "attack_name": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)",
+      "threat_scenario": "Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+      "affected_layer": "cloud",
+      "provider": "aws",
+      "location": {
+        "account": "123456789012",
+        "subscription": null,
+        "project": null,
+        "region": "us-east-1",
+        "resource_group": null,
+        "service": "KMS",
+        "resource": "arn:aws:kms:us-east-1:123456789012:key/00000004-1111-4222-8333-000000000004",
+        "resource_name": "00000004-1111-4222-8333-000000000004",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-72f2eb203267eab60d5e",
+        "asset_type": "key",
+        "asset_name": "KMS key code-signing RSA",
+        "algorithm": "RSA-2048",
+        "key_size": 2048,
+        "cryptographic_purpose": "signature"
+      },
+      "severity": "informational",
+      "status": "informational",
+      "description": "RSA-2048 relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+      "evidence": {
+        "evidence_id": "EV-00DA64FE1FBF",
+        "collector_name": "aws-collector",
+        "source": "kms:DescribeKey",
+        "observed_value": {
+          "algorithm": "RSA-2048",
+          "quantum_classification": "quantum_vulnerable"
+        },
+        "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
+        "collection_time": "2026-12-21T09:22:00.392848Z",
+        "confidence": "high",
+        "related_resource": "arn:aws:kms:us-east-1:123456789012:key/00000004-1111-4222-8333-000000000004",
+        "collection_status": "collected"
+      },
+      "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+      "recommendation": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+      "references": [
+        {
+          "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+          "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        },
+        {
+          "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/203/final"
+        },
+        {
+          "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/204/final"
+        }
+      ],
+      "cwe": []
+    },
+    {
+      "finding_id": "CBOM-83B39B049561",
+      "finding_name": "Quantum-Vulnerable Public-Key Cryptography",
+      "category": "Post-Quantum Readiness",
+      "attack_name": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)",
+      "threat_scenario": "Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+      "affected_layer": "cloud",
+      "provider": "aws",
+      "location": {
+        "account": "123456789012",
+        "subscription": null,
+        "project": null,
+        "region": "us-east-1",
+        "resource_group": null,
+        "service": "KMS",
+        "resource": "arn:aws:kms:us-east-1:123456789012:key/0000000a-1111-4222-8333-00000000000a",
+        "resource_name": "0000000a-1111-4222-8333-00000000000a",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-56d30722777b83fb7385",
+        "asset_type": "key",
+        "asset_name": "KMS key partner ECDH key agreement",
+        "algorithm": "ECDH-P-384",
+        "key_size": 384,
+        "cryptographic_purpose": "key_exchange"
+      },
+      "severity": "informational",
+      "status": "informational",
+      "description": "ECDH-P-384 relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+      "evidence": {
+        "evidence_id": "EV-CC0082A4B44C",
+        "collector_name": "aws-collector",
+        "source": "kms:DescribeKey",
+        "observed_value": {
+          "algorithm": "ECDH-P-384",
+          "quantum_classification": "quantum_vulnerable"
+        },
+        "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
+        "collection_time": "2026-12-21T09:22:00.393811Z",
+        "confidence": "high",
+        "related_resource": "arn:aws:kms:us-east-1:123456789012:key/0000000a-1111-4222-8333-00000000000a",
+        "collection_status": "collected"
+      },
+      "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+      "recommendation": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+      "references": [
+        {
+          "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+          "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        },
+        {
+          "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/203/final"
+        },
+        {
+          "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/204/final"
+        }
+      ],
+      "cwe": []
+    },
+    {
+      "finding_id": "CBOM-84F0F0ED06E5",
+      "finding_name": "Quantum-Vulnerable Public-Key Cryptography",
+      "category": "Post-Quantum Readiness",
+      "attack_name": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)",
+      "threat_scenario": "Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+      "affected_layer": "cloud",
+      "provider": "aws",
+      "location": {
+        "account": "123456789012",
+        "subscription": null,
+        "project": null,
+        "region": null,
+        "resource_group": null,
+        "service": "CloudFront",
+        "resource": "arn:aws:cloudfront::123456789012:distribution/E3DEFAULT0001",
+        "resource_name": "E3DEFAULT0001",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": "d333333abcdef8.cloudfront.net",
+        "ip_address": null,
+        "port": null,
+        "endpoint": "https://d333333abcdef8.cloudfront.net",
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-dcc788ad307916dda766",
+        "asset_type": "protocol",
+        "asset_name": "CloudFront E3DEFAULT0001 viewer TLS policy",
+        "algorithm": null,
+        "key_size": null,
+        "cryptographic_purpose": "transport_security"
+      },
+      "severity": "informational",
+      "status": "informational",
+      "description": "TLS relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+      "evidence": {
+        "evidence_id": "EV-B02349466737",
+        "collector_name": "aws-collector",
+        "source": "cloudfront:ListDistributions (ViewerCertificate)",
+        "observed_value": {
+          "algorithm": "TLS",
+          "quantum_classification": "quantum_vulnerable"
+        },
+        "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
+        "collection_time": "2026-12-21T09:22:00.743462Z",
+        "confidence": "high",
+        "related_resource": "arn:aws:cloudfront::123456789012:distribution/E3DEFAULT0001",
+        "collection_status": "collected"
+      },
+      "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+      "recommendation": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+      "references": [
+        {
+          "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+          "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        },
+        {
+          "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/203/final"
+        },
+        {
+          "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/204/final"
+        }
+      ],
+      "cwe": []
+    },
+    {
+      "finding_id": "CBOM-AB73175C8022",
+      "finding_name": "Quantum-Vulnerable Public-Key Cryptography",
+      "category": "Post-Quantum Readiness",
+      "attack_name": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)",
+      "threat_scenario": "Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+      "affected_layer": "cloud",
+      "provider": "aws",
+      "location": {
+        "account": "123456789012",
+        "subscription": null,
+        "project": null,
+        "region": null,
+        "resource_group": null,
+        "service": "CloudFront",
+        "resource": "arn:aws:cloudfront::123456789012:distribution/E2PROD000001",
+        "resource_name": "E2PROD000001",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": "d222222abcdef8.cloudfront.net",
+        "ip_address": null,
+        "port": null,
+        "endpoint": "https://d222222abcdef8.cloudfront.net",
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-3bca0f09a314b2532632",
+        "asset_type": "protocol",
+        "asset_name": "CloudFront E2PROD000001 viewer TLS policy",
+        "algorithm": null,
+        "key_size": null,
+        "cryptographic_purpose": "transport_security"
+      },
+      "severity": "informational",
+      "status": "informational",
+      "description": "TLS relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+      "evidence": {
+        "evidence_id": "EV-893DBB6502CF",
+        "collector_name": "aws-collector",
+        "source": "cloudfront:ListDistributions (ViewerCertificate)",
+        "observed_value": {
+          "algorithm": "TLS",
+          "quantum_classification": "quantum_vulnerable"
+        },
+        "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
+        "collection_time": "2026-12-21T09:22:00.743396Z",
+        "confidence": "high",
+        "related_resource": "arn:aws:cloudfront::123456789012:distribution/E2PROD000001",
+        "collection_status": "collected"
+      },
+      "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+      "recommendation": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+      "references": [
+        {
+          "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+          "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        },
+        {
+          "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/203/final"
+        },
+        {
+          "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/204/final"
+        }
+      ],
+      "cwe": []
+    },
+    {
+      "finding_id": "CBOM-D7E190A31E87",
+      "finding_name": "Quantum-Vulnerable Public-Key Cryptography",
+      "category": "Post-Quantum Readiness",
+      "attack_name": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)",
+      "threat_scenario": "Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+      "affected_layer": "cloud",
+      "provider": "aws",
+      "location": {
+        "account": "123456789012",
+        "subscription": null,
+        "project": null,
+        "region": "us-east-1",
+        "resource_group": null,
+        "service": "ELBv2",
+        "resource": "arn:aws:elasticloadbalancing:us-east-1:123456789012:listener/app/web-public/abc123/l-443",
+        "resource_name": "web-public",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": "web-public-1234567890.us-east-1.elb.amazonaws.com",
+        "ip_address": null,
+        "port": 443,
+        "endpoint": "web-public-1234567890.us-east-1.elb.amazonaws.com:443",
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-ebb11e71b5627d78bc91",
+        "asset_type": "protocol",
+        "asset_name": "ELB listener web-public:443",
+        "algorithm": null,
+        "key_size": null,
+        "cryptographic_purpose": "transport_security"
+      },
+      "severity": "informational",
+      "status": "informational",
+      "description": "TLS relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+      "evidence": {
+        "evidence_id": "EV-6DF2E4216225",
+        "collector_name": "aws-collector",
+        "source": "elasticloadbalancing:DescribeListeners + DescribeSSLPolicies",
+        "observed_value": {
+          "algorithm": "TLS",
+          "quantum_classification": "quantum_vulnerable"
+        },
+        "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
+        "collection_time": "2026-12-21T09:22:00.442297Z",
+        "confidence": "high",
+        "related_resource": "arn:aws:elasticloadbalancing:us-east-1:123456789012:listener/app/web-public/abc123/l-443",
+        "collection_status": "collected"
+      },
+      "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+      "recommendation": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+      "references": [
+        {
+          "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+          "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        },
+        {
+          "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/203/final"
+        },
+        {
+          "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/204/final"
+        }
+      ],
+      "cwe": []
+    },
+    {
+      "finding_id": "CBOM-E52EFD03EF26",
+      "finding_name": "Quantum-Vulnerable Public-Key Cryptography",
+      "category": "Post-Quantum Readiness",
+      "attack_name": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)",
+      "threat_scenario": "Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+      "affected_layer": "cloud",
+      "provider": "aws",
+      "location": {
+        "account": "123456789012",
+        "subscription": null,
+        "project": null,
+        "region": null,
+        "resource_group": null,
+        "service": "CloudFront",
+        "resource": "arn:aws:cloudfront::123456789012:distribution/E1LEGACY00001",
+        "resource_name": "E1LEGACY00001",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": "d111111abcdef8.cloudfront.net",
+        "ip_address": null,
+        "port": null,
+        "endpoint": "https://d111111abcdef8.cloudfront.net",
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-c7e8ac853f5898395025",
+        "asset_type": "protocol",
+        "asset_name": "CloudFront E1LEGACY00001 viewer TLS policy",
+        "algorithm": null,
+        "key_size": null,
+        "cryptographic_purpose": "transport_security"
+      },
+      "severity": "informational",
+      "status": "informational",
+      "description": "TLS relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+      "evidence": {
+        "evidence_id": "EV-D8C51D59E878",
+        "collector_name": "aws-collector",
+        "source": "cloudfront:ListDistributions (ViewerCertificate)",
+        "observed_value": {
+          "algorithm": "TLS",
+          "quantum_classification": "quantum_vulnerable"
+        },
+        "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
+        "collection_time": "2026-12-21T09:22:00.743283Z",
+        "confidence": "high",
+        "related_resource": "arn:aws:cloudfront::123456789012:distribution/E1LEGACY00001",
+        "collection_status": "collected"
+      },
+      "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+      "recommendation": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+      "references": [
+        {
+          "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+          "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        },
+        {
+          "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/203/final"
+        },
+        {
+          "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/204/final"
+        }
+      ],
+      "cwe": []
+    },
+    {
+      "finding_id": "CBOM-EC4E07D40AF1",
+      "finding_name": "Quantum-Vulnerable Public-Key Cryptography",
+      "category": "Post-Quantum Readiness",
+      "attack_name": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)",
+      "threat_scenario": "Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+      "affected_layer": "cloud",
+      "provider": "aws",
+      "location": {
+        "account": "123456789012",
+        "subscription": null,
+        "project": null,
+        "region": "us-east-1",
+        "resource_group": null,
+        "service": "ACM",
+        "resource": "arn:aws:acm:us-east-1:123456789012:certificate/aaaaaaaa-0000-4000-8000-000000000002",
+        "resource_name": "api.qsafe-demo.example",
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": "ast-58cdf9a7cc1e0ea0de98",
+        "asset_type": "certificate",
+        "asset_name": "ACM api.qsafe-demo.example",
+        "algorithm": "ECDSA-P-256",
+        "key_size": 256,
+        "cryptographic_purpose": "authentication"
+      },
+      "severity": "informational",
+      "status": "informational",
+      "description": "ECDSA-P-256 relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+      "evidence": {
+        "evidence_id": "EV-15804C269EE3",
+        "collector_name": "aws-collector",
+        "source": "acm:DescribeCertificate",
+        "observed_value": {
+          "algorithm": "ECDSA-P-256",
+          "quantum_classification": "quantum_vulnerable"
+        },
+        "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
+        "collection_time": "2026-12-21T09:22:00.394824Z",
+        "confidence": "high",
+        "related_resource": "arn:aws:acm:us-east-1:123456789012:certificate/aaaaaaaa-0000-4000-8000-000000000002",
+        "collection_status": "collected"
+      },
+      "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+      "recommendation": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+      "references": [
+        {
+          "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+          "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        },
+        {
+          "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/203/final"
+        },
+        {
+          "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/204/final"
+        }
+      ],
+      "cwe": []
+    },
+    {
+      "finding_id": "CBOM-187ED616302B",
+      "finding_name": "Resource Not Fully Assessed",
+      "category": "Assessment Coverage",
+      "attack_name": "Not directly applicable",
+      "threat_scenario": "No specific attack is implied. The finding records a condition that limits assurance or requires attention.",
+      "affected_layer": "cloud",
+      "provider": "aws",
+      "location": {
+        "account": "123456789012",
+        "subscription": null,
+        "project": null,
+        "region": "eu-west-1",
+        "resource_group": null,
+        "service": "KMS",
+        "resource": null,
+        "resource_name": null,
+        "vault": null,
+        "key_ring": null,
+        "database": null,
+        "schema": null,
+        "table": null,
+        "account_parameter": null,
+        "repository": null,
+        "file_path": null,
+        "line_number": null,
+        "function": null,
+        "module": null,
+        "library": null,
+        "host": null,
+        "ip_address": null,
+        "port": null,
+        "endpoint": null,
+        "cluster": null,
+        "namespace": null,
+        "kubernetes_resource": null
+      },
+      "affected_asset": {
+        "asset_id": null,
+        "asset_type": "kms_listing",
+        "asset_name": "arn:aws:kms:eu-west-1:123456789012:key/*",
+        "algorithm": null,
+        "key_size": null,
+        "cryptographic_purpose": null
+      },
+      "severity": "unknown",
+      "status": "not_assessed",
+      "description": "Kms listing 'arn:aws:kms:eu-west-1:123456789012:key/*' could not be inspected: KMS listing failed (permission_denied).",
+      "evidence": {
+        "evidence_id": "EV-34FB6A3E4145",
+        "collector_name": "aws-collector",
+        "source": "collector resource inventory",
+        "observed_value": {
+          "resource_status": "inaccessible",
+          "detail": "KMS listing failed (permission_denied)"
+        },
+        "expected_value": "Resource fully inspected",
+        "collection_time": "2026-12-21T09:22:00.597495Z",
+        "confidence": "high",
+        "related_resource": "arn:aws:kms:eu-west-1:123456789012:key/*",
+        "collection_status": "unavailable"
+      },
+      "security_impact": "Cryptographic posture of the resource is unknown; it must not be treated as secure.",
+      "recommendation": "Grant the documented read-only permissions or provide access to the resource, then re-scan.",
+      "references": [],
+      "cwe": []
+    }
+  ]
+}

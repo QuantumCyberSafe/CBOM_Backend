@@ -71,7 +71,8 @@ def build_outputs(*, scan: dict[str, Any], assets: list[NormalizedAsset], findin
                               min_classification_pct=app_settings.pq_min_classification_coverage_pct)
     cbom = generate_cbom(scan_id=scan["id"], tenant_name=organization, assets=assets, findings=findings,
                          scan_started=scan.get("started_at"), scan_finished=scan.get("finished_at"),
-                         scan_status=scan["status"], providers=[p["provider"] for p in provider_runs])
+                         scan_status=scan["status"], providers=[p["provider"] for p in provider_runs],
+                         data_classification=scan.get("data_classification"))
     v = validate_cbom(cbom)
     cbom_validation = {"valid": v.valid, "validator": v.validator, "errors": v.errors, "spec_version": "1.6"}
     customer_findings = [f.customer_view() for f in findings]
@@ -87,7 +88,8 @@ def build_outputs(*, scan: dict[str, Any], assets: list[NormalizedAsset], findin
         "summary": ("summary.json", "application/json", json.dumps(summary, indent=2, default=str).encode("utf-8")),
         "findings_json": ("cbom-findings.json", "application/json",
                           findings_json(scan, customer_findings, generated_at)),
-        "findings_csv": ("cbom-findings.csv", "text/csv; charset=utf-8", findings_csv(customer_findings)),
+        "findings_csv": ("cbom-findings.csv", "text/csv; charset=utf-8",
+                         findings_csv(customer_findings, data_classification=scan.get("data_classification"))),
         "html": ("cbom-report.html", "text/html; charset=utf-8",
                  render_html(summary=summary, findings=customer_findings, assets=asset_dicts, pq=pq,
                              resources=res_dicts, errors=err_dicts, organization=organization)),

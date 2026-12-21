@@ -278,6 +278,107 @@
       "affected_layer": "cloud",
       "algorithm": "AES-256-GCM",
       "algorithm_family": "AES",
+      "asset_id": "ast-ed3063d80c7eedcda9a9",
+      "asset_name": "Cloud KMS key backups-cmek",
+      "asset_type": "key",
+      "attributes": {},
+      "certificate_metadata": null,
+      "classical_security_bits": 256,
+      "classical_status": "recommended",
+      "collection_time": "<timestamp>",
+      "cryptographic_purpose": "encryption",
+      "curve": null,
+      "encryption_configuration": null,
+      "evidence_source": "cloudkms.cryptoKeys.list (versionTemplate, rotationPeriod)",
+      "evidence_status": "observed",
+      "exposure": "unknown",
+      "hash_algorithm": null,
+      "key_metadata": {
+       "created": null,
+       "expires": null,
+       "file_permissions": null,
+       "file_protection": null,
+       "fingerprint": null,
+       "key_id": "projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/backups-cmek",
+       "key_manager": "customer",
+       "key_state": "enabled",
+       "key_type": "GOOGLE_SYMMETRIC_ENCRYPTION",
+       "key_usage": [
+        "ENCRYPT_DECRYPT"
+       ],
+       "protection_level": "hsm",
+       "storage": "kms"
+      },
+      "key_size": 256,
+      "location": {
+       "account": null,
+       "account_parameter": null,
+       "cluster": null,
+       "database": null,
+       "endpoint": null,
+       "file_path": null,
+       "function": null,
+       "host": null,
+       "ip_address": null,
+       "key_ring": "data-keys",
+       "kubernetes_resource": null,
+       "library": null,
+       "line_number": null,
+       "module": null,
+       "namespace": null,
+       "port": null,
+       "project": "qsafe-demo-prod",
+       "region": "us-east1",
+       "repository": null,
+       "resource": "projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/backups-cmek",
+       "resource_group": null,
+       "resource_name": "backups-cmek",
+       "schema": null,
+       "service": "Cloud KMS",
+       "subscription": null,
+       "table": null,
+       "vault": null
+      },
+      "mode": null,
+      "nist_quantum_level": 5,
+      "observed_values": {
+       "algorithm": "GOOGLE_SYMMETRIC_ENCRYPTION",
+       "primary_state": "ENABLED",
+       "protection_level": "HSM",
+       "purpose": "ENCRYPT_DECRYPT",
+       "rotation_period_days": null
+      },
+      "occurrences": [
+       {
+        "key_ring": "data-keys",
+        "project": "qsafe-demo-prod",
+        "region": "us-east1",
+        "resource": "projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/backups-cmek",
+        "resource_name": "backups-cmek",
+        "service": "Cloud KMS"
+       }
+      ],
+      "protocol": null,
+      "provider": "gcp",
+      "quantum_classification": "classical",
+      "raw_metadata_reference": null,
+      "rotation_policy": {
+       "expiry_time": null,
+       "last_rotated": null,
+       "next_rotation": null,
+       "rotation_interval_days": null,
+       "source": "CryptoKey.rotation_period",
+       "status": "not_configured"
+      },
+      "signature_algorithm": null,
+      "source_collector": "gcp-collector",
+      "validity_end": null,
+      "validity_start": null
+     },
+     {
+      "affected_layer": "cloud",
+      "algorithm": "AES-256-GCM",
+      "algorithm_family": "AES",
       "asset_id": "ast-adf2490d33303d690a74",
       "asset_name": "Cloud KMS key bq-cmek",
       "asset_type": "key",
@@ -571,6 +672,107 @@
        "rotation_interval_days": 90.0,
        "source": "CryptoKey.rotation_period",
        "status": "enabled"
+      },
+      "signature_algorithm": null,
+      "source_collector": "gcp-collector",
+      "validity_end": null,
+      "validity_start": null
+     },
+     {
+      "affected_layer": "cloud",
+      "algorithm": "AES-256-GCM",
+      "algorithm_family": "AES",
+      "asset_id": "ast-dc0a5280cbedb5c8b04d",
+      "asset_name": "Cloud KMS key retired-cmek",
+      "asset_type": "key",
+      "attributes": {},
+      "certificate_metadata": null,
+      "classical_security_bits": 256,
+      "classical_status": "recommended",
+      "collection_time": "<timestamp>",
+      "cryptographic_purpose": "encryption",
+      "curve": null,
+      "encryption_configuration": null,
+      "evidence_source": "cloudkms.cryptoKeys.list (versionTemplate, rotationPeriod)",
+      "evidence_status": "observed",
+      "exposure": "unknown",
+      "hash_algorithm": null,
+      "key_metadata": {
+       "created": null,
+       "expires": null,
+       "file_permissions": null,
+       "file_protection": null,
+       "fingerprint": null,
+       "key_id": "projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/retired-cmek",
+       "key_manager": "customer",
+       "key_state": "disabled",
+       "key_type": "GOOGLE_SYMMETRIC_ENCRYPTION",
+       "key_usage": [
+        "ENCRYPT_DECRYPT"
+       ],
+       "protection_level": "software",
+       "storage": "kms"
+      },
+      "key_size": 256,
+      "location": {
+       "account": null,
+       "account_parameter": null,
+       "cluster": null,
+       "database": null,
+       "endpoint": null,
+       "file_path": null,
+       "function": null,
+       "host": null,
+       "ip_address": null,
+       "key_ring": "data-keys",
+       "kubernetes_resource": null,
+       "library": null,
+       "line_number": null,
+       "module": null,
+       "namespace": null,
+       "port": null,
+       "project": "qsafe-demo-prod",
+       "region": "us-east1",
+       "repository": null,
+       "resource": "projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/retired-cmek",
+       "resource_group": null,
+       "resource_name": "retired-cmek",
+       "schema": null,
+       "service": "Cloud KMS",
+       "subscription": null,
+       "table": null,
+       "vault": null
+      },
+      "mode": null,
+      "nist_quantum_level": 5,
+      "observed_values": {
+       "algorithm": "GOOGLE_SYMMETRIC_ENCRYPTION",
+       "primary_state": "DISABLED",
+       "protection_level": "SOFTWARE",
+       "purpose": "ENCRYPT_DECRYPT",
+       "rotation_period_days": null
+      },
+      "occurrences": [
+       {
+        "key_ring": "data-keys",
+        "project": "qsafe-demo-prod",
+        "region": "us-east1",
+        "resource": "projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/retired-cmek",
+        "resource_name": "retired-cmek",
+        "service": "Cloud KMS"
+       }
+      ],
+      "protocol": null,
+      "provider": "gcp",
+      "quantum_classification": "classical",
+      "raw_metadata_reference": null,
+      "rotation_policy": {
+       "expiry_time": null,
+       "last_rotated": null,
+       "next_rotation": null,
+       "rotation_interval_days": null,
+       "source": "CryptoKey.rotation_period",
+       "status": "not_configured"
       },
       "signature_algorithm": null,
       "source_collector": "gcp-collector",
@@ -985,7 +1187,7 @@
     "page": 1,
     "page_size": 500,
     "pages": 1,
-    "total": 9
+    "total": 11
    },
    "kind": "json"
   },
@@ -6757,7 +6959,7 @@
        "is_ca": null,
        "issuer": "ClusterIssuer/internal-ca",
        "issuer_type": "cert-manager",
-       "not_after": "2026-12-20T00:00:00Z",
+       "not_after": "<timestamp>",
        "not_before": "2026-09-20T00:00:00Z",
        "public_key_algorithm": "RSA",
        "public_key_curve": null,
@@ -6819,7 +7021,7 @@
         "kind": "ClusterIssuer",
         "name": "internal-ca"
        },
-       "notAfter": "2026-12-20T00:00:00Z",
+       "notAfter": "<timestamp>",
        "privateKey": {},
        "secretName": "web-tls"
       },
@@ -6845,7 +7047,7 @@
       },
       "signature_algorithm": null,
       "source_collector": "kubernetes-collector",
-      "validity_end": "2026-12-20T00:00:00",
+      "validity_end": "<timestamp>",
       "validity_start": "2026-09-20T00:00:00"
      },
      {
@@ -8314,6 +8516,107 @@
       "affected_layer": "cloud",
       "algorithm": "AES-256-GCM",
       "algorithm_family": "AES",
+      "asset_id": "ast-ed3063d80c7eedcda9a9",
+      "asset_name": "Cloud KMS key backups-cmek",
+      "asset_type": "key",
+      "attributes": {},
+      "certificate_metadata": null,
+      "classical_security_bits": 256,
+      "classical_status": "recommended",
+      "collection_time": "<timestamp>",
+      "cryptographic_purpose": "encryption",
+      "curve": null,
+      "encryption_configuration": null,
+      "evidence_source": "cloudkms.cryptoKeys.list (versionTemplate, rotationPeriod)",
+      "evidence_status": "observed",
+      "exposure": "unknown",
+      "hash_algorithm": null,
+      "key_metadata": {
+       "created": null,
+       "expires": null,
+       "file_permissions": null,
+       "file_protection": null,
+       "fingerprint": null,
+       "key_id": "projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/backups-cmek",
+       "key_manager": "customer",
+       "key_state": "enabled",
+       "key_type": "GOOGLE_SYMMETRIC_ENCRYPTION",
+       "key_usage": [
+        "ENCRYPT_DECRYPT"
+       ],
+       "protection_level": "hsm",
+       "storage": "kms"
+      },
+      "key_size": 256,
+      "location": {
+       "account": null,
+       "account_parameter": null,
+       "cluster": null,
+       "database": null,
+       "endpoint": null,
+       "file_path": null,
+       "function": null,
+       "host": null,
+       "ip_address": null,
+       "key_ring": "data-keys",
+       "kubernetes_resource": null,
+       "library": null,
+       "line_number": null,
+       "module": null,
+       "namespace": null,
+       "port": null,
+       "project": "qsafe-demo-prod",
+       "region": "us-east1",
+       "repository": null,
+       "resource": "projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/backups-cmek",
+       "resource_group": null,
+       "resource_name": "backups-cmek",
+       "schema": null,
+       "service": "Cloud KMS",
+       "subscription": null,
+       "table": null,
+       "vault": null
+      },
+      "mode": null,
+      "nist_quantum_level": 5,
+      "observed_values": {
+       "algorithm": "GOOGLE_SYMMETRIC_ENCRYPTION",
+       "primary_state": "ENABLED",
+       "protection_level": "HSM",
+       "purpose": "ENCRYPT_DECRYPT",
+       "rotation_period_days": null
+      },
+      "occurrences": [
+       {
+        "key_ring": "data-keys",
+        "project": "qsafe-demo-prod",
+        "region": "us-east1",
+        "resource": "projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/backups-cmek",
+        "resource_name": "backups-cmek",
+        "service": "Cloud KMS"
+       }
+      ],
+      "protocol": null,
+      "provider": "gcp",
+      "quantum_classification": "classical",
+      "raw_metadata_reference": null,
+      "rotation_policy": {
+       "expiry_time": null,
+       "last_rotated": null,
+       "next_rotation": null,
+       "rotation_interval_days": null,
+       "source": "CryptoKey.rotation_period",
+       "status": "not_configured"
+      },
+      "signature_algorithm": null,
+      "source_collector": "gcp-collector",
+      "validity_end": null,
+      "validity_start": null
+     },
+     {
+      "affected_layer": "cloud",
+      "algorithm": "AES-256-GCM",
+      "algorithm_family": "AES",
       "asset_id": "ast-adf2490d33303d690a74",
       "asset_name": "Cloud KMS key bq-cmek",
       "asset_type": "key",
@@ -9021,6 +9324,109 @@
      },
      {
       "affected_layer": "cloud",
+      "algorithm": "HMAC-SHA-1",
+      "algorithm_family": "HMAC",
+      "asset_id": "ast-dc5bbd9577c4ccc5d625",
+      "asset_name": "Cloud KMS key legacy-webhook-hmac-sha1",
+      "asset_type": "key",
+      "attributes": {
+       "algorithm_notes": "HMAC security does not rely on collision resistance."
+      },
+      "certificate_metadata": null,
+      "classical_security_bits": null,
+      "classical_status": "legacy",
+      "collection_time": "<timestamp>",
+      "cryptographic_purpose": "mac",
+      "curve": null,
+      "encryption_configuration": null,
+      "evidence_source": "cloudkms.cryptoKeys.list (versionTemplate, rotationPeriod)",
+      "evidence_status": "observed",
+      "exposure": "unknown",
+      "hash_algorithm": null,
+      "key_metadata": {
+       "created": null,
+       "expires": null,
+       "file_permissions": null,
+       "file_protection": null,
+       "fingerprint": null,
+       "key_id": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/legacy-webhook-hmac-sha1",
+       "key_manager": "customer",
+       "key_state": null,
+       "key_type": "HMAC_SHA1",
+       "key_usage": [
+        "MAC"
+       ],
+       "protection_level": "software",
+       "storage": "kms"
+      },
+      "key_size": null,
+      "location": {
+       "account": null,
+       "account_parameter": null,
+       "cluster": null,
+       "database": null,
+       "endpoint": null,
+       "file_path": null,
+       "function": null,
+       "host": null,
+       "ip_address": null,
+       "key_ring": "app-keys",
+       "kubernetes_resource": null,
+       "library": null,
+       "line_number": null,
+       "module": null,
+       "namespace": null,
+       "port": null,
+       "project": "qsafe-demo-prod",
+       "region": "global",
+       "repository": null,
+       "resource": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/legacy-webhook-hmac-sha1",
+       "resource_group": null,
+       "resource_name": "legacy-webhook-hmac-sha1",
+       "schema": null,
+       "service": "Cloud KMS",
+       "subscription": null,
+       "table": null,
+       "vault": null
+      },
+      "mode": null,
+      "nist_quantum_level": null,
+      "observed_values": {
+       "algorithm": "HMAC_SHA1",
+       "primary_state": null,
+       "protection_level": "SOFTWARE",
+       "purpose": "MAC",
+       "rotation_period_days": null
+      },
+      "occurrences": [
+       {
+        "key_ring": "app-keys",
+        "project": "qsafe-demo-prod",
+        "region": "global",
+        "resource": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/legacy-webhook-hmac-sha1",
+        "resource_name": "legacy-webhook-hmac-sha1",
+        "service": "Cloud KMS"
+       }
+      ],
+      "protocol": null,
+      "provider": "gcp",
+      "quantum_classification": "classical",
+      "raw_metadata_reference": null,
+      "rotation_policy": {
+       "expiry_time": null,
+       "last_rotated": null,
+       "next_rotation": null,
+       "rotation_interval_days": null,
+       "source": "Automatic rotation applies only to symmetric ENCRYPT_DECRYPT keys (Google Cloud documentation)",
+       "status": "not_supported"
+      },
+      "signature_algorithm": null,
+      "source_collector": "gcp-collector",
+      "validity_end": null,
+      "validity_start": null
+     },
+     {
+      "affected_layer": "cloud",
       "algorithm": "AES-256-GCM",
       "algorithm_family": "AES",
       "asset_id": "ast-df0d46d85a40b0c79daf",
@@ -9215,6 +9621,208 @@
        "rotation_interval_days": 90.0,
        "source": "CryptoKey.rotation_period",
        "status": "enabled"
+      },
+      "signature_algorithm": null,
+      "source_collector": "gcp-collector",
+      "validity_end": null,
+      "validity_start": null
+     },
+     {
+      "affected_layer": "cloud",
+      "algorithm": "RSA-2048",
+      "algorithm_family": "RSA",
+      "asset_id": "ast-a3c11c3ed5fca3e3e2cf",
+      "asset_name": "Cloud KMS key partner-envelope-rsa2048",
+      "asset_type": "key",
+      "attributes": {},
+      "certificate_metadata": null,
+      "classical_security_bits": 112,
+      "classical_status": "acceptable",
+      "collection_time": "<timestamp>",
+      "cryptographic_purpose": "encryption",
+      "curve": null,
+      "encryption_configuration": null,
+      "evidence_source": "cloudkms.cryptoKeys.list (versionTemplate, rotationPeriod)",
+      "evidence_status": "observed",
+      "exposure": "unknown",
+      "hash_algorithm": null,
+      "key_metadata": {
+       "created": null,
+       "expires": null,
+       "file_permissions": null,
+       "file_protection": null,
+       "fingerprint": null,
+       "key_id": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/partner-envelope-rsa2048",
+       "key_manager": "customer",
+       "key_state": null,
+       "key_type": "RSA_DECRYPT_OAEP_2048_SHA1",
+       "key_usage": [
+        "ASYMMETRIC_DECRYPT"
+       ],
+       "protection_level": "software",
+       "storage": "kms"
+      },
+      "key_size": 2048,
+      "location": {
+       "account": null,
+       "account_parameter": null,
+       "cluster": null,
+       "database": null,
+       "endpoint": null,
+       "file_path": null,
+       "function": null,
+       "host": null,
+       "ip_address": null,
+       "key_ring": "app-keys",
+       "kubernetes_resource": null,
+       "library": null,
+       "line_number": null,
+       "module": null,
+       "namespace": null,
+       "port": null,
+       "project": "qsafe-demo-prod",
+       "region": "global",
+       "repository": null,
+       "resource": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/partner-envelope-rsa2048",
+       "resource_group": null,
+       "resource_name": "partner-envelope-rsa2048",
+       "schema": null,
+       "service": "Cloud KMS",
+       "subscription": null,
+       "table": null,
+       "vault": null
+      },
+      "mode": null,
+      "nist_quantum_level": 0,
+      "observed_values": {
+       "algorithm": "RSA_DECRYPT_OAEP_2048_SHA1",
+       "primary_state": null,
+       "protection_level": "SOFTWARE",
+       "purpose": "ASYMMETRIC_DECRYPT",
+       "rotation_period_days": null
+      },
+      "occurrences": [
+       {
+        "key_ring": "app-keys",
+        "project": "qsafe-demo-prod",
+        "region": "global",
+        "resource": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/partner-envelope-rsa2048",
+        "resource_name": "partner-envelope-rsa2048",
+        "service": "Cloud KMS"
+       }
+      ],
+      "protocol": null,
+      "provider": "gcp",
+      "quantum_classification": "quantum_vulnerable",
+      "raw_metadata_reference": null,
+      "rotation_policy": {
+       "expiry_time": null,
+       "last_rotated": null,
+       "next_rotation": null,
+       "rotation_interval_days": null,
+       "source": "Automatic rotation applies only to symmetric ENCRYPT_DECRYPT keys (Google Cloud documentation)",
+       "status": "not_supported"
+      },
+      "signature_algorithm": null,
+      "source_collector": "gcp-collector",
+      "validity_end": null,
+      "validity_start": null
+     },
+     {
+      "affected_layer": "cloud",
+      "algorithm": "AES-256-GCM",
+      "algorithm_family": "AES",
+      "asset_id": "ast-dc0a5280cbedb5c8b04d",
+      "asset_name": "Cloud KMS key retired-cmek",
+      "asset_type": "key",
+      "attributes": {},
+      "certificate_metadata": null,
+      "classical_security_bits": 256,
+      "classical_status": "recommended",
+      "collection_time": "<timestamp>",
+      "cryptographic_purpose": "encryption",
+      "curve": null,
+      "encryption_configuration": null,
+      "evidence_source": "cloudkms.cryptoKeys.list (versionTemplate, rotationPeriod)",
+      "evidence_status": "observed",
+      "exposure": "unknown",
+      "hash_algorithm": null,
+      "key_metadata": {
+       "created": null,
+       "expires": null,
+       "file_permissions": null,
+       "file_protection": null,
+       "fingerprint": null,
+       "key_id": "projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/retired-cmek",
+       "key_manager": "customer",
+       "key_state": "disabled",
+       "key_type": "GOOGLE_SYMMETRIC_ENCRYPTION",
+       "key_usage": [
+        "ENCRYPT_DECRYPT"
+       ],
+       "protection_level": "software",
+       "storage": "kms"
+      },
+      "key_size": 256,
+      "location": {
+       "account": null,
+       "account_parameter": null,
+       "cluster": null,
+       "database": null,
+       "endpoint": null,
+       "file_path": null,
+       "function": null,
+       "host": null,
+       "ip_address": null,
+       "key_ring": "data-keys",
+       "kubernetes_resource": null,
+       "library": null,
+       "line_number": null,
+       "module": null,
+       "namespace": null,
+       "port": null,
+       "project": "qsafe-demo-prod",
+       "region": "us-east1",
+       "repository": null,
+       "resource": "projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/retired-cmek",
+       "resource_group": null,
+       "resource_name": "retired-cmek",
+       "schema": null,
+       "service": "Cloud KMS",
+       "subscription": null,
+       "table": null,
+       "vault": null
+      },
+      "mode": null,
+      "nist_quantum_level": 5,
+      "observed_values": {
+       "algorithm": "GOOGLE_SYMMETRIC_ENCRYPTION",
+       "primary_state": "DISABLED",
+       "protection_level": "SOFTWARE",
+       "purpose": "ENCRYPT_DECRYPT",
+       "rotation_period_days": null
+      },
+      "occurrences": [
+       {
+        "key_ring": "data-keys",
+        "project": "qsafe-demo-prod",
+        "region": "us-east1",
+        "resource": "projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/retired-cmek",
+        "resource_name": "retired-cmek",
+        "service": "Cloud KMS"
+       }
+      ],
+      "protocol": null,
+      "provider": "gcp",
+      "quantum_classification": "classical",
+      "raw_metadata_reference": null,
+      "rotation_policy": {
+       "expiry_time": null,
+       "last_rotated": null,
+       "next_rotation": null,
+       "rotation_interval_days": null,
+       "source": "CryptoKey.rotation_period",
+       "status": "not_configured"
       },
       "signature_algorithm": null,
       "source_collector": "gcp-collector",
@@ -17751,7 +18359,7 @@
     "page": 1,
     "page_size": 500,
     "pages": 1,
-    "total": 183
+    "total": 187
    },
    "kind": "json"
   },
@@ -18106,6 +18714,10 @@
   ],
   [
    "key",
+   "Cloud KMS key backups-cmek"
+  ],
+  [
+   "key",
    "Cloud KMS key bq-cmek"
   ],
   [
@@ -18134,11 +18746,23 @@
   ],
   [
    "key",
+   "Cloud KMS key legacy-webhook-hmac-sha1"
+  ],
+  [
+   "key",
    "Cloud KMS key logs-cmek"
   ],
   [
    "key",
    "Cloud KMS key orders-cmek"
+  ],
+  [
+   "key",
+   "Cloud KMS key partner-envelope-rsa2048"
+  ],
+  [
+   "key",
+   "Cloud KMS key retired-cmek"
   ],
   [
    "key",
@@ -18709,7 +19333,7 @@
     "page": 1,
     "page_size": 50,
     "pages": 4,
-    "total": 183
+    "total": 187
    },
    "kind": "json"
   },
@@ -22360,7 +22984,7 @@
        "is_ca": null,
        "issuer": "ClusterIssuer/internal-ca",
        "issuer_type": "cert-manager",
-       "not_after": "2026-12-20T00:00:00Z",
+       "not_after": "<timestamp>",
        "not_before": "2026-09-20T00:00:00Z",
        "public_key_algorithm": "RSA",
        "public_key_curve": null,
@@ -22422,7 +23046,7 @@
         "kind": "ClusterIssuer",
         "name": "internal-ca"
        },
-       "notAfter": "2026-12-20T00:00:00Z",
+       "notAfter": "<timestamp>",
        "privateKey": {},
        "secretName": "web-tls"
       },
@@ -22448,7 +23072,7 @@
       },
       "signature_algorithm": null,
       "source_collector": "kubernetes-collector",
-      "validity_end": "2026-12-20T00:00:00",
+      "validity_end": "<timestamp>",
       "validity_start": "2026-09-20T00:00:00"
      },
      {
@@ -22948,6 +23572,107 @@
         "region": "global",
         "resource": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/envelope-rsa-oaep",
         "resource_name": "envelope-rsa-oaep",
+        "service": "Cloud KMS"
+       }
+      ],
+      "protocol": null,
+      "provider": "gcp",
+      "quantum_classification": "quantum_vulnerable",
+      "raw_metadata_reference": null,
+      "rotation_policy": {
+       "expiry_time": null,
+       "last_rotated": null,
+       "next_rotation": null,
+       "rotation_interval_days": null,
+       "source": "Automatic rotation applies only to symmetric ENCRYPT_DECRYPT keys (Google Cloud documentation)",
+       "status": "not_supported"
+      },
+      "signature_algorithm": null,
+      "source_collector": "gcp-collector",
+      "validity_end": null,
+      "validity_start": null
+     },
+     {
+      "affected_layer": "cloud",
+      "algorithm": "RSA-2048",
+      "algorithm_family": "RSA",
+      "asset_id": "ast-a3c11c3ed5fca3e3e2cf",
+      "asset_name": "Cloud KMS key partner-envelope-rsa2048",
+      "asset_type": "key",
+      "attributes": {},
+      "certificate_metadata": null,
+      "classical_security_bits": 112,
+      "classical_status": "acceptable",
+      "collection_time": "<timestamp>",
+      "cryptographic_purpose": "encryption",
+      "curve": null,
+      "encryption_configuration": null,
+      "evidence_source": "cloudkms.cryptoKeys.list (versionTemplate, rotationPeriod)",
+      "evidence_status": "observed",
+      "exposure": "unknown",
+      "hash_algorithm": null,
+      "key_metadata": {
+       "created": null,
+       "expires": null,
+       "file_permissions": null,
+       "file_protection": null,
+       "fingerprint": null,
+       "key_id": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/partner-envelope-rsa2048",
+       "key_manager": "customer",
+       "key_state": null,
+       "key_type": "RSA_DECRYPT_OAEP_2048_SHA1",
+       "key_usage": [
+        "ASYMMETRIC_DECRYPT"
+       ],
+       "protection_level": "software",
+       "storage": "kms"
+      },
+      "key_size": 2048,
+      "location": {
+       "account": null,
+       "account_parameter": null,
+       "cluster": null,
+       "database": null,
+       "endpoint": null,
+       "file_path": null,
+       "function": null,
+       "host": null,
+       "ip_address": null,
+       "key_ring": "app-keys",
+       "kubernetes_resource": null,
+       "library": null,
+       "line_number": null,
+       "module": null,
+       "namespace": null,
+       "port": null,
+       "project": "qsafe-demo-prod",
+       "region": "global",
+       "repository": null,
+       "resource": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/partner-envelope-rsa2048",
+       "resource_group": null,
+       "resource_name": "partner-envelope-rsa2048",
+       "schema": null,
+       "service": "Cloud KMS",
+       "subscription": null,
+       "table": null,
+       "vault": null
+      },
+      "mode": null,
+      "nist_quantum_level": 0,
+      "observed_values": {
+       "algorithm": "RSA_DECRYPT_OAEP_2048_SHA1",
+       "primary_state": null,
+       "protection_level": "SOFTWARE",
+       "purpose": "ASYMMETRIC_DECRYPT",
+       "rotation_period_days": null
+      },
+      "occurrences": [
+       {
+        "key_ring": "app-keys",
+        "project": "qsafe-demo-prod",
+        "region": "global",
+        "resource": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/partner-envelope-rsa2048",
+        "resource_name": "partner-envelope-rsa2048",
         "service": "Cloud KMS"
        }
       ],
@@ -23857,7 +24582,7 @@
     "page": 1,
     "page_size": 500,
     "pages": 1,
-    "total": 33
+    "total": 34
    },
    "kind": "json"
   },
@@ -27140,7 +27865,7 @@
        "is_ca": null,
        "issuer": "ClusterIssuer/internal-ca",
        "issuer_type": "cert-manager",
-       "not_after": "2026-12-20T00:00:00Z",
+       "not_after": "<timestamp>",
        "not_before": "2026-09-20T00:00:00Z",
        "public_key_algorithm": "RSA",
        "public_key_curve": null,
@@ -27202,7 +27927,7 @@
         "kind": "ClusterIssuer",
         "name": "internal-ca"
        },
-       "notAfter": "2026-12-20T00:00:00Z",
+       "notAfter": "<timestamp>",
        "privateKey": {},
        "secretName": "web-tls"
       },
@@ -27228,7 +27953,7 @@
       },
       "signature_algorithm": null,
       "source_collector": "kubernetes-collector",
-      "validity_end": "2026-12-20T00:00:00",
+      "validity_end": "<timestamp>",
       "validity_start": "2026-09-20T00:00:00"
      },
      {
@@ -27829,6 +28554,107 @@
         "region": "us-east1",
         "resource": "projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/legacy-ec-secp256k1",
         "resource_name": "legacy-ec-secp256k1",
+        "service": "Cloud KMS"
+       }
+      ],
+      "protocol": null,
+      "provider": "gcp",
+      "quantum_classification": "quantum_vulnerable",
+      "raw_metadata_reference": null,
+      "rotation_policy": {
+       "expiry_time": null,
+       "last_rotated": null,
+       "next_rotation": null,
+       "rotation_interval_days": null,
+       "source": "Automatic rotation applies only to symmetric ENCRYPT_DECRYPT keys (Google Cloud documentation)",
+       "status": "not_supported"
+      },
+      "signature_algorithm": null,
+      "source_collector": "gcp-collector",
+      "validity_end": null,
+      "validity_start": null
+     },
+     {
+      "affected_layer": "cloud",
+      "algorithm": "RSA-2048",
+      "algorithm_family": "RSA",
+      "asset_id": "ast-a3c11c3ed5fca3e3e2cf",
+      "asset_name": "Cloud KMS key partner-envelope-rsa2048",
+      "asset_type": "key",
+      "attributes": {},
+      "certificate_metadata": null,
+      "classical_security_bits": 112,
+      "classical_status": "acceptable",
+      "collection_time": "<timestamp>",
+      "cryptographic_purpose": "encryption",
+      "curve": null,
+      "encryption_configuration": null,
+      "evidence_source": "cloudkms.cryptoKeys.list (versionTemplate, rotationPeriod)",
+      "evidence_status": "observed",
+      "exposure": "unknown",
+      "hash_algorithm": null,
+      "key_metadata": {
+       "created": null,
+       "expires": null,
+       "file_permissions": null,
+       "file_protection": null,
+       "fingerprint": null,
+       "key_id": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/partner-envelope-rsa2048",
+       "key_manager": "customer",
+       "key_state": null,
+       "key_type": "RSA_DECRYPT_OAEP_2048_SHA1",
+       "key_usage": [
+        "ASYMMETRIC_DECRYPT"
+       ],
+       "protection_level": "software",
+       "storage": "kms"
+      },
+      "key_size": 2048,
+      "location": {
+       "account": null,
+       "account_parameter": null,
+       "cluster": null,
+       "database": null,
+       "endpoint": null,
+       "file_path": null,
+       "function": null,
+       "host": null,
+       "ip_address": null,
+       "key_ring": "app-keys",
+       "kubernetes_resource": null,
+       "library": null,
+       "line_number": null,
+       "module": null,
+       "namespace": null,
+       "port": null,
+       "project": "qsafe-demo-prod",
+       "region": "global",
+       "repository": null,
+       "resource": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/partner-envelope-rsa2048",
+       "resource_group": null,
+       "resource_name": "partner-envelope-rsa2048",
+       "schema": null,
+       "service": "Cloud KMS",
+       "subscription": null,
+       "table": null,
+       "vault": null
+      },
+      "mode": null,
+      "nist_quantum_level": 0,
+      "observed_values": {
+       "algorithm": "RSA_DECRYPT_OAEP_2048_SHA1",
+       "primary_state": null,
+       "protection_level": "SOFTWARE",
+       "purpose": "ASYMMETRIC_DECRYPT",
+       "rotation_period_days": null
+      },
+      "occurrences": [
+       {
+        "key_ring": "app-keys",
+        "project": "qsafe-demo-prod",
+        "region": "global",
+        "resource": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/partner-envelope-rsa2048",
+        "resource_name": "partner-envelope-rsa2048",
         "service": "Cloud KMS"
        }
       ],
@@ -32289,7 +33115,7 @@
     "page": 1,
     "page_size": 500,
     "pages": 1,
-    "total": 86
+    "total": 87
    },
    "kind": "json"
   },
@@ -34567,7 +35393,7 @@
        "is_ca": null,
        "issuer": "ClusterIssuer/internal-ca",
        "issuer_type": "cert-manager",
-       "not_after": "2026-12-20T00:00:00Z",
+       "not_after": "<timestamp>",
        "not_before": "2026-09-20T00:00:00Z",
        "public_key_algorithm": "RSA",
        "public_key_curve": null,
@@ -34629,7 +35455,7 @@
         "kind": "ClusterIssuer",
         "name": "internal-ca"
        },
-       "notAfter": "2026-12-20T00:00:00Z",
+       "notAfter": "<timestamp>",
        "privateKey": {},
        "secretName": "web-tls"
       },
@@ -34655,7 +35481,7 @@
       },
       "signature_algorithm": null,
       "source_collector": "kubernetes-collector",
-      "validity_end": "2026-12-20T00:00:00",
+      "validity_end": "<timestamp>",
       "validity_start": "2026-09-20T00:00:00"
      },
      {
@@ -35724,6 +36550,36 @@
       "type": "cryptographic-asset"
      },
      {
+      "bom-ref": "crypto/algorithm/680de2ccdb837b87",
+      "cryptoProperties": {
+       "algorithmProperties": {
+        "cryptoFunctions": [
+         "tag"
+        ],
+        "executionEnvironment": "unknown",
+        "implementationPlatform": "unknown",
+        "primitive": "mac"
+       },
+       "assetType": "algorithm"
+      },
+      "name": "HMAC-SHA-1",
+      "properties": [
+       {
+        "name": "qsafe:classical_status",
+        "value": "legacy"
+       },
+       {
+        "name": "qsafe:quantum_classification",
+        "value": "classical"
+       },
+       {
+        "name": "qsafe:algorithm_family",
+        "value": "HMAC"
+       }
+      ],
+      "type": "cryptographic-asset"
+     },
+     {
       "bom-ref": "crypto/algorithm/d1f1390cc48aa323",
       "cryptoProperties": {
        "algorithmProperties": {
@@ -36448,36 +37304,6 @@
        {
         "name": "qsafe:classical_status",
         "value": "deprecated"
-       },
-       {
-        "name": "qsafe:quantum_classification",
-        "value": "classical"
-       },
-       {
-        "name": "qsafe:algorithm_family",
-        "value": "HMAC"
-       }
-      ],
-      "type": "cryptographic-asset"
-     },
-     {
-      "bom-ref": "crypto/algorithm/680de2ccdb837b87",
-      "cryptoProperties": {
-       "algorithmProperties": {
-        "cryptoFunctions": [
-         "tag"
-        ],
-        "executionEnvironment": "unknown",
-        "implementationPlatform": "unknown",
-        "primitive": "mac"
-       },
-       "assetType": "algorithm"
-      },
-      "name": "HMAC-SHA-1",
-      "properties": [
-       {
-        "name": "qsafe:classical_status",
-        "value": "legacy"
        },
        {
         "name": "qsafe:quantum_classification",
@@ -42557,6 +43383,211 @@
       "type": "cryptographic-asset"
      },
      {
+      "bom-ref": "crypto/asset/ast-dc5bbd9577c4ccc5d625",
+      "cryptoProperties": {
+       "assetType": "related-crypto-material",
+       "relatedCryptoMaterialProperties": {
+        "algorithmRef": "crypto/algorithm/680de2ccdb837b87",
+        "id": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/legacy-webhook-hmac-sha1",
+        "securedBy": {
+         "mechanism": "software"
+        },
+        "type": "secret-key"
+       }
+      },
+      "evidence": {
+       "occurrences": [
+        {
+         "additionalContext": "project=qsafe-demo-prod, region=global, service=Cloud KMS, resource=projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/legacy-webhook-hmac-sha1, resource_name=legacy-webhook-hmac-sha1, key_ring=app-keys",
+         "location": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/legacy-webhook-hmac-sha1"
+        }
+       ]
+      },
+      "name": "Cloud KMS key legacy-webhook-hmac-sha1",
+      "properties": [
+       {
+        "name": "qsafe:asset_id",
+        "value": "ast-dc5bbd9577c4ccc5d625"
+       },
+       {
+        "name": "qsafe:asset_type",
+        "value": "key"
+       },
+       {
+        "name": "qsafe:provider",
+        "value": "gcp"
+       },
+       {
+        "name": "qsafe:layer",
+        "value": "cloud"
+       },
+       {
+        "name": "qsafe:purpose",
+        "value": "mac"
+       },
+       {
+        "name": "qsafe:evidence_status",
+        "value": "observed"
+       },
+       {
+        "name": "qsafe:evidence_source",
+        "value": "cloudkms.cryptoKeys.list (versionTemplate, rotationPeriod)"
+       },
+       {
+        "name": "qsafe:collector",
+        "value": "gcp-collector"
+       },
+       {
+        "name": "qsafe:collection_time",
+        "value": "<timestamp>"
+       },
+       {
+        "name": "qsafe:exposure",
+        "value": "unknown"
+       },
+       {
+        "name": "qsafe:classical_status",
+        "value": "legacy"
+       },
+       {
+        "name": "qsafe:quantum_classification",
+        "value": "classical"
+       },
+       {
+        "name": "qsafe:location:project",
+        "value": "qsafe-demo-prod"
+       },
+       {
+        "name": "qsafe:location:region",
+        "value": "global"
+       },
+       {
+        "name": "qsafe:location:service",
+        "value": "Cloud KMS"
+       },
+       {
+        "name": "qsafe:location:resource",
+        "value": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/legacy-webhook-hmac-sha1"
+       },
+       {
+        "name": "qsafe:location:resource_name",
+        "value": "legacy-webhook-hmac-sha1"
+       },
+       {
+        "name": "qsafe:location:key_ring",
+        "value": "app-keys"
+       },
+       {
+        "name": "qsafe:rotation_status",
+        "value": "not_supported"
+       }
+      ],
+      "type": "cryptographic-asset"
+     },
+     {
+      "bom-ref": "crypto/asset/ast-a3c11c3ed5fca3e3e2cf",
+      "cryptoProperties": {
+       "assetType": "related-crypto-material",
+       "relatedCryptoMaterialProperties": {
+        "algorithmRef": "crypto/algorithm/6fcb13530325bc3e",
+        "id": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/partner-envelope-rsa2048",
+        "securedBy": {
+         "mechanism": "software"
+        },
+        "size": 2048,
+        "type": "key"
+       }
+      },
+      "evidence": {
+       "occurrences": [
+        {
+         "additionalContext": "project=qsafe-demo-prod, region=global, service=Cloud KMS, resource=projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/partner-envelope-rsa2048, resource_name=partner-envelope-rsa2048, key_ring=app-keys",
+         "location": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/partner-envelope-rsa2048"
+        }
+       ]
+      },
+      "name": "Cloud KMS key partner-envelope-rsa2048",
+      "properties": [
+       {
+        "name": "qsafe:asset_id",
+        "value": "ast-a3c11c3ed5fca3e3e2cf"
+       },
+       {
+        "name": "qsafe:asset_type",
+        "value": "key"
+       },
+       {
+        "name": "qsafe:provider",
+        "value": "gcp"
+       },
+       {
+        "name": "qsafe:layer",
+        "value": "cloud"
+       },
+       {
+        "name": "qsafe:purpose",
+        "value": "encryption"
+       },
+       {
+        "name": "qsafe:evidence_status",
+        "value": "observed"
+       },
+       {
+        "name": "qsafe:evidence_source",
+        "value": "cloudkms.cryptoKeys.list (versionTemplate, rotationPeriod)"
+       },
+       {
+        "name": "qsafe:collector",
+        "value": "gcp-collector"
+       },
+       {
+        "name": "qsafe:collection_time",
+        "value": "<timestamp>"
+       },
+       {
+        "name": "qsafe:exposure",
+        "value": "unknown"
+       },
+       {
+        "name": "qsafe:classical_status",
+        "value": "acceptable"
+       },
+       {
+        "name": "qsafe:quantum_classification",
+        "value": "quantum_vulnerable"
+       },
+       {
+        "name": "qsafe:location:project",
+        "value": "qsafe-demo-prod"
+       },
+       {
+        "name": "qsafe:location:region",
+        "value": "global"
+       },
+       {
+        "name": "qsafe:location:service",
+        "value": "Cloud KMS"
+       },
+       {
+        "name": "qsafe:location:resource",
+        "value": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/partner-envelope-rsa2048"
+       },
+       {
+        "name": "qsafe:location:resource_name",
+        "value": "partner-envelope-rsa2048"
+       },
+       {
+        "name": "qsafe:location:key_ring",
+        "value": "app-keys"
+       },
+       {
+        "name": "qsafe:rotation_status",
+        "value": "not_supported"
+       }
+      ],
+      "type": "cryptographic-asset"
+     },
+     {
       "bom-ref": "crypto/asset/ast-d06d7316769e9e989814",
       "cryptoProperties": {
        "assetType": "related-crypto-material",
@@ -43171,6 +44202,214 @@
        {
         "name": "qsafe:rotation_status",
         "value": "not_supported"
+       }
+      ],
+      "type": "cryptographic-asset"
+     },
+     {
+      "bom-ref": "crypto/asset/ast-ed3063d80c7eedcda9a9",
+      "cryptoProperties": {
+       "assetType": "related-crypto-material",
+       "relatedCryptoMaterialProperties": {
+        "algorithmRef": "crypto/algorithm/68993370721ed3dd",
+        "id": "projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/backups-cmek",
+        "securedBy": {
+         "mechanism": "hsm"
+        },
+        "size": 256,
+        "state": "active",
+        "type": "secret-key"
+       }
+      },
+      "evidence": {
+       "occurrences": [
+        {
+         "additionalContext": "project=qsafe-demo-prod, region=us-east1, service=Cloud KMS, resource=projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/backups-cmek, resource_name=backups-cmek, key_ring=data-keys",
+         "location": "projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/backups-cmek"
+        }
+       ]
+      },
+      "name": "Cloud KMS key backups-cmek",
+      "properties": [
+       {
+        "name": "qsafe:asset_id",
+        "value": "ast-ed3063d80c7eedcda9a9"
+       },
+       {
+        "name": "qsafe:asset_type",
+        "value": "key"
+       },
+       {
+        "name": "qsafe:provider",
+        "value": "gcp"
+       },
+       {
+        "name": "qsafe:layer",
+        "value": "cloud"
+       },
+       {
+        "name": "qsafe:purpose",
+        "value": "encryption"
+       },
+       {
+        "name": "qsafe:evidence_status",
+        "value": "observed"
+       },
+       {
+        "name": "qsafe:evidence_source",
+        "value": "cloudkms.cryptoKeys.list (versionTemplate, rotationPeriod)"
+       },
+       {
+        "name": "qsafe:collector",
+        "value": "gcp-collector"
+       },
+       {
+        "name": "qsafe:collection_time",
+        "value": "<timestamp>"
+       },
+       {
+        "name": "qsafe:exposure",
+        "value": "unknown"
+       },
+       {
+        "name": "qsafe:classical_status",
+        "value": "recommended"
+       },
+       {
+        "name": "qsafe:quantum_classification",
+        "value": "classical"
+       },
+       {
+        "name": "qsafe:location:project",
+        "value": "qsafe-demo-prod"
+       },
+       {
+        "name": "qsafe:location:region",
+        "value": "us-east1"
+       },
+       {
+        "name": "qsafe:location:service",
+        "value": "Cloud KMS"
+       },
+       {
+        "name": "qsafe:location:resource",
+        "value": "projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/backups-cmek"
+       },
+       {
+        "name": "qsafe:location:resource_name",
+        "value": "backups-cmek"
+       },
+       {
+        "name": "qsafe:location:key_ring",
+        "value": "data-keys"
+       },
+       {
+        "name": "qsafe:rotation_status",
+        "value": "not_configured"
+       }
+      ],
+      "type": "cryptographic-asset"
+     },
+     {
+      "bom-ref": "crypto/asset/ast-dc0a5280cbedb5c8b04d",
+      "cryptoProperties": {
+       "assetType": "related-crypto-material",
+       "relatedCryptoMaterialProperties": {
+        "algorithmRef": "crypto/algorithm/68993370721ed3dd",
+        "id": "projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/retired-cmek",
+        "securedBy": {
+         "mechanism": "software"
+        },
+        "size": 256,
+        "state": "suspended",
+        "type": "secret-key"
+       }
+      },
+      "evidence": {
+       "occurrences": [
+        {
+         "additionalContext": "project=qsafe-demo-prod, region=us-east1, service=Cloud KMS, resource=projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/retired-cmek, resource_name=retired-cmek, key_ring=data-keys",
+         "location": "projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/retired-cmek"
+        }
+       ]
+      },
+      "name": "Cloud KMS key retired-cmek",
+      "properties": [
+       {
+        "name": "qsafe:asset_id",
+        "value": "ast-dc0a5280cbedb5c8b04d"
+       },
+       {
+        "name": "qsafe:asset_type",
+        "value": "key"
+       },
+       {
+        "name": "qsafe:provider",
+        "value": "gcp"
+       },
+       {
+        "name": "qsafe:layer",
+        "value": "cloud"
+       },
+       {
+        "name": "qsafe:purpose",
+        "value": "encryption"
+       },
+       {
+        "name": "qsafe:evidence_status",
+        "value": "observed"
+       },
+       {
+        "name": "qsafe:evidence_source",
+        "value": "cloudkms.cryptoKeys.list (versionTemplate, rotationPeriod)"
+       },
+       {
+        "name": "qsafe:collector",
+        "value": "gcp-collector"
+       },
+       {
+        "name": "qsafe:collection_time",
+        "value": "<timestamp>"
+       },
+       {
+        "name": "qsafe:exposure",
+        "value": "unknown"
+       },
+       {
+        "name": "qsafe:classical_status",
+        "value": "recommended"
+       },
+       {
+        "name": "qsafe:quantum_classification",
+        "value": "classical"
+       },
+       {
+        "name": "qsafe:location:project",
+        "value": "qsafe-demo-prod"
+       },
+       {
+        "name": "qsafe:location:region",
+        "value": "us-east1"
+       },
+       {
+        "name": "qsafe:location:service",
+        "value": "Cloud KMS"
+       },
+       {
+        "name": "qsafe:location:resource",
+        "value": "projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/retired-cmek"
+       },
+       {
+        "name": "qsafe:location:resource_name",
+        "value": "retired-cmek"
+       },
+       {
+        "name": "qsafe:location:key_ring",
+        "value": "data-keys"
+       },
+       {
+        "name": "qsafe:rotation_status",
+        "value": "not_configured"
        }
       ],
       "type": "cryptographic-asset"
@@ -52947,7 +54186,7 @@
        "certificateProperties": {
         "certificateFormat": "X.509",
         "issuerName": "ClusterIssuer/internal-ca",
-        "notValidAfter": "2026-12-20T00:00:00Z",
+        "notValidAfter": "<timestamp>",
         "notValidBefore": "2026-09-20T00:00:00Z",
         "subjectName": "CN=www.qsafe-demo.example",
         "subjectPublicKeyRef": "crypto/algorithm/6fcb13530325bc3e"
@@ -54541,6 +55780,12 @@
      },
      {
       "dependsOn": [
+       "crypto/algorithm/6fcb13530325bc3e"
+      ],
+      "ref": "crypto/asset/ast-a3c11c3ed5fca3e3e2cf"
+     },
+     {
+      "dependsOn": [
        "crypto/algorithm/68993370721ed3dd",
        "crypto/algorithm/ca6930e03824b947"
       ],
@@ -54790,6 +56035,18 @@
      },
      {
       "dependsOn": [
+       "crypto/algorithm/68993370721ed3dd"
+      ],
+      "ref": "crypto/asset/ast-dc0a5280cbedb5c8b04d"
+     },
+     {
+      "dependsOn": [
+       "crypto/algorithm/680de2ccdb837b87"
+      ],
+      "ref": "crypto/asset/ast-dc5bbd9577c4ccc5d625"
+     },
+     {
+      "dependsOn": [
        "crypto/algorithm/09ac88df7f13ce74"
       ],
       "ref": "crypto/asset/ast-dc66fc107eae1397b943"
@@ -54853,6 +56110,12 @@
        "crypto/algorithm/b35ca2105cafba33"
       ],
       "ref": "crypto/asset/ast-ecec3cdaafb80660934d"
+     },
+     {
+      "dependsOn": [
+       "crypto/algorithm/68993370721ed3dd"
+      ],
+      "ref": "crypto/asset/ast-ed3063d80c7eedcda9a9"
      },
      {
       "dependsOn": [
@@ -56561,7 +57824,7 @@
       "cwes": [
        298
       ],
-      "description": "Certificate Expiring Soon: Certificate expires in 9 day(s) (not_after 2026-12-20T00:00:00+00:00).",
+      "description": "Certificate Expiring Soon: Certificate expires in 9 day(s) (not_after <timestamp>).",
       "detail": "Threat scenario (Certificate validation failure / impersonation risk): Clients may reject the service, or be configured to ignore validation errors, which increases the risk of impersonation and man-in-the-middle attacks. Impact: Service interruption or validation failures when the certificate expires.",
       "id": "CBOM-0C63F72EABF2",
       "properties": [
@@ -59981,6 +61244,71 @@
      {
       "affects": [
        {
+        "ref": "crypto/asset/ast-ed3063d80c7eedcda9a9"
+       }
+      ],
+      "bom-ref": "finding/CBOM-9D38F81B2DFA",
+      "cwes": [
+       324
+      ],
+      "description": "Key Rotation Not Enabled: Automatic key rotation is not configured.",
+      "detail": "Threat scenario (Increased exposure following key compromise): If the key is compromised, the lack of rotation extends the period during which data protected by it remains exposed. Impact: A compromised key remains usable for longer, increasing the amount of exposed data.",
+      "id": "CBOM-9D38F81B2DFA",
+      "properties": [
+       {
+        "name": "qsafe:finding_status",
+        "value": "confirmed_weakness"
+       },
+       {
+        "name": "qsafe:category",
+        "value": "Key Management"
+       },
+       {
+        "name": "qsafe:layer",
+        "value": "cloud"
+       },
+       {
+        "name": "qsafe:provider",
+        "value": "gcp"
+       },
+       {
+        "name": "qsafe:confidence",
+        "value": "high"
+       }
+      ],
+      "ratings": [
+       {
+        "method": "other",
+        "severity": "low",
+        "source": {
+         "name": "QuantumCyberSafe CBOM Scanner"
+        }
+       }
+      ],
+      "recommendation": "Enable automatic rotation with a cryptoperiod that matches policy (for example 90-365 days).",
+      "references": [
+       {
+        "id": "NIST SP 800-57 Part 1 Rev. 5 — Recommendation for Key Management",
+        "source": {
+         "name": "NIST SP 800-57 Part 1 Rev. 5 — Recommendation for Key Management",
+         "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
+        }
+       },
+       {
+        "id": "CWE-324",
+        "source": {
+         "name": "CWE-324",
+         "url": "https://cwe.mitre.org/data/definitions/324.html"
+        }
+       }
+      ],
+      "source": {
+       "name": "QuantumCyberSafe CBOM Scanner"
+      }
+     },
+     {
+      "affects": [
+       {
         "ref": "crypto/asset/ast-9288f9c0adf567f39d27"
        }
       ],
@@ -61098,6 +62426,52 @@
         }
        }
       ],
+      "source": {
+       "name": "QuantumCyberSafe CBOM Scanner"
+      }
+     },
+     {
+      "affects": [
+       {
+        "ref": "crypto/asset/ast-dc5bbd9577c4ccc5d625"
+       }
+      ],
+      "bom-ref": "finding/CBOM-F21BFB16CA79",
+      "description": "Legacy HMAC Construction: HMAC-SHA-1 remains secure as a MAC (HMAC does not rely on collision resistance) but is a legacy construction.",
+      "detail": "Threat scenario (Not directly applicable): No specific attack is implied. The finding records a condition that limits assurance or requires attention. Impact: No practical attack on HMAC-SHA1 is known; this is a hygiene item.",
+      "id": "CBOM-F21BFB16CA79",
+      "properties": [
+       {
+        "name": "qsafe:finding_status",
+        "value": "informational"
+       },
+       {
+        "name": "qsafe:category",
+        "value": "Cryptographic Weakness"
+       },
+       {
+        "name": "qsafe:layer",
+        "value": "cloud"
+       },
+       {
+        "name": "qsafe:provider",
+        "value": "gcp"
+       },
+       {
+        "name": "qsafe:confidence",
+        "value": "high"
+       }
+      ],
+      "ratings": [
+       {
+        "method": "other",
+        "severity": "info",
+        "source": {
+         "name": "QuantumCyberSafe CBOM Scanner"
+        }
+       }
+      ],
+      "recommendation": "Plan migration to HMAC-SHA-256 during routine maintenance.",
       "source": {
        "name": "QuantumCyberSafe CBOM Scanner"
       }
@@ -64526,6 +65900,75 @@
      {
       "affects": [
        {
+        "ref": "crypto/asset/ast-a3c11c3ed5fca3e3e2cf"
+       }
+      ],
+      "bom-ref": "finding/CBOM-95380267C534",
+      "description": "Quantum-Vulnerable Public-Key Cryptography: RSA-2048 relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+      "detail": "Threat scenario (Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)): Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit. Impact: Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+      "id": "CBOM-95380267C534",
+      "properties": [
+       {
+        "name": "qsafe:finding_status",
+        "value": "informational"
+       },
+       {
+        "name": "qsafe:category",
+        "value": "Post-Quantum Readiness"
+       },
+       {
+        "name": "qsafe:layer",
+        "value": "cloud"
+       },
+       {
+        "name": "qsafe:provider",
+        "value": "gcp"
+       },
+       {
+        "name": "qsafe:confidence",
+        "value": "high"
+       }
+      ],
+      "ratings": [
+       {
+        "method": "other",
+        "severity": "info",
+        "source": {
+         "name": "QuantumCyberSafe CBOM Scanner"
+        }
+       }
+      ],
+      "recommendation": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+      "references": [
+       {
+        "id": "NIST IR 8547 (Initial Public Draft) — Transition to Post-Quantum Cryptography Standards",
+        "source": {
+         "name": "NIST IR 8547 (Initial Public Draft) — Transition to Post-Quantum Cryptography Standards",
+         "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        }
+       },
+       {
+        "id": "FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+        "source": {
+         "name": "FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+         "url": "https://csrc.nist.gov/pubs/fips/203/final"
+        }
+       },
+       {
+        "id": "FIPS 204 — Module-Lattice-Based Digital Signature Standard",
+        "source": {
+         "name": "FIPS 204 — Module-Lattice-Based Digital Signature Standard",
+         "url": "https://csrc.nist.gov/pubs/fips/204/final"
+        }
+       }
+      ],
+      "source": {
+       "name": "QuantumCyberSafe CBOM Scanner"
+      }
+     },
+     {
+      "affects": [
+       {
         "ref": "crypto/asset/ast-d4e09ca6489eff872ac8"
        }
       ],
@@ -67644,7 +69087,7 @@
  },
  "cbom.download": {
   "body": {
-   "sha256_canonical": "18d92b18f810016bec7548c5ba9aa2630d3375c7a8c0a17604d7dc5684982df2"
+   "sha256_canonical": "7977d85679519557b12706eded94e53bbcd798bfd80b2e204e9b45c44e806577"
   },
   "headers": {
    "cache-control": "no-store",
@@ -67715,11 +69158,15 @@
        "fixture_name": null,
        "include_secret_metadata": true,
        "key_vault_names": [],
+       "log_analytics_workspace_ids": [],
        "max_items_per_vault": 5000,
        "resource_groups": [],
        "subscription_ids": [
         "<uuid>"
-       ]
+       ],
+       "threat_lookback_hours": 24,
+       "threat_max_events": 500,
+       "threat_sources": []
       }
      },
      {
@@ -67746,7 +69193,10 @@
         "eu-west-1"
        ],
        "role_arn": null,
-       "role_session_name": "qsafe-cbom-readonly"
+       "role_session_name": "qsafe-cbom-readonly",
+       "threat_lookback_hours": 24,
+       "threat_max_events": 500,
+       "threat_sources": []
       }
      },
      {
@@ -67767,7 +69217,10 @@
        "project_ids": [
         "qsafe-demo-prod",
         "qsafe-demo-analytics"
-       ]
+       ],
+       "threat_lookback_hours": 24,
+       "threat_max_events": 500,
+       "threat_sources": []
       }
      },
      {
@@ -67784,6 +69237,9 @@
        "fixture_name": null,
        "login_timeout": 20,
        "role": null,
+       "threat_lookback_hours": 24,
+       "threat_max_events": 500,
+       "threat_sources": [],
        "user": null,
        "warehouse": null
       }
@@ -68045,11 +69501,15 @@
        "fixture_name": null,
        "include_secret_metadata": true,
        "key_vault_names": [],
+       "log_analytics_workspace_ids": [],
        "max_items_per_vault": 5000,
        "resource_groups": [],
        "subscription_ids": [
         "<uuid>"
-       ]
+       ],
+       "threat_lookback_hours": 24,
+       "threat_max_events": 500,
+       "threat_sources": []
       }
      },
      {
@@ -68076,7 +69536,10 @@
         "eu-west-1"
        ],
        "role_arn": null,
-       "role_session_name": "qsafe-cbom-readonly"
+       "role_session_name": "qsafe-cbom-readonly",
+       "threat_lookback_hours": 24,
+       "threat_max_events": 500,
+       "threat_sources": []
       }
      },
      {
@@ -68097,7 +69560,10 @@
        "project_ids": [
         "qsafe-demo-prod",
         "qsafe-demo-analytics"
-       ]
+       ],
+       "threat_lookback_hours": 24,
+       "threat_max_events": 500,
+       "threat_sources": []
       }
      },
      {
@@ -68114,6 +69580,9 @@
        "fixture_name": null,
        "login_timeout": 20,
        "role": null,
+       "threat_lookback_hours": 24,
+       "threat_max_events": 500,
+       "threat_sources": [],
        "user": null,
        "warehouse": null
       }
@@ -68343,11 +69812,15 @@
          "fixture_name": null,
          "include_secret_metadata": true,
          "key_vault_names": [],
+         "log_analytics_workspace_ids": [],
          "max_items_per_vault": 5000,
          "resource_groups": [],
          "subscription_ids": [
           "<uuid>"
-         ]
+         ],
+         "threat_lookback_hours": 24,
+         "threat_max_events": 500,
+         "threat_sources": []
         }
        },
        {
@@ -68374,7 +69847,10 @@
           "eu-west-1"
          ],
          "role_arn": null,
-         "role_session_name": "qsafe-cbom-readonly"
+         "role_session_name": "qsafe-cbom-readonly",
+         "threat_lookback_hours": 24,
+         "threat_max_events": 500,
+         "threat_sources": []
         }
        },
        {
@@ -68395,7 +69871,10 @@
          "project_ids": [
           "qsafe-demo-prod",
           "qsafe-demo-analytics"
-         ]
+         ],
+         "threat_lookback_hours": 24,
+         "threat_max_events": 500,
+         "threat_sources": []
         }
        },
        {
@@ -68412,6 +69891,9 @@
          "fixture_name": null,
          "login_timeout": 20,
          "role": null,
+         "threat_lookback_hours": 24,
+         "threat_max_events": 500,
+         "threat_sources": [],
          "user": null,
          "warehouse": null
         }
@@ -68597,11 +70079,15 @@
        "fixture_name": null,
        "include_secret_metadata": true,
        "key_vault_names": [],
+       "log_analytics_workspace_ids": [],
        "max_items_per_vault": 5000,
        "resource_groups": [],
        "subscription_ids": [
         "<uuid>"
-       ]
+       ],
+       "threat_lookback_hours": 24,
+       "threat_max_events": 500,
+       "threat_sources": []
       }
      },
      {
@@ -68628,7 +70114,10 @@
         "eu-west-1"
        ],
        "role_arn": null,
-       "role_session_name": "qsafe-cbom-readonly"
+       "role_session_name": "qsafe-cbom-readonly",
+       "threat_lookback_hours": 24,
+       "threat_max_events": 500,
+       "threat_sources": []
       }
      },
      {
@@ -68649,7 +70138,10 @@
        "project_ids": [
         "qsafe-demo-prod",
         "qsafe-demo-analytics"
-       ]
+       ],
+       "threat_lookback_hours": 24,
+       "threat_max_events": 500,
+       "threat_sources": []
       }
      },
      {
@@ -68666,6 +70158,9 @@
        "fixture_name": null,
        "login_timeout": 20,
        "role": null,
+       "threat_lookback_hours": 24,
+       "threat_max_events": 500,
+       "threat_sources": [],
        "user": null,
        "warehouse": null
       }
@@ -70843,7 +72338,7 @@
       "cwe": [
        "CWE-298"
       ],
-      "description": "Certificate expires in 9 day(s) (not_after 2026-12-20T00:00:00+00:00).",
+      "description": "Certificate expires in 9 day(s) (not_after <timestamp>).",
       "evidence": {
        "collection_status": "collected",
        "collection_time": "<timestamp>",
@@ -70853,7 +72348,7 @@
        "expected_value": "Renewal before expiry (warning window 30 days)",
        "observed_value": {
         "in_use": true,
-        "not_after": "2026-12-20T00:00:00+00:00"
+        "not_after": "<timestamp>"
        },
        "related_resource": "k8s://aks-prod-eastus/web/certificate/web-tls",
        "source": "cert-manager.io/v1 Certificate spec/status; key algorithm from cert-manager documented default"
@@ -74878,6 +76373,84 @@
       "severity": "low",
       "status": "confirmed_weakness",
       "threat_scenario": "A privileged actor (or compromised identity) could permanently delete keys, making data encrypted with them unrecoverable."
+     },
+     {
+      "affected_asset": {
+       "algorithm": "AES-256-GCM",
+       "asset_id": "ast-ed3063d80c7eedcda9a9",
+       "asset_name": "Cloud KMS key backups-cmek",
+       "asset_type": "key",
+       "cryptographic_purpose": "encryption",
+       "key_size": 256
+      },
+      "affected_layer": "cloud",
+      "attack_name": "Increased exposure following key compromise",
+      "category": "Key Management",
+      "cwe": [
+       "CWE-324"
+      ],
+      "description": "Automatic key rotation is not configured.",
+      "evidence": {
+       "collection_status": "collected",
+       "collection_time": "<timestamp>",
+       "collector_name": "gcp-collector",
+       "confidence": "high",
+       "evidence_id": "EV-2A22F12D3229",
+       "expected_value": "Automatic rotation within the organisation's cryptoperiod (e.g. <= 365 days)",
+       "observed_value": {
+        "rotation": "not_configured",
+        "source": "CryptoKey.rotation_period"
+       },
+       "related_resource": "projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/backups-cmek",
+       "source": "cloudkms.cryptoKeys.list (versionTemplate, rotationPeriod)"
+      },
+      "finding_id": "CBOM-9D38F81B2DFA",
+      "finding_name": "Key Rotation Not Enabled",
+      "location": {
+       "account": null,
+       "account_parameter": null,
+       "cluster": null,
+       "database": null,
+       "endpoint": null,
+       "file_path": null,
+       "function": null,
+       "host": null,
+       "ip_address": null,
+       "key_ring": "data-keys",
+       "kubernetes_resource": null,
+       "library": null,
+       "line_number": null,
+       "module": null,
+       "namespace": null,
+       "port": null,
+       "project": "qsafe-demo-prod",
+       "region": "us-east1",
+       "repository": null,
+       "resource": "projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/backups-cmek",
+       "resource_group": null,
+       "resource_name": "backups-cmek",
+       "schema": null,
+       "service": "Cloud KMS",
+       "subscription": null,
+       "table": null,
+       "vault": null
+      },
+      "provider": "gcp",
+      "recommendation": "Enable automatic rotation with a cryptoperiod that matches policy (for example 90-365 days).",
+      "references": [
+       {
+        "title": "NIST SP 800-57 Part 1 Rev. 5 — Recommendation for Key Management",
+        "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
+       },
+       {
+        "title": "CWE-324",
+        "url": "https://cwe.mitre.org/data/definitions/324.html"
+       }
+      ],
+      "security_impact": "A compromised key remains usable for longer, increasing the amount of exposed data.",
+      "severity": "low",
+      "status": "confirmed_weakness",
+      "threat_scenario": "If the key is compromised, the lack of rotation extends the period during which data protected by it remains exposed."
      },
      {
       "affected_asset": {
@@ -79998,6 +81571,86 @@
      },
      {
       "affected_asset": {
+       "algorithm": "RSA-2048",
+       "asset_id": "ast-a3c11c3ed5fca3e3e2cf",
+       "asset_name": "Cloud KMS key partner-envelope-rsa2048",
+       "asset_type": "key",
+       "cryptographic_purpose": "encryption",
+       "key_size": 2048
+      },
+      "affected_layer": "cloud",
+      "attack_name": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)",
+      "category": "Post-Quantum Readiness",
+      "cwe": [],
+      "description": "RSA-2048 relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+      "evidence": {
+       "collection_status": "collected",
+       "collection_time": "<timestamp>",
+       "collector_name": "gcp-collector",
+       "confidence": "high",
+       "evidence_id": "EV-0E715F53F839",
+       "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
+       "observed_value": {
+        "algorithm": "RSA-2048",
+        "quantum_classification": "quantum_vulnerable"
+       },
+       "related_resource": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/partner-envelope-rsa2048",
+       "source": "cloudkms.cryptoKeys.list (versionTemplate, rotationPeriod)"
+      },
+      "finding_id": "CBOM-95380267C534",
+      "finding_name": "Quantum-Vulnerable Public-Key Cryptography",
+      "location": {
+       "account": null,
+       "account_parameter": null,
+       "cluster": null,
+       "database": null,
+       "endpoint": null,
+       "file_path": null,
+       "function": null,
+       "host": null,
+       "ip_address": null,
+       "key_ring": "app-keys",
+       "kubernetes_resource": null,
+       "library": null,
+       "line_number": null,
+       "module": null,
+       "namespace": null,
+       "port": null,
+       "project": "qsafe-demo-prod",
+       "region": "global",
+       "repository": null,
+       "resource": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/partner-envelope-rsa2048",
+       "resource_group": null,
+       "resource_name": "partner-envelope-rsa2048",
+       "schema": null,
+       "service": "Cloud KMS",
+       "subscription": null,
+       "table": null,
+       "vault": null
+      },
+      "provider": "gcp",
+      "recommendation": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+      "references": [
+       {
+        "title": "NIST IR 8547 (Initial Public Draft) — Transition to Post-Quantum Cryptography Standards",
+        "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+       },
+       {
+        "title": "FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+        "url": "https://csrc.nist.gov/pubs/fips/203/final"
+       },
+       {
+        "title": "FIPS 204 — Module-Lattice-Based Digital Signature Standard",
+        "url": "https://csrc.nist.gov/pubs/fips/204/final"
+       }
+      ],
+      "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+      "severity": "informational",
+      "status": "informational",
+      "threat_scenario": "Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit."
+     },
+     {
+      "affected_asset": {
        "algorithm": null,
        "asset_id": "ast-d4e09ca6489eff872ac8",
        "asset_name": "Application Gateway agw-prod TLS policy",
@@ -82938,6 +84591,70 @@
      },
      {
       "affected_asset": {
+       "algorithm": "HMAC-SHA-1",
+       "asset_id": "ast-dc5bbd9577c4ccc5d625",
+       "asset_name": "Cloud KMS key legacy-webhook-hmac-sha1",
+       "asset_type": "key",
+       "cryptographic_purpose": "mac",
+       "key_size": null
+      },
+      "affected_layer": "cloud",
+      "attack_name": "Not directly applicable",
+      "category": "Cryptographic Weakness",
+      "cwe": [],
+      "description": "HMAC-SHA-1 remains secure as a MAC (HMAC does not rely on collision resistance) but is a legacy construction.",
+      "evidence": {
+       "collection_status": "collected",
+       "collection_time": "<timestamp>",
+       "collector_name": "gcp-collector",
+       "confidence": "high",
+       "evidence_id": "EV-D1E3E456DEEB",
+       "expected_value": "HMAC-SHA-256 or stronger",
+       "observed_value": "HMAC-SHA-1",
+       "related_resource": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/legacy-webhook-hmac-sha1",
+       "source": "cloudkms.cryptoKeys.list (versionTemplate, rotationPeriod)"
+      },
+      "finding_id": "CBOM-F21BFB16CA79",
+      "finding_name": "Legacy HMAC Construction",
+      "location": {
+       "account": null,
+       "account_parameter": null,
+       "cluster": null,
+       "database": null,
+       "endpoint": null,
+       "file_path": null,
+       "function": null,
+       "host": null,
+       "ip_address": null,
+       "key_ring": "app-keys",
+       "kubernetes_resource": null,
+       "library": null,
+       "line_number": null,
+       "module": null,
+       "namespace": null,
+       "port": null,
+       "project": "qsafe-demo-prod",
+       "region": "global",
+       "repository": null,
+       "resource": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/legacy-webhook-hmac-sha1",
+       "resource_group": null,
+       "resource_name": "legacy-webhook-hmac-sha1",
+       "schema": null,
+       "service": "Cloud KMS",
+       "subscription": null,
+       "table": null,
+       "vault": null
+      },
+      "provider": "gcp",
+      "recommendation": "Plan migration to HMAC-SHA-256 during routine maintenance.",
+      "references": [],
+      "security_impact": "No practical attack on HMAC-SHA1 is known; this is a hygiene item.",
+      "severity": "informational",
+      "status": "informational",
+      "threat_scenario": "No specific attack is implied. The finding records a condition that limits assurance or requires attention."
+     },
+     {
+      "affected_asset": {
        "algorithm": null,
        "asset_id": "ast-166f02030f3a258dba20",
        "asset_name": "Application Gateway agw-legacy TLS policy",
@@ -84090,7 +85807,7 @@
     "page": 1,
     "page_size": 500,
     "pages": 1,
-    "total": 194
+    "total": 197
    },
    "kind": "json"
   },
@@ -98057,7 +99774,7 @@
       "cwe": [
        "CWE-298"
       ],
-      "description": "Certificate expires in 9 day(s) (not_after 2026-12-20T00:00:00+00:00).",
+      "description": "Certificate expires in 9 day(s) (not_after <timestamp>).",
       "evidence": {
        "collection_status": "collected",
        "collection_time": "<timestamp>",
@@ -98067,7 +99784,7 @@
        "expected_value": "Renewal before expiry (warning window 30 days)",
        "observed_value": {
         "in_use": true,
-        "not_after": "2026-12-20T00:00:00+00:00"
+        "not_after": "<timestamp>"
        },
        "related_resource": "k8s://aks-prod-eastus/web/certificate/web-tls",
        "source": "cert-manager.io/v1 Certificate spec/status; key algorithm from cert-manager documented default"
@@ -100370,74 +102087,6 @@
   "operation": "GET /health",
   "status": 200
  },
- "license.activate.invalid": {
-  "body": {
-   "json": {
-    "error": {
-     "code": "validation_failed",
-     "details": {},
-     "message": "Licence verification is not configured on this server.",
-     "request_id": "<request_id>"
-    }
-   },
-   "kind": "json"
-  },
-  "headers": {
-   "cache-control": "no-store",
-   "content-security-policy": "default-src 'none'; frame-ancestors 'none'",
-   "content-type": "application/json",
-   "referrer-policy": "no-referrer",
-   "x-content-type-options": "nosniff",
-   "x-frame-options": "DENY",
-   "x-request-id": "<present>"
-  },
-  "operation": "POST /api/v1/license/activate",
-  "status": 422
- },
- "license.get": {
-  "body": {
-   "json": {
-    "expires_at": null,
-    "features": [
-     "ai_recommendations",
-     "api_access",
-     "cbom_export",
-     "html_reports",
-     "provider:application",
-     "provider:aws",
-     "provider:azure",
-     "provider:database",
-     "provider:gcp",
-     "provider:host",
-     "provider:kubernetes",
-     "provider:network",
-     "provider:snowflake",
-     "scheduled_scans"
-    ],
-    "license_id": null,
-    "licensee": null,
-    "limits": {
-     "max_scans_per_month": null,
-     "max_targets_per_scan": null,
-     "max_users": null
-    },
-    "plan": "development",
-    "status": "development"
-   },
-   "kind": "json"
-  },
-  "headers": {
-   "cache-control": "no-store",
-   "content-security-policy": "default-src 'none'; frame-ancestors 'none'",
-   "content-type": "application/json",
-   "referrer-policy": "no-referrer",
-   "x-content-type-options": "nosniff",
-   "x-frame-options": "DENY",
-   "x-request-id": "<present>"
-  },
-  "operation": "GET /api/v1/license",
-  "status": 200
- },
  "login.bad_password": {
   "body": {
    "json": {
@@ -100950,6 +102599,36 @@
          "default": "qsafe-cbom-readonly",
          "title": "Role Session Name",
          "type": "string"
+        },
+        "threat_lookback_hours": {
+         "default": 24,
+         "description": "Threat telemetry look-back window in hours (max 90 days)",
+         "maximum": 2160.0,
+         "minimum": 1.0,
+         "title": "Threat Lookback Hours",
+         "type": "integer"
+        },
+        "threat_max_events": {
+         "default": 500,
+         "description": "Maximum events read per telemetry source and scope",
+         "maximum": 10000.0,
+         "minimum": 1.0,
+         "title": "Threat Max Events",
+         "type": "integer"
+        },
+        "threat_sources": {
+         "description": "Opt-in threat telemetry sources (empty = cryptographic discovery only)",
+         "items": {
+          "enum": [
+           "guardduty",
+           "securityhub",
+           "cloudtrail",
+           "kms_audit"
+          ],
+          "type": "string"
+         },
+         "title": "Threat Sources",
+         "type": "array"
         }
        },
        "title": "AwsSettings",
@@ -101101,6 +102780,14 @@
          "title": "Key Vault Names",
          "type": "array"
         },
+        "log_analytics_workspace_ids": {
+         "description": "Log Analytics workspace ids for Entra sign-in/audit and Key Vault logs",
+         "items": {
+          "type": "string"
+         },
+         "title": "Log Analytics Workspace Ids",
+         "type": "array"
+        },
         "max_items_per_vault": {
          "default": 5000,
          "maximum": 100000.0,
@@ -101122,6 +102809,37 @@
           "type": "string"
          },
          "title": "Subscription Ids",
+         "type": "array"
+        },
+        "threat_lookback_hours": {
+         "default": 24,
+         "description": "Threat telemetry look-back window in hours (max 90 days)",
+         "maximum": 2160.0,
+         "minimum": 1.0,
+         "title": "Threat Lookback Hours",
+         "type": "integer"
+        },
+        "threat_max_events": {
+         "default": 500,
+         "description": "Maximum events read per telemetry source and scope",
+         "maximum": 10000.0,
+         "minimum": 1.0,
+         "title": "Threat Max Events",
+         "type": "integer"
+        },
+        "threat_sources": {
+         "description": "Opt-in threat telemetry sources (empty = cryptographic discovery only)",
+         "items": {
+          "enum": [
+           "defender",
+           "activity_log",
+           "entra_signin",
+           "entra_audit",
+           "keyvault_diagnostics"
+          ],
+          "type": "string"
+         },
+         "title": "Threat Sources",
          "type": "array"
         }
        },
@@ -101885,6 +103603,20 @@
       "GcpCredentials": {
        "additionalProperties": false,
        "properties": {
+        "external_account_json": {
+         "anyOf": [
+          {
+           "format": "password",
+           "type": "string",
+           "writeOnly": true
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "description": "Workload Identity Federation credential configuration (type external_account; contains no private key). Omit on GKE to use the metadata server.",
+         "title": "External Account Json"
+        },
         "service_account_json": {
          "anyOf": [
           {
@@ -101990,6 +103722,35 @@
          },
          "minItems": 0,
          "title": "Project Ids",
+         "type": "array"
+        },
+        "threat_lookback_hours": {
+         "default": 24,
+         "description": "Threat telemetry look-back window in hours (max 90 days)",
+         "maximum": 2160.0,
+         "minimum": 1.0,
+         "title": "Threat Lookback Hours",
+         "type": "integer"
+        },
+        "threat_max_events": {
+         "default": 500,
+         "description": "Maximum events read per telemetry source and scope",
+         "maximum": 10000.0,
+         "minimum": 1.0,
+         "title": "Threat Max Events",
+         "type": "integer"
+        },
+        "threat_sources": {
+         "description": "Opt-in threat telemetry sources (empty = cryptographic discovery only)",
+         "items": {
+          "enum": [
+           "scc",
+           "cloud_audit_logs",
+           "kms_audit"
+          ],
+          "type": "string"
+         },
+         "title": "Threat Sources",
          "type": "array"
         }
        },
@@ -102363,22 +104124,6 @@
         }
        },
        "title": "KubernetesSettings",
-       "type": "object"
-      },
-      "LicenseActivateIn": {
-       "additionalProperties": false,
-       "properties": {
-        "license_key": {
-         "maxLength": 10000,
-         "minLength": 20,
-         "title": "License Key",
-         "type": "string"
-        }
-       },
-       "required": [
-        "license_key"
-       ],
-       "title": "LicenseActivateIn",
        "type": "object"
       },
       "LoginIn": {
@@ -102877,6 +104622,44 @@
        "title": "RiskAnalyzeIn",
        "type": "object"
       },
+      "SampleScanIn": {
+       "additionalProperties": false,
+       "description": "Try Sample Scan: provider names only. Settings, fixtures and auth are pinned server-side.",
+       "properties": {
+        "name": {
+         "anyOf": [
+          {
+           "maxLength": 120,
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "title": "Name"
+        },
+        "providers": {
+         "items": {
+          "enum": [
+           "azure",
+           "aws",
+           "gcp",
+           "snowflake"
+          ],
+          "type": "string"
+         },
+         "maxItems": 4,
+         "minItems": 1,
+         "title": "Providers",
+         "type": "array"
+        }
+       },
+       "required": [
+        "providers"
+       ],
+       "title": "SampleScanIn",
+       "type": "object"
+      },
       "ScanCreateIn": {
        "additionalProperties": false,
        "properties": {
@@ -103347,6 +105130,31 @@
           }
          ],
          "title": "Role"
+        },
+        "threat_lookback_hours": {
+         "default": 24,
+         "description": "Threat telemetry look-back window in hours (max 90 days)",
+         "maximum": 2160.0,
+         "minimum": 1.0,
+         "title": "Threat Lookback Hours",
+         "type": "integer"
+        },
+        "threat_max_events": {
+         "default": 500,
+         "description": "Maximum events read per telemetry source and scope",
+         "maximum": 10000.0,
+         "minimum": 1.0,
+         "title": "Threat Max Events",
+         "type": "integer"
+        },
+        "threat_sources": {
+         "description": "Opt-in threat telemetry sources (empty = cryptographic discovery only)",
+         "items": {
+          "const": "login_history",
+          "type": "string"
+         },
+         "title": "Threat Sources",
+         "type": "array"
         },
         "user": {
          "anyOf": [
@@ -104231,6 +106039,34 @@
        ]
       }
      },
+     "/api/v1/cloud-security/capabilities": {
+      "get": {
+       "operationId": "capabilities_api_v1_cloud_security_capabilities_get",
+       "responses": {
+        "200": {
+         "content": {
+          "application/json": {
+           "schema": {
+            "additionalProperties": true,
+            "title": "Response Capabilities Api V1 Cloud Security Capabilities Get",
+            "type": "object"
+           }
+          }
+         },
+         "description": "Successful Response"
+        }
+       },
+       "security": [
+        {
+         "HTTPBearer": []
+        }
+       ],
+       "summary": "Supported threat telemetry sources, authentication methods and read-only permissions",
+       "tags": [
+        "cloud-security"
+       ]
+      }
+     },
      "/api/v1/compliance/controls": {
       "get": {
        "operationId": "compliance_controls_api_v1_compliance_controls_get",
@@ -104690,6 +106526,53 @@
         }
        ],
        "summary": "Create a connector (default: in the UI-managed configuration)",
+       "tags": [
+        "connectors"
+       ]
+      }
+     },
+     "/api/v1/connectors/sample-scan": {
+      "post": {
+       "description": "No credentials and no cloud access. Choose providers (azure, aws, gcp, snowflake); fixture data and settings are pinned server-side. Results are served by the normal scan endpoints, are labelled SYNTHETIC / DEMO DATA and never appear in dashboards, `latest` or `GET /scans` (use `GET /scans?sample=true`).",
+       "operationId": "sample_scan_api_v1_connectors_sample_scan_post",
+       "requestBody": {
+        "content": {
+         "application/json": {
+          "schema": {
+           "$ref": "#/components/schemas/SampleScanIn"
+          }
+         }
+        },
+        "required": true
+       },
+       "responses": {
+        "202": {
+         "content": {
+          "application/json": {
+           "schema": {
+            "$ref": "#/components/schemas/ScanOut"
+           }
+          }
+         },
+         "description": "Successful Response"
+        },
+        "422": {
+         "content": {
+          "application/json": {
+           "schema": {
+            "$ref": "#/components/schemas/HTTPValidationError"
+           }
+          }
+         },
+         "description": "Validation Error"
+        }
+       },
+       "security": [
+        {
+         "HTTPBearer": []
+        }
+       ],
+       "summary": "Try Sample Scan: run the real pipeline over bundled SYNTHETIC / DEMO fixtures",
        "tags": [
         "connectors"
        ]
@@ -105162,84 +107045,6 @@
        "summary": "Submit customer feedback (public; held as pending_review until moderated)",
        "tags": [
         "feedback"
-       ]
-      }
-     },
-     "/api/v1/license": {
-      "get": {
-       "operationId": "license_status_api_v1_license_get",
-       "responses": {
-        "200": {
-         "content": {
-          "application/json": {
-           "schema": {
-            "additionalProperties": true,
-            "title": "Response License Status Api V1 License Get",
-            "type": "object"
-           }
-          }
-         },
-         "description": "Successful Response"
-        }
-       },
-       "security": [
-        {
-         "HTTPBearer": []
-        }
-       ],
-       "summary": "Current licence entitlement",
-       "tags": [
-        "auth",
-        "license"
-       ]
-      }
-     },
-     "/api/v1/license/activate": {
-      "post": {
-       "operationId": "license_activate_api_v1_license_activate_post",
-       "requestBody": {
-        "content": {
-         "application/json": {
-          "schema": {
-           "$ref": "#/components/schemas/LicenseActivateIn"
-          }
-         }
-        },
-        "required": true
-       },
-       "responses": {
-        "200": {
-         "content": {
-          "application/json": {
-           "schema": {
-            "additionalProperties": true,
-            "title": "Response License Activate Api V1 License Activate Post",
-            "type": "object"
-           }
-          }
-         },
-         "description": "Successful Response"
-        },
-        "422": {
-         "content": {
-          "application/json": {
-           "schema": {
-            "$ref": "#/components/schemas/HTTPValidationError"
-           }
-          }
-         },
-         "description": "Validation Error"
-        }
-       },
-       "security": [
-        {
-         "HTTPBearer": []
-        }
-       ],
-       "summary": "Activate a licence key",
-       "tags": [
-        "auth",
-        "license"
        ]
       }
      },
@@ -105922,6 +107727,18 @@
           "minimum": 1,
           "title": "Page Size",
           "type": "integer"
+         }
+        },
+        {
+         "description": "true = only SYNTHETIC / DEMO sample scans; default lists customer scans only",
+         "in": "query",
+         "name": "sample",
+         "required": false,
+         "schema": {
+          "default": false,
+          "description": "true = only SYNTHETIC / DEMO sample scans; default lists customer scans only",
+          "title": "Sample",
+          "type": "boolean"
          }
         }
        ],
@@ -107311,6 +109128,82 @@
        ]
       }
      },
+     "/api/v1/scans/{scan_id}/reports/security/{report_type}": {
+      "get": {
+       "operationId": "security_report_api_v1_scans__scan_id__reports_security__report_type__get",
+       "parameters": [
+        {
+         "in": "path",
+         "name": "scan_id",
+         "required": true,
+         "schema": {
+          "title": "Scan Id",
+          "type": "string"
+         }
+        },
+        {
+         "in": "path",
+         "name": "report_type",
+         "required": true,
+         "schema": {
+          "enum": [
+           "crypto_inventory",
+           "crypto_inventory_csv",
+           "pqc_readiness",
+           "cloud_vulnerability",
+           "threat_detection",
+           "enterprise_json",
+           "enterprise_html"
+          ],
+          "title": "Report Type",
+          "type": "string"
+         }
+        },
+        {
+         "in": "query",
+         "name": "download",
+         "required": false,
+         "schema": {
+          "default": false,
+          "title": "Download",
+          "type": "boolean"
+         }
+        }
+       ],
+       "responses": {
+        "200": {
+         "content": {
+          "application/json": {
+           "schema": {}
+          },
+          "text/csv": {},
+          "text/html": {}
+         },
+         "description": "Successful Response"
+        },
+        "422": {
+         "content": {
+          "application/json": {
+           "schema": {
+            "$ref": "#/components/schemas/HTTPValidationError"
+           }
+          }
+         },
+         "description": "Validation Error"
+        }
+       },
+       "security": [
+        {
+         "HTTPBearer": []
+        }
+       ],
+       "summary": "Enterprise security reports: crypto inventory, PQC readiness, cloud vulnerability, threat detection and the combined enterprise report",
+       "tags": [
+        "cloud-security",
+        "reports"
+       ]
+      }
+     },
      "/api/v1/scans/{scan_id}/reports/summary": {
       "get": {
        "operationId": "report_summary_api_v1_scans__scan_id__reports_summary_get",
@@ -107366,6 +109259,190 @@
        ]
       }
      },
+     "/api/v1/scans/{scan_id}/risk-dimensions": {
+      "get": {
+       "operationId": "risk_dimensions_api_v1_scans__scan_id__risk_dimensions_get",
+       "parameters": [
+        {
+         "in": "path",
+         "name": "scan_id",
+         "required": true,
+         "schema": {
+          "title": "Scan Id",
+          "type": "string"
+         }
+        }
+       ],
+       "responses": {
+        "200": {
+         "content": {
+          "application/json": {
+           "schema": {
+            "additionalProperties": true,
+            "title": "Response Risk Dimensions Api V1 Scans  Scan Id  Risk Dimensions Get",
+            "type": "object"
+           }
+          }
+         },
+         "description": "Successful Response"
+        },
+        "422": {
+         "content": {
+          "application/json": {
+           "schema": {
+            "$ref": "#/components/schemas/HTTPValidationError"
+           }
+          }
+         },
+         "description": "Validation Error"
+        }
+       },
+       "security": [
+        {
+         "HTTPBearer": []
+        }
+       ],
+       "summary": "Separate risk scores: cryptographic weakness, quantum vulnerability, attack indicators, cloud configuration and certificate lifecycle",
+       "tags": [
+        "cloud-security"
+       ]
+      }
+     },
+     "/api/v1/scans/{scan_id}/security-events": {
+      "get": {
+       "operationId": "list_events_api_v1_scans__scan_id__security_events_get",
+       "parameters": [
+        {
+         "in": "path",
+         "name": "scan_id",
+         "required": true,
+         "schema": {
+          "title": "Scan Id",
+          "type": "string"
+         }
+        },
+        {
+         "in": "query",
+         "name": "source",
+         "required": false,
+         "schema": {
+          "anyOf": [
+           {
+            "maxLength": 40,
+            "pattern": "^[a-z_.]+$",
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "title": "Source"
+         }
+        },
+        {
+         "in": "query",
+         "name": "kind",
+         "required": false,
+         "schema": {
+          "anyOf": [
+           {
+            "enum": [
+             "alert",
+             "finding",
+             "audit",
+             "signin",
+             "posture"
+            ],
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "title": "Kind"
+         }
+        },
+        {
+         "in": "query",
+         "name": "outcome",
+         "required": false,
+         "schema": {
+          "anyOf": [
+           {
+            "enum": [
+             "success",
+             "failure",
+             "unknown"
+            ],
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "title": "Outcome"
+         }
+        },
+        {
+         "in": "query",
+         "name": "page",
+         "required": false,
+         "schema": {
+          "default": 1,
+          "maximum": 100000,
+          "minimum": 1,
+          "title": "Page",
+          "type": "integer"
+         }
+        },
+        {
+         "in": "query",
+         "name": "page_size",
+         "required": false,
+         "schema": {
+          "default": 50,
+          "maximum": 500,
+          "minimum": 1,
+          "title": "Page Size",
+          "type": "integer"
+         }
+        }
+       ],
+       "responses": {
+        "200": {
+         "content": {
+          "application/json": {
+           "schema": {
+            "additionalProperties": true,
+            "title": "Response List Events Api V1 Scans  Scan Id  Security Events Get",
+            "type": "object"
+           }
+          }
+         },
+         "description": "Successful Response"
+        },
+        "422": {
+         "content": {
+          "application/json": {
+           "schema": {
+            "$ref": "#/components/schemas/HTTPValidationError"
+           }
+          }
+         },
+         "description": "Validation Error"
+        }
+       },
+       "security": [
+        {
+         "HTTPBearer": []
+        }
+       ],
+       "summary": "Normalised security events collected by a scan",
+       "tags": [
+        "cloud-security"
+       ]
+      }
+     },
      "/api/v1/scans/{scan_id}/status": {
       "get": {
        "operationId": "scan_status_api_v1_scans__scan_id__status_get",
@@ -107413,6 +109490,203 @@
        ]
       }
      },
+     "/api/v1/scans/{scan_id}/threat-detections": {
+      "get": {
+       "operationId": "list_detections_api_v1_scans__scan_id__threat_detections_get",
+       "parameters": [
+        {
+         "in": "path",
+         "name": "scan_id",
+         "required": true,
+         "schema": {
+          "title": "Scan Id",
+          "type": "string"
+         }
+        },
+        {
+         "in": "query",
+         "name": "classification",
+         "required": false,
+         "schema": {
+          "anyOf": [
+           {
+            "enum": [
+             "confirmed_alert",
+             "suspicious_indicator",
+             "configuration_weakness",
+             "telemetry_gap"
+            ],
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "title": "Classification"
+         }
+        },
+        {
+         "in": "query",
+         "name": "severity",
+         "required": false,
+         "schema": {
+          "anyOf": [
+           {
+            "enum": [
+             "critical",
+             "high",
+             "medium",
+             "low",
+             "informational",
+             "unknown"
+            ],
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "title": "Severity"
+         }
+        },
+        {
+         "in": "query",
+         "name": "provider",
+         "required": false,
+         "schema": {
+          "anyOf": [
+           {
+            "maxLength": 20,
+            "pattern": "^[a-z]+$",
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "title": "Provider"
+         }
+        },
+        {
+         "in": "query",
+         "name": "page",
+         "required": false,
+         "schema": {
+          "default": 1,
+          "maximum": 100000,
+          "minimum": 1,
+          "title": "Page",
+          "type": "integer"
+         }
+        },
+        {
+         "in": "query",
+         "name": "page_size",
+         "required": false,
+         "schema": {
+          "default": 50,
+          "maximum": 500,
+          "minimum": 1,
+          "title": "Page Size",
+          "type": "integer"
+         }
+        }
+       ],
+       "responses": {
+        "200": {
+         "content": {
+          "application/json": {
+           "schema": {
+            "additionalProperties": true,
+            "title": "Response List Detections Api V1 Scans  Scan Id  Threat Detections Get",
+            "type": "object"
+           }
+          }
+         },
+         "description": "Successful Response"
+        },
+        "422": {
+         "content": {
+          "application/json": {
+           "schema": {
+            "$ref": "#/components/schemas/HTTPValidationError"
+           }
+          }
+         },
+         "description": "Validation Error"
+        }
+       },
+       "security": [
+        {
+         "HTTPBearer": []
+        }
+       ],
+       "summary": "Explainable threat detections of a scan",
+       "tags": [
+        "cloud-security"
+       ]
+      }
+     },
+     "/api/v1/scans/{scan_id}/threat-detections/{detection_id}": {
+      "get": {
+       "operationId": "get_detection_api_v1_scans__scan_id__threat_detections__detection_id__get",
+       "parameters": [
+        {
+         "in": "path",
+         "name": "scan_id",
+         "required": true,
+         "schema": {
+          "title": "Scan Id",
+          "type": "string"
+         }
+        },
+        {
+         "in": "path",
+         "name": "detection_id",
+         "required": true,
+         "schema": {
+          "maxLength": 20,
+          "pattern": "^[A-Za-z0-9-]+$",
+          "title": "Detection Id",
+          "type": "string"
+         }
+        }
+       ],
+       "responses": {
+        "200": {
+         "content": {
+          "application/json": {
+           "schema": {
+            "additionalProperties": true,
+            "title": "Response Get Detection Api V1 Scans  Scan Id  Threat Detections  Detection Id  Get",
+            "type": "object"
+           }
+          }
+         },
+         "description": "Successful Response"
+        },
+        "422": {
+         "content": {
+          "application/json": {
+           "schema": {
+            "$ref": "#/components/schemas/HTTPValidationError"
+           }
+          }
+         },
+         "description": "Validation Error"
+        }
+       },
+       "security": [
+        {
+         "HTTPBearer": []
+        }
+       ],
+       "summary": "One threat detection with evidence",
+       "tags": [
+        "cloud-security"
+       ]
+      }
+     },
      "/api/v1/system/status": {
       "get": {
        "operationId": "system_status_api_v1_system_status_get",
@@ -107435,7 +109709,7 @@
          "HTTPBearer": []
         }
        ],
-       "summary": "Application, scan and licence status for the UI shell",
+       "summary": "Application and scan status for the UI shell",
        "tags": [
         "dashboard"
        ]
@@ -107941,14 +110215,14 @@
   "body": {
    "json": {
     "assets": {
-     "assessed_assets": 139,
-     "assessment_coverage_pct": 89.1,
+     "assessed_assets": 143,
+     "assessment_coverage_pct": 89.4,
      "confirmed_post_quantum": 7,
-     "in_scope_assets": 156,
-     "known_classical": 44,
-     "known_quantum_vulnerable": 86,
+     "in_scope_assets": 160,
+     "known_classical": 47,
+     "known_quantum_vulnerable": 87,
      "not_assessed_assets": 17,
-     "total_discovered_assets": 183,
+     "total_discovered_assets": 187,
      "unknown_classification": 2
     },
     "by_layer": {
@@ -107970,19 +110244,19 @@
       "status": "assessed"
      },
      "cloud": {
-      "classification_coverage_pct": 96.4,
-      "classified_assets": 53,
+      "classification_coverage_pct": 96.6,
+      "classified_assets": 57,
       "counts": {
-       "classical": 13,
+       "classical": 16,
        "not_assessed": 2,
        "post_quantum": 5,
-       "quantum_vulnerable": 35,
+       "quantum_vulnerable": 36,
        "unknown": 0
       },
-      "in_scope_assets": 55,
+      "in_scope_assets": 59,
       "label": "Assessed",
-      "pq_migration_readiness_pct": 12.5,
-      "quantum_resistant_share_pct": 34.0,
+      "pq_migration_readiness_pct": 12.2,
+      "quantum_resistant_share_pct": 36.8,
       "reasons": [],
       "status": "assessed"
      },
@@ -108147,18 +110421,18 @@
      },
      "gcp": {
       "classification_coverage_pct": 100.0,
-      "classified_assets": 12,
+      "classified_assets": 16,
       "counts": {
-       "classical": 4,
+       "classical": 7,
        "not_assessed": 0,
        "post_quantum": 4,
-       "quantum_vulnerable": 4,
+       "quantum_vulnerable": 5,
        "unknown": 0
       },
-      "in_scope_assets": 12,
+      "in_scope_assets": 16,
       "label": "Assessed",
-      "pq_migration_readiness_pct": 50.0,
-      "quantum_resistant_share_pct": 66.7,
+      "pq_migration_readiness_pct": 44.4,
+      "quantum_resistant_share_pct": 68.8,
       "reasons": [],
       "status": "assessed"
      },
@@ -108237,30 +110511,30 @@
     },
     "discovery_coverage": {
      "coverage_pct": 97.7,
-     "fully_inspected_pct": 92.2,
+     "fully_inspected_pct": 92.4,
      "inaccessible": 3,
-     "inspected": 118,
+     "inspected": 122,
      "partial": 7,
-     "resources_discovered": 132,
+     "resources_discovered": 136,
      "skipped": 4,
      "unsupported": 0
     },
     "formula_version": "pq-readiness/1.0",
     "out_of_scope_assets": 27,
     "overall": {
-     "classification_coverage_pct": 87.8,
-     "classified_assets": 137,
+     "classification_coverage_pct": 88.1,
+     "classified_assets": 141,
      "counts": {
-      "classical": 44,
+      "classical": 47,
       "not_assessed": 17,
       "post_quantum": 7,
-      "quantum_vulnerable": 86,
+      "quantum_vulnerable": 87,
       "unknown": 2
      },
-     "in_scope_assets": 156,
+     "in_scope_assets": 160,
      "label": "Assessed",
-     "pq_migration_readiness_pct": 7.5,
-     "quantum_resistant_share_pct": 37.2,
+     "pq_migration_readiness_pct": 7.4,
+     "quantum_resistant_share_pct": 38.3,
      "reasons": [],
      "status": "assessed"
     },
@@ -108299,7 +110573,7 @@
      },
      {
       "algorithm": "RSA-2048",
-      "count": 14
+      "count": 15
      },
      {
       "algorithm": "ECDSA-P-256",
@@ -108377,9 +110651,9 @@
   "body": {
    "json": {
     "generated": {
-     "fallback": 194,
+     "fallback": 197,
      "groq": 0,
-     "total": 194
+     "total": 197
     },
     "scan_id": "<uuid>"
    },
@@ -108934,7 +111208,7 @@
      },
      {
       "content": {
-       "explanation": "Certificate expires in 9 day(s) (not_after 2026-12-20T00:00:00+00:00).",
+       "explanation": "Certificate expires in 9 day(s) (not_after <timestamp>).",
        "finding_id": "CBOM-0C63F72EABF2",
        "limitations": [
         "Generated from the scanner's deterministic rule guidance (AI not used for this item)."
@@ -112493,6 +114767,46 @@
      },
      {
       "content": {
+       "explanation": "RSA-2048 relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+       "finding_id": "CBOM-95380267C534",
+       "limitations": [
+        "Generated from the scanner's deterministic rule guidance (AI not used for this item)."
+       ],
+       "recommendations": [
+        {
+         "action": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+         "priority": "low",
+         "technical_guidance": "",
+         "validation_steps": [
+          "Re-run the scan after the change and confirm this finding no longer appears."
+         ]
+        }
+       ],
+       "references": [
+        {
+         "title": "NIST IR 8547 (Initial Public Draft) — Transition to Post-Quantum Cryptography Standards",
+         "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        },
+        {
+         "title": "FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+         "url": "https://csrc.nist.gov/pubs/fips/203/final"
+        },
+        {
+         "title": "FIPS 204 — Module-Lattice-Based Digital Signature Standard",
+         "url": "https://csrc.nist.gov/pubs/fips/204/final"
+        }
+       ],
+       "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+       "threat_analysis": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer): Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit."
+      },
+      "finding_id": "CBOM-95380267C534",
+      "generated_at": "<timestamp>",
+      "model": null,
+      "source": "deterministic_fallback",
+      "status": "fallback"
+     },
+     {
+      "content": {
        "explanation": "Weak or deprecated SSH algorithms are enabled: HMAC-MD5.",
        "finding_id": "CBOM-95EB2C111044",
        "limitations": [
@@ -112621,6 +114935,42 @@
        "threat_analysis": "Malicious or accidental key destruction: A privileged actor (or compromised identity) could permanently delete keys, making data encrypted with them unrecoverable."
       },
       "finding_id": "CBOM-9BDB932E2F88",
+      "generated_at": "<timestamp>",
+      "model": null,
+      "source": "deterministic_fallback",
+      "status": "fallback"
+     },
+     {
+      "content": {
+       "explanation": "Automatic key rotation is not configured.",
+       "finding_id": "CBOM-9D38F81B2DFA",
+       "limitations": [
+        "Generated from the scanner's deterministic rule guidance (AI not used for this item)."
+       ],
+       "recommendations": [
+        {
+         "action": "Enable automatic rotation with a cryptoperiod that matches policy (for example 90-365 days).",
+         "priority": "low",
+         "technical_guidance": "",
+         "validation_steps": [
+          "Re-run the scan after the change and confirm this finding no longer appears."
+         ]
+        }
+       ],
+       "references": [
+        {
+         "title": "NIST SP 800-57 Part 1 Rev. 5 — Recommendation for Key Management",
+         "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
+        },
+        {
+         "title": "CWE-324",
+         "url": "https://cwe.mitre.org/data/definitions/324.html"
+        }
+       ],
+       "security_impact": "A compromised key remains usable for longer, increasing the amount of exposed data.",
+       "threat_analysis": "Increased exposure following key compromise: If the key is compromised, the lack of rotation extends the period during which data protected by it remains exposed."
+      },
+      "finding_id": "CBOM-9D38F81B2DFA",
       "generated_at": "<timestamp>",
       "model": null,
       "source": "deterministic_fallback",
@@ -115195,6 +117545,33 @@
      },
      {
       "content": {
+       "explanation": "HMAC-SHA-1 remains secure as a MAC (HMAC does not rely on collision resistance) but is a legacy construction.",
+       "finding_id": "CBOM-F21BFB16CA79",
+       "limitations": [
+        "Generated from the scanner's deterministic rule guidance (AI not used for this item)."
+       ],
+       "recommendations": [
+        {
+         "action": "Plan migration to HMAC-SHA-256 during routine maintenance.",
+         "priority": "low",
+         "technical_guidance": "",
+         "validation_steps": [
+          "Re-run the scan after the change and confirm this finding no longer appears."
+         ]
+        }
+       ],
+       "references": [],
+       "security_impact": "No practical attack on HMAC-SHA1 is known; this is a hygiene item.",
+       "threat_analysis": "Not directly applicable: No specific attack is implied. The finding records a condition that limits assurance or requires attention."
+      },
+      "finding_id": "CBOM-F21BFB16CA79",
+      "generated_at": "<timestamp>",
+      "model": null,
+      "source": "deterministic_fallback",
+      "status": "fallback"
+     },
+     {
+      "content": {
        "explanation": "Certificate is signed with SHA1withRSA, which relies on a hash with practical collision attacks.",
        "finding_id": "CBOM-F2C6E2A7A26D",
        "limitations": [
@@ -115657,7 +118034,7 @@
     "page": 1,
     "page_size": 500,
     "pages": 1,
-    "total": 194
+    "total": 197
    },
    "kind": "json"
   },
@@ -116307,8 +118684,8 @@
      "{\"algorithm\":\"RSA-2048\",\"asset_id\":\"ast-f510ea80d8f53ac369af\",\"asset_name\":\"cert-manager web/web-tls\",\"asset_type\":\"certificate\",\"cryptographic_purpose\":\"authentication\",\"key_size\":2048}",
      "medium",
      "potential_risk",
-     "Certificate expires in 9 day(s) (not_after 2026-12-20T00:00:00+00:00).",
-     "{\"collection_status\":\"collected\",\"collection_time\":\"<timestamp>\",\"collector_name\":\"kubernetes-collector\",\"confidence\":\"medium\",\"evidence_id\":\"EV-04190742CDB3\",\"expected_value\":\"Renewal before expiry (warning window 30 days)\",\"observed_value\":{\"in_use\":true,\"not_after\":\"2026-12-20T00:00:00+00:00\"},\"related_resource\":\"k8s://aks-prod-eastus/web/certificate/web-tls\",\"source\":\"cert-manager.io/v1 Certificate spec/status; key algorithm from cert-manager documented default\"}",
+     "Certificate expires in 9 day(s) (not_after <timestamp>).",
+     "{\"collection_status\":\"collected\",\"collection_time\":\"<timestamp>\",\"collector_name\":\"kubernetes-collector\",\"confidence\":\"medium\",\"evidence_id\":\"EV-04190742CDB3\",\"expected_value\":\"Renewal before expiry (warning window 30 days)\",\"observed_value\":{\"in_use\":true,\"not_after\":\"<timestamp>\"},\"related_resource\":\"k8s://aks-prod-eastus/web/certificate/web-tls\",\"source\":\"cert-manager.io/v1 Certificate spec/status; key algorithm from cert-manager documented default\"}",
      "Service interruption or validation failures when the certificate expires.",
      "Renew the certificate before expiry; automate renewal where possible.",
      "[{\"title\":\"RFC 5280 \\u2014 Internet X.509 PKI Certificate and CRL Profile\",\"url\":\"https://www.rfc-editor.org/rfc/rfc5280\"}]"
@@ -117215,6 +119592,23 @@
      "[]"
     ],
     [
+     "CBOM-9D38F81B2DFA",
+     "Key Rotation Not Enabled",
+     "Key Management",
+     "Increased exposure following key compromise",
+     "If the key is compromised, the lack of rotation extends the period during which data protected by it remains exposed.",
+     "cloud",
+     "{\"key_ring\":\"data-keys\",\"project\":\"qsafe-demo-prod\",\"region\":\"us-east1\",\"resource\":\"projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/backups-cmek\",\"resource_name\":\"backups-cmek\",\"service\":\"Cloud KMS\"}",
+     "{\"algorithm\":\"AES-256-GCM\",\"asset_id\":\"ast-ed3063d80c7eedcda9a9\",\"asset_name\":\"Cloud KMS key backups-cmek\",\"asset_type\":\"key\",\"cryptographic_purpose\":\"encryption\",\"key_size\":256}",
+     "low",
+     "confirmed_weakness",
+     "Automatic key rotation is not configured.",
+     "{\"collection_status\":\"collected\",\"collection_time\":\"<timestamp>\",\"collector_name\":\"gcp-collector\",\"confidence\":\"high\",\"evidence_id\":\"EV-2A22F12D3229\",\"expected_value\":\"Automatic rotation within the organisation's cryptoperiod (e.g. <= 365 days)\",\"observed_value\":{\"rotation\":\"not_configured\",\"source\":\"CryptoKey.rotation_period\"},\"related_resource\":\"projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/backups-cmek\",\"source\":\"cloudkms.cryptoKeys.list (versionTemplate, rotationPeriod)\"}",
+     "A compromised key remains usable for longer, increasing the amount of exposed data.",
+     "Enable automatic rotation with a cryptoperiod that matches policy (for example 90-365 days).",
+     "[{\"title\":\"NIST SP 800-57 Part 1 Rev. 5 \\u2014 Recommendation for Key Management\",\"url\":\"https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final\"},{\"title\":\"CWE-324\",\"url\":\"https://cwe.mitre.org/data/definitions/324.html\"}]"
+    ],
+    [
      "CBOM-A0C1A5E02096",
      "Key Rotation Not Enabled",
      "Key Management",
@@ -117519,6 +119913,23 @@
      "Collision attacks could allow a forged certificate to carry a valid-looking signature.",
      "Re-issue the certificate with a SHA-256 (or stronger) signature.",
      "[{\"title\":\"SHA-1 is a Shambles \\u2014 chosen-prefix collision (Leurent & Peyrin, 2020)\",\"url\":\"https://sha-mbles.github.io/\"},{\"title\":\"NIST SP 800-131A Rev. 2 \\u2014 Transitioning the Use of Cryptographic Algorithms and Key Lengths\",\"url\":\"https://csrc.nist.gov/pubs/sp/800/131/a/r2/final\"}]"
+    ],
+    [
+     "CBOM-F21BFB16CA79",
+     "Legacy HMAC Construction",
+     "Cryptographic Weakness",
+     "Not directly applicable",
+     "No specific attack is implied. The finding records a condition that limits assurance or requires attention.",
+     "cloud",
+     "{\"key_ring\":\"app-keys\",\"project\":\"qsafe-demo-prod\",\"region\":\"global\",\"resource\":\"projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/legacy-webhook-hmac-sha1\",\"resource_name\":\"legacy-webhook-hmac-sha1\",\"service\":\"Cloud KMS\"}",
+     "{\"algorithm\":\"HMAC-SHA-1\",\"asset_id\":\"ast-dc5bbd9577c4ccc5d625\",\"asset_name\":\"Cloud KMS key legacy-webhook-hmac-sha1\",\"asset_type\":\"key\",\"cryptographic_purpose\":\"mac\",\"key_size\":null}",
+     "informational",
+     "informational",
+     "HMAC-SHA-1 remains secure as a MAC (HMAC does not rely on collision resistance) but is a legacy construction.",
+     "{\"collection_status\":\"collected\",\"collection_time\":\"<timestamp>\",\"collector_name\":\"gcp-collector\",\"confidence\":\"high\",\"evidence_id\":\"EV-D1E3E456DEEB\",\"expected_value\":\"HMAC-SHA-256 or stronger\",\"observed_value\":\"HMAC-SHA-1\",\"related_resource\":\"projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/legacy-webhook-hmac-sha1\",\"source\":\"cloudkms.cryptoKeys.list (versionTemplate, rotationPeriod)\"}",
+     "No practical attack on HMAC-SHA1 is known; this is a hygiene item.",
+     "Plan migration to HMAC-SHA-256 during routine maintenance.",
+     "[]"
     ],
     [
      "CBOM-DD159F454039",
@@ -118366,6 +120777,23 @@
      "informational",
      "Ed25519 relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
      "{\"collection_status\":\"collected\",\"collection_time\":\"<timestamp>\",\"collector_name\":\"kubernetes-collector\",\"confidence\":\"high\",\"evidence_id\":\"EV-67D38F33A270\",\"expected_value\":\"Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan\",\"observed_value\":{\"algorithm\":\"Ed25519\",\"quantum_classification\":\"quantum_vulnerable\"},\"related_resource\":\"k8s://aks-prod-eastus/istio-system/certificate/mesh-gw-ed25519\",\"source\":\"cert-manager.io/v1 Certificate spec/status\"}",
+     "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+     "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+     "[{\"title\":\"NIST IR 8547 (Initial Public Draft) \\u2014 Transition to Post-Quantum Cryptography Standards\",\"url\":\"https://csrc.nist.gov/pubs/ir/8547/ipd\"},{\"title\":\"FIPS 203 \\u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard\",\"url\":\"https://csrc.nist.gov/pubs/fips/203/final\"},{\"title\":\"FIPS 204 \\u2014 Module-Lattice-Based Digital Signature Standard\",\"url\":\"https://csrc.nist.gov/pubs/fips/204/final\"}]"
+    ],
+    [
+     "CBOM-95380267C534",
+     "Quantum-Vulnerable Public-Key Cryptography",
+     "Post-Quantum Readiness",
+     "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)",
+     "Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+     "cloud",
+     "{\"key_ring\":\"app-keys\",\"project\":\"qsafe-demo-prod\",\"region\":\"global\",\"resource\":\"projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/partner-envelope-rsa2048\",\"resource_name\":\"partner-envelope-rsa2048\",\"service\":\"Cloud KMS\"}",
+     "{\"algorithm\":\"RSA-2048\",\"asset_id\":\"ast-a3c11c3ed5fca3e3e2cf\",\"asset_name\":\"Cloud KMS key partner-envelope-rsa2048\",\"asset_type\":\"key\",\"cryptographic_purpose\":\"encryption\",\"key_size\":2048}",
+     "informational",
+     "informational",
+     "RSA-2048 relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+     "{\"collection_status\":\"collected\",\"collection_time\":\"<timestamp>\",\"collector_name\":\"gcp-collector\",\"confidence\":\"high\",\"evidence_id\":\"EV-0E715F53F839\",\"expected_value\":\"Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan\",\"observed_value\":{\"algorithm\":\"RSA-2048\",\"quantum_classification\":\"quantum_vulnerable\"},\"related_resource\":\"projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/partner-envelope-rsa2048\",\"source\":\"cloudkms.cryptoKeys.list (versionTemplate, rotationPeriod)\"}",
      "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
      "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
      "[{\"title\":\"NIST IR 8547 (Initial Public Draft) \\u2014 Transition to Post-Quantum Cryptography Standards\",\"url\":\"https://csrc.nist.gov/pubs/ir/8547/ipd\"},{\"title\":\"FIPS 203 \\u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard\",\"url\":\"https://csrc.nist.gov/pubs/fips/203/final\"},{\"title\":\"FIPS 204 \\u2014 Module-Lattice-Based Digital Signature Standard\",\"url\":\"https://csrc.nist.gov/pubs/fips/204/final\"}]"
@@ -119222,7 +121650,7 @@
  "reports.findings_json": {
   "body": {
    "json": {
-    "finding_count": 194,
+    "finding_count": 197,
     "findings": [
      {
       "affected_asset": {
@@ -121094,7 +123522,7 @@
       "cwe": [
        "CWE-298"
       ],
-      "description": "Certificate expires in 9 day(s) (not_after 2026-12-20T00:00:00+00:00).",
+      "description": "Certificate expires in 9 day(s) (not_after <timestamp>).",
       "evidence": {
        "collection_status": "collected",
        "collection_time": "<timestamp>",
@@ -121104,7 +123532,7 @@
        "expected_value": "Renewal before expiry (warning window 30 days)",
        "observed_value": {
         "in_use": true,
-        "not_after": "2026-12-20T00:00:00+00:00"
+        "not_after": "<timestamp>"
        },
        "related_resource": "k8s://aks-prod-eastus/web/certificate/web-tls",
        "source": "cert-manager.io/v1 Certificate spec/status; key algorithm from cert-manager documented default"
@@ -125196,6 +127624,84 @@
      },
      {
       "affected_asset": {
+       "algorithm": "AES-256-GCM",
+       "asset_id": "ast-ed3063d80c7eedcda9a9",
+       "asset_name": "Cloud KMS key backups-cmek",
+       "asset_type": "key",
+       "cryptographic_purpose": "encryption",
+       "key_size": 256
+      },
+      "affected_layer": "cloud",
+      "attack_name": "Increased exposure following key compromise",
+      "category": "Key Management",
+      "cwe": [
+       "CWE-324"
+      ],
+      "description": "Automatic key rotation is not configured.",
+      "evidence": {
+       "collection_status": "collected",
+       "collection_time": "<timestamp>",
+       "collector_name": "gcp-collector",
+       "confidence": "high",
+       "evidence_id": "EV-2A22F12D3229",
+       "expected_value": "Automatic rotation within the organisation's cryptoperiod (e.g. <= 365 days)",
+       "observed_value": {
+        "rotation": "not_configured",
+        "source": "CryptoKey.rotation_period"
+       },
+       "related_resource": "projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/backups-cmek",
+       "source": "cloudkms.cryptoKeys.list (versionTemplate, rotationPeriod)"
+      },
+      "finding_id": "CBOM-9D38F81B2DFA",
+      "finding_name": "Key Rotation Not Enabled",
+      "location": {
+       "account": null,
+       "account_parameter": null,
+       "cluster": null,
+       "database": null,
+       "endpoint": null,
+       "file_path": null,
+       "function": null,
+       "host": null,
+       "ip_address": null,
+       "key_ring": "data-keys",
+       "kubernetes_resource": null,
+       "library": null,
+       "line_number": null,
+       "module": null,
+       "namespace": null,
+       "port": null,
+       "project": "qsafe-demo-prod",
+       "region": "us-east1",
+       "repository": null,
+       "resource": "projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/backups-cmek",
+       "resource_group": null,
+       "resource_name": "backups-cmek",
+       "schema": null,
+       "service": "Cloud KMS",
+       "subscription": null,
+       "table": null,
+       "vault": null
+      },
+      "provider": "gcp",
+      "recommendation": "Enable automatic rotation with a cryptoperiod that matches policy (for example 90-365 days).",
+      "references": [
+       {
+        "title": "NIST SP 800-57 Part 1 Rev. 5 — Recommendation for Key Management",
+        "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
+       },
+       {
+        "title": "CWE-324",
+        "url": "https://cwe.mitre.org/data/definitions/324.html"
+       }
+      ],
+      "security_impact": "A compromised key remains usable for longer, increasing the amount of exposed data.",
+      "severity": "low",
+      "status": "confirmed_weakness",
+      "threat_scenario": "If the key is compromised, the lack of rotation extends the period during which data protected by it remains exposed."
+     },
+     {
+      "affected_asset": {
        "algorithm": "RSA-1024",
        "asset_id": "ast-9288f9c0adf567f39d27",
        "asset_name": "key legacy-signing-rsa1024",
@@ -126561,6 +129067,70 @@
       "severity": "informational",
       "status": "informational",
       "threat_scenario": "An adversary may construct colliding inputs (e.g. two certificates or documents with the same digest) and transfer a signature from one to the other."
+     },
+     {
+      "affected_asset": {
+       "algorithm": "HMAC-SHA-1",
+       "asset_id": "ast-dc5bbd9577c4ccc5d625",
+       "asset_name": "Cloud KMS key legacy-webhook-hmac-sha1",
+       "asset_type": "key",
+       "cryptographic_purpose": "mac",
+       "key_size": null
+      },
+      "affected_layer": "cloud",
+      "attack_name": "Not directly applicable",
+      "category": "Cryptographic Weakness",
+      "cwe": [],
+      "description": "HMAC-SHA-1 remains secure as a MAC (HMAC does not rely on collision resistance) but is a legacy construction.",
+      "evidence": {
+       "collection_status": "collected",
+       "collection_time": "<timestamp>",
+       "collector_name": "gcp-collector",
+       "confidence": "high",
+       "evidence_id": "EV-D1E3E456DEEB",
+       "expected_value": "HMAC-SHA-256 or stronger",
+       "observed_value": "HMAC-SHA-1",
+       "related_resource": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/legacy-webhook-hmac-sha1",
+       "source": "cloudkms.cryptoKeys.list (versionTemplate, rotationPeriod)"
+      },
+      "finding_id": "CBOM-F21BFB16CA79",
+      "finding_name": "Legacy HMAC Construction",
+      "location": {
+       "account": null,
+       "account_parameter": null,
+       "cluster": null,
+       "database": null,
+       "endpoint": null,
+       "file_path": null,
+       "function": null,
+       "host": null,
+       "ip_address": null,
+       "key_ring": "app-keys",
+       "kubernetes_resource": null,
+       "library": null,
+       "line_number": null,
+       "module": null,
+       "namespace": null,
+       "port": null,
+       "project": "qsafe-demo-prod",
+       "region": "global",
+       "repository": null,
+       "resource": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/legacy-webhook-hmac-sha1",
+       "resource_group": null,
+       "resource_name": "legacy-webhook-hmac-sha1",
+       "schema": null,
+       "service": "Cloud KMS",
+       "subscription": null,
+       "table": null,
+       "vault": null
+      },
+      "provider": "gcp",
+      "recommendation": "Plan migration to HMAC-SHA-256 during routine maintenance.",
+      "references": [],
+      "security_impact": "No practical attack on HMAC-SHA1 is known; this is a hygiene item.",
+      "severity": "informational",
+      "status": "informational",
+      "threat_scenario": "No specific attack is implied. The finding records a condition that limits assurance or requires attention."
      },
      {
       "affected_asset": {
@@ -130549,6 +133119,86 @@
      },
      {
       "affected_asset": {
+       "algorithm": "RSA-2048",
+       "asset_id": "ast-a3c11c3ed5fca3e3e2cf",
+       "asset_name": "Cloud KMS key partner-envelope-rsa2048",
+       "asset_type": "key",
+       "cryptographic_purpose": "encryption",
+       "key_size": 2048
+      },
+      "affected_layer": "cloud",
+      "attack_name": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)",
+      "category": "Post-Quantum Readiness",
+      "cwe": [],
+      "description": "RSA-2048 relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+      "evidence": {
+       "collection_status": "collected",
+       "collection_time": "<timestamp>",
+       "collector_name": "gcp-collector",
+       "confidence": "high",
+       "evidence_id": "EV-0E715F53F839",
+       "expected_value": "Hybrid or post-quantum algorithms (ML-KEM / ML-DSA / SLH-DSA) per migration plan",
+       "observed_value": {
+        "algorithm": "RSA-2048",
+        "quantum_classification": "quantum_vulnerable"
+       },
+       "related_resource": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/partner-envelope-rsa2048",
+       "source": "cloudkms.cryptoKeys.list (versionTemplate, rotationPeriod)"
+      },
+      "finding_id": "CBOM-95380267C534",
+      "finding_name": "Quantum-Vulnerable Public-Key Cryptography",
+      "location": {
+       "account": null,
+       "account_parameter": null,
+       "cluster": null,
+       "database": null,
+       "endpoint": null,
+       "file_path": null,
+       "function": null,
+       "host": null,
+       "ip_address": null,
+       "key_ring": "app-keys",
+       "kubernetes_resource": null,
+       "library": null,
+       "line_number": null,
+       "module": null,
+       "namespace": null,
+       "port": null,
+       "project": "qsafe-demo-prod",
+       "region": "global",
+       "repository": null,
+       "resource": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/partner-envelope-rsa2048",
+       "resource_group": null,
+       "resource_name": "partner-envelope-rsa2048",
+       "schema": null,
+       "service": "Cloud KMS",
+       "subscription": null,
+       "table": null,
+       "vault": null
+      },
+      "provider": "gcp",
+      "recommendation": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+      "references": [
+       {
+        "title": "NIST IR 8547 (Initial Public Draft) — Transition to Post-Quantum Cryptography Standards",
+        "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+       },
+       {
+        "title": "FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+        "url": "https://csrc.nist.gov/pubs/fips/203/final"
+       },
+       {
+        "title": "FIPS 204 — Module-Lattice-Based Digital Signature Standard",
+        "url": "https://csrc.nist.gov/pubs/fips/204/final"
+       }
+      ],
+      "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+      "severity": "informational",
+      "status": "informational",
+      "threat_scenario": "Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit."
+     },
+     {
+      "affected_asset": {
        "algorithm": null,
        "asset_id": "ast-d4e09ca6489eff872ac8",
        "asset_name": "Application Gateway agw-prod TLS policy",
@@ -134362,7 +137012,7 @@
  },
  "reports.html": {
   "body": {
-   "embedded_data_sha256": "b2e265dcf1171fccea0fd0c124fc85050f1e1922f223a9bc717caaad5668e213",
+   "embedded_data_sha256": "3dcd4df4c5da04aaea3acc6b32a4f80819079b7115b245d447353170090a01f5",
    "fragment_count": 1304,
    "headings": [
     "Cryptographic Bill of Materials — Security Report",
@@ -134379,7 +137029,7 @@
     "D. Finding details",
     "E. Cryptographic asset inventory",
     "F. Post-quantum readiness",
-    "Quantum classification of in-scope assets (156)",
+    "Quantum classification of in-scope assets (160)",
     "Most frequent quantum-vulnerable algorithms",
     "By layer",
     "G. Scan coverage and limitations",
@@ -134391,7 +137041,7 @@
     "\"+esc(f.finding_name)+'"
    ],
    "kind": "text",
-   "sha256_sorted_fragments": "169110491812c612cf0d1d7ba7859642d9971f4eb5cdc7080eea1aad373d9c6a"
+   "sha256_sorted_fragments": "32c3383e9f5e105fc7ce674c95ad662e754f6a6edd6ab103f5e079679f35f0dd"
   },
   "headers": {
    "cache-control": "no-store",
@@ -134409,7 +137059,7 @@
  },
  "reports.html.download": {
   "body": {
-   "sha256_canonical": "1e62347297fa4a16640eaceb4bc27df3b7ae9ea138bad1bf7a46521ebb464c35"
+   "sha256_canonical": "47059f4674993b0eea4076f44ee9ee180361737ea873f3d7b9a335946f575b77"
   },
   "headers": {
    "cache-control": "no-store",
@@ -134570,13 +137220,13 @@
        "status": "success"
       },
       {
-       "assets_found": 12,
+       "assets_found": 16,
        "label": "gcp",
        "message": "1 collection error(s); 1 resource(s) not fully assessed",
        "provider": "gcp",
-       "resources_discovered": 18,
+       "resources_discovered": 22,
        "resources_inaccessible": 1,
-       "resources_inspected": 17,
+       "resources_inspected": 21,
        "resources_partial": 0,
        "resources_unsupported": 0,
        "status": "partial"
@@ -134647,7 +137297,7 @@
      ],
      "resources": {
       "inaccessible": 3,
-      "inspected": 118,
+      "inspected": 122,
       "partial": 7,
       "skipped": 4,
       "unsupported": 0
@@ -134659,24 +137309,24 @@
       "aws": 19,
       "azure": 29,
       "database": 4,
-      "gcp": 12,
+      "gcp": 16,
       "host": 36,
       "kubernetes": 13,
       "network": 10,
       "snowflake": 8
      },
      "assets_by_quantum_classification": {
-      "classical": 44,
+      "classical": 47,
       "not_assessed": 44,
       "post_quantum": 7,
-      "quantum_vulnerable": 86,
+      "quantum_vulnerable": 87,
       "unknown": 2
      },
      "assets_by_type": {
       "algorithm": 45,
       "certificate": 26,
       "encryption_configuration": 12,
-      "key": 40,
+      "key": 44,
       "key_management_service": 3,
       "keystore": 2,
       "library": 12,
@@ -134690,13 +137340,13 @@
       "Collision or preimage attack depending on use": 5,
       "Cryptographic downgrade or traffic interception": 6,
       "Data disclosure": 1,
-      "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)": 86,
+      "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)": 87,
       "Hash collision attack": 6,
-      "Increased exposure following key compromise": 6,
+      "Increased exposure following key compromise": 7,
       "Key disclosure / credential compromise": 3,
       "Malicious or accidental key destruction": 1,
       "Man-in-the-middle via disabled certificate validation": 3,
-      "Not directly applicable": 11,
+      "Not directly applicable": 12,
       "Offline password cracking": 3,
       "Plaintext pattern disclosure": 2,
       "Predictable key or nonce exploitation": 3,
@@ -134710,15 +137360,15 @@
      "findings_by_category": {
       "Assessment Coverage": 10,
       "Certificate Management": 21,
-      "Cryptographic Weakness": 25,
+      "Cryptographic Weakness": 26,
       "Data Protection": 7,
-      "Key Management": 14,
-      "Post-Quantum Readiness": 86,
+      "Key Management": 15,
+      "Post-Quantum Readiness": 87,
       "Protocol Configuration": 31
      },
      "findings_by_layer": {
       "application": 43,
-      "cloud": 73,
+      "cloud": 76,
       "database": 5,
       "host": 40,
       "kubernetes": 11,
@@ -134730,7 +137380,7 @@
       "aws": 27,
       "azure": 40,
       "database": 5,
-      "gcp": 6,
+      "gcp": 9,
       "host": 40,
       "kubernetes": 11,
       "network": 19,
@@ -134752,12 +137402,12 @@
      "Snowflake: table data, UDF/procedure source, client drivers and negotiated TLS cipher suites are not inspected. Default AES-256 encryption and TLS 1.2+ are recorded as provider-documented behaviour, not live per-object observation."
     ],
     "pq_readiness": {
-     "assessment_coverage_pct": 89.1,
-     "classification_coverage_pct": 87.8,
+     "assessment_coverage_pct": 89.4,
+     "classification_coverage_pct": 88.1,
      "discovery_coverage_pct": 97.7,
      "label": "Assessed",
-     "pq_migration_readiness_pct": 7.5,
-     "quantum_resistant_share_pct": 37.2,
+     "pq_migration_readiness_pct": 7.4,
+     "quantum_resistant_share_pct": 38.3,
      "reasons": [],
      "status": "assessed"
     },
@@ -134782,20 +137432,20 @@
     },
     "schema_version": "qsafe-summary/1.0",
     "totals": {
-     "assets": 183,
+     "assets": 187,
      "collection_errors": 5,
-     "findings": 194,
+     "findings": 197,
      "findings_by_severity": {
       "critical": 0,
       "high": 23,
-      "informational": 94,
-      "low": 33,
+      "informational": 96,
+      "low": 34,
       "medium": 34,
       "unknown": 10
      },
      "findings_by_status": {
-      "confirmed_weakness": 55,
-      "informational": 94,
+      "confirmed_weakness": 56,
+      "informational": 96,
       "not_assessed": 3,
       "potential_risk": 35,
       "unknown": 7
@@ -134820,7 +137470,7 @@
  },
  "reports.summary.download": {
   "body": {
-   "sha256_canonical": "38abdba2590cd8215be49ae69f38539b715a6ad44b08489b7170581ec2c617d1"
+   "sha256_canonical": "b94d10d63ecb8811286699be6849d05f7a9939eacf71a3f434d55d6b9cd17de9"
   },
   "headers": {
    "cache-control": "no-store",
@@ -134929,20 +137579,20 @@
     "started_at": "<timestamp>",
     "status": "partial",
     "totals": {
-     "assets": 183,
+     "assets": 187,
      "collection_errors": 5,
-     "findings": 194,
+     "findings": 197,
      "findings_by_severity": {
       "critical": 0,
       "high": 23,
-      "informational": 94,
-      "low": 33,
+      "informational": 96,
+      "low": 34,
       "medium": 34,
       "unknown": 10
      },
      "findings_by_status": {
-      "confirmed_weakness": 55,
-      "informational": 94,
+      "confirmed_weakness": 56,
+      "informational": 96,
       "not_assessed": 3,
       "potential_risk": 35,
       "unknown": 7
@@ -135172,20 +137822,20 @@
     "started_at": "<timestamp>",
     "status": "partial",
     "totals": {
-     "assets": 183,
+     "assets": 187,
      "collection_errors": 5,
-     "findings": 194,
+     "findings": 197,
      "findings_by_severity": {
       "critical": 0,
       "high": 23,
-      "informational": 94,
-      "low": 33,
+      "informational": 96,
+      "low": 34,
       "medium": 34,
       "unknown": 10
      },
      "findings_by_status": {
-      "confirmed_weakness": 55,
-      "informational": 94,
+      "confirmed_weakness": 56,
+      "informational": 96,
       "not_assessed": 3,
       "potential_risk": 35,
       "unknown": 7
@@ -135320,20 +137970,20 @@
       "started_at": "<timestamp>",
       "status": "partial",
       "totals": {
-       "assets": 183,
+       "assets": 187,
        "collection_errors": 5,
-       "findings": 194,
+       "findings": 197,
        "findings_by_severity": {
         "critical": 0,
         "high": 23,
-        "informational": 94,
-        "low": 33,
+        "informational": 96,
+        "low": 34,
         "medium": 34,
         "unknown": 10
        },
        "findings_by_status": {
-        "confirmed_weakness": 55,
-        "informational": 94,
+        "confirmed_weakness": 56,
+        "informational": 96,
         "not_assessed": 3,
         "potential_risk": 35,
         "unknown": 7
@@ -135422,20 +138072,20 @@
       "started_at": "<timestamp>",
       "status": "partial",
       "totals": {
-       "assets": 183,
+       "assets": 187,
        "collection_errors": 5,
-       "findings": 194,
+       "findings": 197,
        "findings_by_severity": {
         "critical": 0,
         "high": 23,
-        "informational": 94,
-        "low": 33,
+        "informational": 96,
+        "low": 34,
         "medium": 34,
         "unknown": 10
        },
        "findings_by_status": {
-        "confirmed_weakness": 55,
-        "informational": 94,
+        "confirmed_weakness": 56,
+        "informational": 96,
         "not_assessed": 3,
         "potential_risk": 35,
         "unknown": 7
@@ -135491,20 +138141,20 @@
       "started_at": "<timestamp>",
       "status": "partial",
       "totals": {
-       "assets": 183,
+       "assets": 187,
        "collection_errors": 5,
-       "findings": 194,
+       "findings": 197,
        "findings_by_severity": {
         "critical": 0,
         "high": 23,
-        "informational": 94,
-        "low": 33,
+        "informational": 96,
+        "low": 34,
         "medium": 34,
         "unknown": 10
        },
        "findings_by_status": {
-        "confirmed_weakness": 55,
-        "informational": 94,
+        "confirmed_weakness": 56,
+        "informational": 96,
         "not_assessed": 3,
         "potential_risk": 35,
         "unknown": 7
@@ -135543,7 +138193,7 @@
     "history": [
      {
       "at": "<timestamp>",
-      "message": "Scan partial: 183 assets, 194 findings",
+      "message": "Scan partial: 187 assets, 197 findings",
       "phase": "finished",
       "status": "partial"
      },
@@ -135721,15 +138371,15 @@
       "status": "success"
      },
      {
-      "assets_found": 12,
+      "assets_found": 16,
       "finished_at": "<timestamp>",
       "label": "gcp",
       "limitations": [],
       "message": "1 collection error(s); 1 resource(s) not fully assessed",
       "provider": "gcp",
-      "resources_discovered": 18,
+      "resources_discovered": 22,
       "resources_inaccessible": 1,
-      "resources_inspected": 17,
+      "resources_inspected": 21,
       "resources_partial": 0,
       "resources_unsupported": 0,
       "started_at": "<timestamp>",

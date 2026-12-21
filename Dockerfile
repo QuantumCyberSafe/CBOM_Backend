@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.7
 # QSafe CBOM Platform - API / worker image.
 # Multi-stage: build wheels in a builder, ship a slim non-root runtime without build tools,
-# tests, sample fixtures or the vendor licence-signing script.
+# tests or sample outputs. Only the synthetic cloud fixtures used by "Try Sample Scan" are included.
 ARG PYTHON_VERSION=3.12
 
 FROM python:${PYTHON_VERSION}-slim AS builder
@@ -28,6 +28,7 @@ WORKDIR /app
 COPY --chown=root:root app ./app
 COPY --chown=root:root migrations ./migrations
 COPY --chown=root:root alembic.ini ./
+COPY --chown=root:root samples/fixtures ./samples/fixtures
 COPY --chown=root:root docker/entrypoint.sh /usr/local/bin/qsafe-entrypoint
 RUN chmod 0755 /usr/local/bin/qsafe-entrypoint \
  && python -m compileall -q app \

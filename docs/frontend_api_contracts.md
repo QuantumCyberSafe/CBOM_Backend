@@ -61,7 +61,7 @@ Errors use the existing envelope, unchanged:
 | HTTP | `code` | When |
 |---|---|---|
 | 401 | `authentication_failed` | missing, invalid or expired token |
-| 403 | `permission_denied` | role too low; licence feature missing; fixture providers disabled |
+| 403 | `permission_denied` | role too low; fixture providers disabled; sample scans disabled |
 | 404 | `not_found` | missing, or belongs to another tenant |
 | 409 | `conflict` | wrong state, e.g. scan not finished, plan not in `draft`, connector already syncing |
 | 422 | `validation_failed` | schema or semantic validation, e.g. a target standard that does not fit the asset's purpose, or a forbidden TLS target |
@@ -170,7 +170,7 @@ These are backward compatible: new optional query parameters and new response fi
 
 ```json
 {"app_version": "1.0.0", "api": "ok", "last_scan_finished_at": "2026-12-10T08:12:44Z",
- "scans_running": 0, "scan_frequency": null, "license": {"plan": "annual", "status": "active"}}
+ "scans_running": 0}
 ```
 
 ### 3.3 `GET /search`
@@ -323,7 +323,6 @@ A **connector is a view over an existing `ProviderConfiguration`**. No new conne
 - **Errors:**
   - 422 for a provider-schema violation. Input values are not echoed.
   - 403 for fixture providers when they are disabled.
-  - 403 when the licence lacks the `provider:<type>` feature (checked at sync time, as today).
 
 ### 4.5 `GET /connectors/{id}` · `PUT /connectors/{id}` · `DELETE /connectors/{id}`
 
@@ -569,7 +568,7 @@ tier  = critical ≥ 75 · high ≥ 50 · medium ≥ 25 · low > 0 · none = 0
     - in `NETWORK_DENIED_TARGETS`
   - Private targets are allowed only when `TLS_SCANNER_ALLOW_PRIVATE_TARGETS=true`, for on-premise deployments.
   - **DNS rebinding:** the probe must connect to the **validated IP**, with SNI set to the hostname. This needs a small additive option in the network collector (`pinned_addresses`), which is listed for approval as G-01.
-  - Rate limit: `TLS_SCANNER_PER_TENANT_PER_MINUTE` (default 5), returning 429. The existing licence limits `max_targets_per_scan` and scans per month also apply.
+  - Rate limit: `TLS_SCANNER_PER_TENANT_PER_MINUTE` (default 5), returning 429.
   - Timeouts: the collector's `timeout_seconds` (default 4, maximum 30) per connection. The overall scan wall-clock is capped by `TLS_SCANNER_MAX_SECONDS` (default 120). No SSH probing.
 - **Behaviour:** creates `scan_jobs` with `options.kind = "tls_scanner"` and an ephemeral `network` provider entry. The provider entry is `auth_method: "none"`, `targets: [host:port]`, `ssh_ports: []` and `exposure: "unknown"`.
 - **Response:** 202 with `ScanOut`.
@@ -1124,7 +1123,7 @@ Lists the reports available for the scan.
 ### 17.2 `POST /copilot/query`
 
 - **Auth:** viewer.
-- **Licence:** AI is used only if the licence has `ai_recommendations` and Groq is configured. Otherwise the answer is deterministic.
+- **AI:** used only if Groq is configured (never for sample scans). Otherwise the answer is deterministic.
 - **Rate limit:** 10 requests per minute per user.
 - **Request:**
   ```json

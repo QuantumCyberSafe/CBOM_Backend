@@ -12,7 +12,6 @@ from app.core.exceptions import ConflictError, ValidationFailedError
 from app.schemas.enums import TERMINAL_SCAN_STATUSES
 from app.services import cbom_service as svc
 from app.services.audit import audit
-from app.services.licensing import get_entitlement, require_feature
 
 router = APIRouter(tags=["cbom"])
 _ID = r"^[A-Za-z0-9-]+$"
@@ -39,7 +38,6 @@ def list_cboms(p: CurrentUser, db: DB, pg: Paging,
 @router.get("/cbom/{cbom_id}", summary="CBOM detail: metadata, validation result and the stored document")
 def get_cbom(cbom_id: str, p: CurrentUser, db: DB) -> dict:
     rec, scan = svc.get_record(db, p.tenant_id, cbom_id)
-    require_feature(get_entitlement(db, p.tenant_id), "cbom_export")
     return svc.detail(rec, scan)
 
 
@@ -55,7 +53,6 @@ def export_cbom(body: CbomExportIn, p: CurrentUser, db: DB) -> Response:
         if scan.status not in {s.value for s in TERMINAL_SCAN_STATUSES}:
             raise ConflictError("Results are available when the scan has finished.")
         rec = svc.record_for_scan(db, p.tenant_id, scan)
-    require_feature(get_entitlement(db, p.tenant_id), "cbom_export")
     audit(db, tenant_id=p.tenant_id, user_id=p.user_id, action="cbom.export", target_type="cbom", target_id=rec.id,
           details={"scan_id": rec.scan_id, "format": body.format})
     db.commit()

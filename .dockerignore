@@ -7,7 +7,14 @@
 !.env.example
 *.db
 tests
-samples
+# only the synthetic cloud fixtures used by Connectors "Try Sample Scan" ship in the image
+samples/*
+!samples/fixtures
+samples/fixtures/*
+!samples/fixtures/aws
+!samples/fixtures/azure
+!samples/fixtures/gcp
+!samples/fixtures/snowflake
 docs
 scripts
 .pytest_cache

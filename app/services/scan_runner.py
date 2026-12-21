@@ -90,7 +90,10 @@ class ScanRunner:
         cls = get_collector_class(provider)
         started = _now()
         try:
-            if entry.get("auth_method") == "fixture" and not self.settings.enable_fixture_providers:
+            if entry.get("auth_method") == "fixture" and not (
+                    self.settings.enable_fixture_providers
+                    or (entry.get("sample_fixture") and self.settings.sample_scans_enabled)):
+                # sample_fixture is set only by sample_service (server-pinned synthetic fixtures)
                 raise PermissionError("fixture providers are disabled on this server")
             with self.sf() as db:
                 creds = self._credentials(db, tenant_id, entry.get("credential_ref_id"))
@@ -154,6 +157,8 @@ class ScanRunner:
             entries = [e for e in (scan.configuration_snapshot or {}).get("providers", []) if e.get("enabled", True)]
             tenant = db.get(Tenant, tenant_id)
             organization = tenant.name if tenant else None
+            data_classification = (scan.options or {}).get("data_classification") \
+                if (scan.options or {}).get("kind") == "sample" else None
 
         # ---- collection (parallel, per provider) ----------------------------------
         indexed: list[tuple[int, CollectionResult]] = []
@@ -219,6 +224,8 @@ class ScanRunner:
                 "message": r.message, "limitations": r.limitations})
         scan_meta = {"id": scan_id, "status": final.value, "started_at": started_at, "finished_at": finished,
                      "duration_seconds": round(time.monotonic() - t0, 3)}
+        if data_classification:
+            scan_meta["data_classification"] = data_classification
         with self.sf() as db:
             scan = db.get(ScanJob, scan_id)
             scan_meta["name"] = scan.name

@@ -68,6 +68,8 @@ def generate_recommendations(db: Session, scan: ScanJob, *, finding_ids: list[st
     findings = [finding_customer_dict(f) for f in db.scalars(q.order_by(Finding.finding_id))]
     # AI is spent on actionable items; informational / unknown / not-assessed get deterministic guidance.
     ai_candidates = [f for f in findings if f["status"] in ("confirmed_weakness", "potential_risk")]
+    if (scan.options or {}).get("kind") == "sample":
+        ai_candidates = []          # SYNTHETIC / DEMO sample scans: deterministic guidance only (no AI quota spent)
     stats = {"groq": 0, "fallback": 0, "total": len(findings)}
     ai_done: set[str] = set()
     own_client = None

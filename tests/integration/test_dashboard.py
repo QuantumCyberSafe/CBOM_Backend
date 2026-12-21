@@ -228,7 +228,7 @@ def test_system_status_shape(client, auth):
     body = client.get(STATUS, headers=auth).json()
     assert body["api"] == "ok" and body["app_version"]
     assert body["scans_running"] == 0 and body["last_scan_finished_at"] is None
-    assert set(body["license"]) == {"plan", "status", "expires_at"}           # no licence key / id material
+    assert set(body) == {"app_version", "api", "last_scan_finished_at", "scans_running"}   # licensing removed
 
 
 def test_timestamps_are_timezone_aware_utc(client, auth, clock):

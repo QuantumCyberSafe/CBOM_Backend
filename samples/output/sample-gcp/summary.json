@@ -1,0 +1,141 @@
+{
+  "schema_version": "qsafe-summary/1.0",
+  "generated_at": "2026-12-21T09:22:02.589188+00:00",
+  "scan": {
+    "scan_id": "8526ba9a-c692-4939-9476-5775f0157964",
+    "name": "[SYNTHETIC / DEMO DATA] Sample scan: GCP",
+    "status": "partial",
+    "started_at": "2026-12-21T09:22:02.311332+00:00",
+    "finished_at": "2026-12-21T09:22:02.488024+00:00",
+    "duration_seconds": 0.178,
+    "data_classification": "synthetic-demo",
+    "data_label": "SYNTHETIC / DEMO DATA",
+    "providers": [
+      "gcp"
+    ]
+  },
+  "totals": {
+    "assets": 16,
+    "findings": 9,
+    "findings_by_severity": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 2,
+      "informational": 6,
+      "unknown": 1
+    },
+    "findings_by_status": {
+      "confirmed_weakness": 2,
+      "potential_risk": 0,
+      "informational": 6,
+      "unknown": 0,
+      "not_assessed": 1
+    },
+    "collection_errors": 1
+  },
+  "zero_findings_explanation": null,
+  "algorithms": {
+    "detected": [
+      "AES-256-GCM",
+      "ECDSA-P-256",
+      "ECDSA-secp256k1",
+      "HMAC-SHA-1",
+      "HMAC-SHA-256",
+      "ML-DSA-65",
+      "ML-KEM-768",
+      "RSA-2048",
+      "RSA-3072",
+      "SLH-DSA",
+      "X25519MLKEM768"
+    ],
+    "detected_count": 11,
+    "quantum_vulnerable": [
+      "ECDSA-P-256",
+      "ECDSA-secp256k1",
+      "RSA-2048",
+      "RSA-3072"
+    ],
+    "post_quantum": [
+      "ML-DSA-65",
+      "ML-KEM-768",
+      "SLH-DSA",
+      "X25519MLKEM768"
+    ]
+  },
+  "pq_readiness": {
+    "status": "assessed",
+    "label": "Assessed",
+    "pq_migration_readiness_pct": 44.4,
+    "quantum_resistant_share_pct": 68.8,
+    "classification_coverage_pct": 100.0,
+    "discovery_coverage_pct": 95.5,
+    "assessment_coverage_pct": 100.0,
+    "reasons": []
+  },
+  "coverage": {
+    "providers_succeeded": [],
+    "providers_partial": [
+      "gcp-sample"
+    ],
+    "providers_failed": [],
+    "resources": {
+      "inspected": 21,
+      "partial": 0,
+      "inaccessible": 1,
+      "unsupported": 0,
+      "skipped": 0
+    },
+    "provider_runs": [
+      {
+        "provider": "gcp",
+        "label": "gcp-sample",
+        "status": "partial",
+        "resources_discovered": 22,
+        "resources_inspected": 21,
+        "resources_partial": 0,
+        "resources_inaccessible": 1,
+        "resources_unsupported": 0,
+        "assets_found": 16,
+        "message": "1 collection error(s); 1 resource(s) not fully assessed"
+      }
+    ]
+  },
+  "distribution": {
+    "findings_by_provider": {
+      "gcp": 9
+    },
+    "findings_by_layer": {
+      "cloud": 9
+    },
+    "findings_by_category": {
+      "Post-Quantum Readiness": 5,
+      "Key Management": 2,
+      "Cryptographic Weakness": 1,
+      "Assessment Coverage": 1
+    },
+    "findings_by_attack": {
+      "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer)": 5,
+      "Increased exposure following key compromise": 2,
+      "Not directly applicable": 2
+    },
+    "assets_by_type": {
+      "key": 16
+    },
+    "assets_by_quantum_classification": {
+      "classical": 7,
+      "quantum_vulnerable": 5,
+      "post_quantum": 4
+    },
+    "assets_by_provider": {
+      "gcp": 16
+    }
+  },
+  "cbom": {
+    "valid": true,
+    "validator": "cyclonedx-python-lib JsonStrictValidator (CycloneDX 1.6)",
+    "errors": [],
+    "spec_version": "1.6"
+  },
+  "limitations": []
+}

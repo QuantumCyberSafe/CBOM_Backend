@@ -51,11 +51,6 @@ class UserCreateIn(BaseModel):
     role: str = Field("analyst", pattern="^(admin|analyst|viewer)$")
 
 
-class LicenseActivateIn(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    license_key: str = Field(min_length=20, max_length=10000)
-
-
 # --------------------------------------------------------- configurations --
 class ConfigurationIn(BaseModel):
     model_config = ConfigDict(extra="forbid")

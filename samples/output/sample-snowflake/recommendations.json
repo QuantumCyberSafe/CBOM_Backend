@@ -1,0 +1,104 @@
+{
+  "data_label": "SYNTHETIC / DEMO DATA",
+  "scan_id": "eed1cbbf-e17b-4e75-9451-95918e7fc114",
+  "items": [
+    {
+      "finding_id": "CBOM-394D82CE3DD2",
+      "source": "deterministic_fallback",
+      "status": "fallback",
+      "model": null,
+      "generated_at": "2026-12-21T09:22:03.709782",
+      "content": {
+        "finding_id": "CBOM-394D82CE3DD2",
+        "explanation": "TLS relies on public-key cryptography (RSA / ECC / DH) that a future cryptanalytically relevant quantum computer could break. This is a migration-planning item, not a current classical weakness.",
+        "threat_analysis": "Harvest-now, decrypt-later (future cryptanalytically relevant quantum computer): Traffic or data protected by quantum-vulnerable public-key algorithms could be recorded today and decrypted, or signatures forged, if a cryptanalytically relevant quantum computer becomes available. This is a planning risk, not a current exploit.",
+        "security_impact": "Future quantum adversaries could decrypt recorded traffic or forge signatures.",
+        "recommendations": [
+          {
+            "priority": "low",
+            "action": "Include the asset in the post-quantum migration inventory; prioritise long-lived confidentiality (key exchange) and long-lived signatures; adopt hybrid ML-KEM key exchange where supported.",
+            "technical_guidance": "",
+            "validation_steps": [
+              "Re-run the scan after the change and confirm this finding no longer appears."
+            ]
+          }
+        ],
+        "references": [
+          {
+            "title": "NIST IR 8547 (Initial Public Draft) \u2014 Transition to Post-Quantum Cryptography Standards",
+            "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+          },
+          {
+            "title": "FIPS 203 \u2014 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+            "url": "https://csrc.nist.gov/pubs/fips/203/final"
+          },
+          {
+            "title": "FIPS 204 \u2014 Module-Lattice-Based Digital Signature Standard",
+            "url": "https://csrc.nist.gov/pubs/fips/204/final"
+          }
+        ],
+        "limitations": [
+          "Generated from the scanner's deterministic rule guidance (AI not used for this item)."
+        ]
+      }
+    },
+    {
+      "finding_id": "CBOM-92C859F34F74",
+      "source": "deterministic_fallback",
+      "status": "fallback",
+      "model": null,
+      "generated_at": "2026-12-21T09:22:03.710918",
+      "content": {
+        "finding_id": "CBOM-92C859F34F74",
+        "explanation": "Stage 'PARTNER_EXPORT_S3' was only partially inspected: External stage storage encryption not inspected.",
+        "threat_analysis": "Not directly applicable: No specific attack is implied. The finding records a condition that limits assurance or requires attention.",
+        "security_impact": "Cryptographic posture of the resource is unknown; it must not be treated as secure.",
+        "recommendations": [
+          {
+            "priority": "low",
+            "action": "Grant the documented read-only permissions or provide access to the resource, then re-scan.",
+            "technical_guidance": "",
+            "validation_steps": [
+              "Provide the required read-only access or data, then re-scan to assess this item."
+            ]
+          }
+        ],
+        "references": [],
+        "limitations": [
+          "Generated from the scanner's deterministic rule guidance (AI not used for this item)."
+        ]
+      }
+    },
+    {
+      "finding_id": "CBOM-DD159F454039",
+      "source": "deterministic_fallback",
+      "status": "fallback",
+      "model": null,
+      "generated_at": "2026-12-21T09:22:03.712068",
+      "content": {
+        "finding_id": "CBOM-DD159F454039",
+        "explanation": "Optional customer-managed key protection (composite-master-key) is not configured; data remains encrypted with provider-managed keys.",
+        "threat_analysis": "Not directly applicable: No specific attack is implied. The finding records a condition that limits assurance or requires attention.",
+        "security_impact": "Key custody remains with the provider; no weakness is implied.",
+        "recommendations": [
+          {
+            "priority": "low",
+            "action": "Evaluate whether policy requires customer-managed keys (e.g. Tri-Secret Secure).",
+            "technical_guidance": "",
+            "validation_steps": [
+              "Re-run the scan after the change and confirm this finding no longer appears."
+            ]
+          }
+        ],
+        "references": [],
+        "limitations": [
+          "Generated from the scanner's deterministic rule guidance (AI not used for this item)."
+        ]
+      }
+    }
+  ],
+  "page": 1,
+  "page_size": 500,
+  "total": 3,
+  "pages": 1
+}

@@ -43,7 +43,7 @@ Status key:
 | JWT auth, roles, tenant isolation | ✅ | cross-tenant access returns 404 |
 | Rate limiting (memory or Redis) | ✅ | Redis backend not exercised against a live Redis in tests |
 | Encrypted credential references (Fernet) | ✅ | |
-| Licensing (trial / monthly / annual / enterprise; features, scan and user limits) | ✅ | offline signed keys; no online validation or revocation |
+| Connectors: Try Sample Scan (synthetic fixtures, labelled DEMO, isolated from live results) and live cloud scans | ✅ | live scans tested with mocked SDKs only; see tests/live for opt-in real-account runs |
 | Audit log | ✅ | |
 | Alembic migrations | ✅ | the upgrade and model diff are tested on SQLite, and the PostgreSQL DDL is rendered offline. The migration has not been run against a live PostgreSQL server in this delivery. |
 | Celery worker, beat, Docker image, compose | 🟡 | the compose file validates (`docker compose config`). The image was **not built** here because the Docker daemon was not running. Celery is not run against a live broker in tests (the inline and thread backends are used). |
@@ -54,10 +54,9 @@ Status key:
 * **Phase 2 is out of scope by design:** remediation, key rotation, certificate replacement, config
   changes, policy enforcement and any write to customer infrastructure.
 * Frontend (this is the backend only; the HTML report is a standalone file).
-* Scheduled or recurring scans (the licence feature flag exists, but there is no scheduler).
+* Scheduled or recurring scans (there is no scheduler).
 * SSO / SAML / OIDC, MFA, password reset, refresh tokens, user role changes after creation.
 * Scan-to-scan comparison and trend views (finding IDs are stable, so this can be built on top).
-* Online licence server, licence revocation.
 * Multi-region or HA deployment manifests (Kubernetes / Helm). Docker Compose only.
 
 ## Data-quality rules the platform follows

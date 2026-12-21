@@ -14,7 +14,7 @@ deterministic security findings, a post-quantum (PQ) readiness assessment, and c
 | Stack | Python 3.11+, FastAPI, Pydantic v2, SQLAlchemy 2, Alembic, PostgreSQL, Redis, Celery |
 | Collectors | Azure, AWS, GCP, Snowflake, Network (TLS/SSH), Host, Application, Kubernetes, Databases (PostgreSQL/MySQL) |
 | Outputs | `cbom.cdx.json`, `cbom-report.html`, `cbom-findings.csv`, `cbom-findings.json`, `summary.json` |
-| Docs | [Architecture](docs/ARCHITECTURE.md) · [Feature coverage & limitations](docs/FEATURE_COVERAGE_AND_LIMITATIONS.md) · [PQ readiness](docs/PQ_READINESS.md) · [Severity methodology](docs/SEVERITY_METHODOLOGY.md) · [Data handling](docs/customer/DATA_HANDLING.md) · [Deployment](docs/DEPLOYMENT.md) · [Licensing](docs/LICENSING.md) · [Third-party licences](docs/THIRD_PARTY_LICENSES.md) |
+| Docs | [Architecture](docs/ARCHITECTURE.md) · [Feature coverage & limitations](docs/FEATURE_COVERAGE_AND_LIMITATIONS.md) · [PQ readiness](docs/PQ_READINESS.md) · [Severity methodology](docs/SEVERITY_METHODOLOGY.md) · [Data handling](docs/customer/DATA_HANDLING.md) · [Deployment](docs/DEPLOYMENT.md) · [Third-party licences](docs/THIRD_PARTY_LICENSES.md) |
 
 ## Quick start (local, no Docker)
 
@@ -45,7 +45,7 @@ docker compose up --build               # migrate -> api (127.0.0.1:8000), worke
 ```
 
 For production, see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). It covers the secrets manager,
-`ENVIRONMENT=production` checks, licence keys, and turning docs off.
+`ENVIRONMENT=production` checks and turning docs off.
 
 ## API examples
 
@@ -91,7 +91,7 @@ curl -s $API/scans/$SCAN/recommendations -H "$H"
 | Area | Endpoints |
 |---|---|
 | Auth / users | `POST /auth/register`, `POST /auth/login`, `GET /auth/me`, `GET/POST /users`, `DELETE /users/{id}` |
-| Licence | `GET /license`, `POST /license/activate` |
+| Connectors | `GET/POST /connectors`, `PUT/DELETE /connectors/{id}`, `POST /connectors/test`, `POST /connectors/sample-scan` (SYNTHETIC / DEMO sample scan) |
 | Configurations | `POST/GET /scans/configurations`, `GET/PUT/DELETE /scans/configurations/{id}`, `POST /scans/validate-credentials` |
 | Scans | `POST/GET /scans`, `GET /scans/{id}`, `GET /scans/{id}/status`, `POST /scans/{id}/cancel`, `DELETE /scans/{id}` |
 | Results | `GET /scans/{id}/assets[/{asset_id}]`, `GET /scans/{id}/findings[/{finding_id}]`, `GET /scans/{id}/pq-readiness` |
@@ -99,7 +99,7 @@ curl -s $API/scans/$SCAN/recommendations -H "$H"
 | Reports | `GET /scans/{id}/cbom`, `/reports/html`, `/reports/findings.csv`, `/reports/findings.json`, `/reports/summary` |
 
 Roles are `admin`, `analyst` and `viewer`. Viewers can read. Analysts can also manage configurations,
-scans and recommendations. Admins can also manage users, licences and deletion. A scan in another tenant
+scans and recommendations. Admins can also manage users and deletion. A scan in another tenant
 returns `404`. Errors come back as `{"error": {"code", "message", "details", "request_id"}}`, with no
 stack traces or internal paths.
 
@@ -114,7 +114,7 @@ QSAFE_UPDATE_SNAPSHOTS=1 pytest tests/regression                                
 | Suite | What it covers |
 |---|---|
 | `tests/unit` | algorithm classification, assessment, every finding rule, severity model, stable IDs, CycloneDX output, PQ formulas, AI sanitiser and validator |
-| `tests/integration` | end-to-end API, licensing, AI with mocked Groq (success and outage), cancellation, deletion and retention, Alembic drift, network collector against a real local TLS server |
+| `tests/integration` | end-to-end API, sample vs live connector modes, AI with mocked Groq (success and outage), cancellation, deletion and retention, Alembic drift, network collector against a real local TLS server |
 | `tests/regression` | snapshot of the full fixture scan (asset IDs, finding IDs, severities, PQ figures) and a determinism check |
 | `tests/security` | tenant isolation, auth on every route, no secrets or rule internals in responses or reports, a static check that collectors make no mutating calls, SQL allow-lists, rate limiting, path guards |
 | `tests/live` | opt-in live provider runs (skipped by default) |
@@ -129,9 +129,9 @@ app/
   cbom/           CycloneDX 1.6 generator and strict schema validation
   reports/        summary.json, CSV/JSON exports, standalone HTML report
   ai/             Groq client, input sanitiser, prompt, response validator
-  services/       scan runner, configurations/credentials, licensing, recommendations, retention, audit
+  services/       scan runner, configurations/credentials, sample scans, recommendations, retention, audit
   models/         SQLAlchemy models          workers/  Celery app, tasks, dispatcher
-migrations/       Alembic                   scripts/  env init, demo, fixtures, licence issuing (vendor), purge
+migrations/       Alembic                   scripts/  env init, demo, fixtures, purge
 samples/          synthetic fixtures + generated sample outputs
 tests/            unit / integration / regression / security / live
 ```

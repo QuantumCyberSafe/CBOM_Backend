@@ -26,7 +26,9 @@ def test_every_v1_operation_is_served_through_the_aggregator(client):
     frozen = Path(__file__).resolve().parents[1] / "contract" / "snapshots_pre_m0_branding" / "openapi_schema.json"
     original = {(m.upper(), p) for p, ops in json.loads(frozen.read_text(encoding="utf-8"))["paths"].items()
                 for m in ops if p.startswith("/api/v1/")}
-    assert len(original) >= 32 and original <= served   # no pre-existing operation was removed
+    removed = {("GET", "/api/v1/license"), ("POST", "/api/v1/license/activate")}   # licensing intentionally removed
+    assert len(original) >= 32 and original - removed <= served   # no other pre-existing operation was removed
+    assert not removed & served
 
 
 def test_product_name_is_quantumcybersafe(client):

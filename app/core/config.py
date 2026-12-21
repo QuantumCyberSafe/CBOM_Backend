@@ -72,6 +72,11 @@ class Settings(BaseSettings):
     tls_scanner_allow_private_targets: bool = False
     tls_scanner_scans_per_minute: int = 10       # per tenant
     enable_fixture_providers: bool = False  # offline fixture-backed collectors (demo/frontend dev)
+    # Connectors "Try Sample Scan": runs the real pipeline over the bundled synthetic fixtures with server-pinned
+    # settings only (POST /connectors/sample-scan). Independent of ENABLE_FIXTURE_PROVIDERS, which stays false in
+    # production, so customers can never configure fixture data as a connector. Results are labelled
+    # SYNTHETIC / DEMO DATA and excluded from dashboards and "latest" views.
+    sample_scans_enabled: bool = True
     git_clone_timeout_seconds: int = 300
 
     # --- Groq AI ------------------------------------------------------------
@@ -104,12 +109,6 @@ class Settings(BaseSettings):
     resend_api_key: SecretStr | None = None
     contact_from_email: str | None = None
     contact_to_email: str | None = None
-
-    # --- licensing -----------------------------------------------------------
-    # Ed25519 public key (PEM) used to verify signed licence keys. The signing key is held by the vendor only.
-    license_public_key_pem: str | None = None
-    # When false (development/test only) a built-in, clearly-labelled "development" entitlement is used.
-    license_enforcement: bool = False
 
     # --- retention -----------------------------------------------------------
     data_retention_days: int = 365             # scans older than this may be purged by the retention job

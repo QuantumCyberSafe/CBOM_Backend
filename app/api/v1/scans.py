@@ -4,7 +4,7 @@ from __future__ import annotations
 import logging
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Query, Response, status
+from fastapi import APIRouter, Depends, Query, Response, status
 from sqlalchemy import Select, case, func, or_, select
 
 from app.api.deps import DB, Admin, Analyst, CurrentUser, Paging, get_scan_for_tenant, paged
@@ -24,7 +24,6 @@ from app.schemas.finding import FindingOut
 from app.schemas.providers import split_credentials
 from app.services import configuration_service as cfgsvc
 from app.services.audit import audit
-from app.services.licensing import check_scan_allowed, get_entitlement, require_feature
 from app.services.outputs import public_attributes
 
 log = logging.getLogger("qsafe.api.scans")
@@ -115,6 +114,9 @@ def create_scan(body: ScanCreateIn, p: Analyst, db: DB) -> ScanOut:
     settings = get_settings()
     if bool(body.configuration_id) == bool(body.providers):
         raise ValidationFailedError("Provide exactly one of configuration_id or providers.")
+    if (body.options or {}).get("kind") == "sample" or "data_classification" in (body.options or {}):
+        # sample scans are created only by POST /connectors/sample-scan (server-pinned synthetic fixtures)
+        raise ValidationFailedError("Sample scans are started from POST /api/v1/connectors/sample-scan.")
     scan = ScanJob(tenant_id=p.tenant_id, created_by=p.user_id, name=body.name, status=ScanStatus.QUEUED.value,
                    options=body.options, phase="queued", progress_pct=0.0)
     db.add(scan)
@@ -136,13 +138,16 @@ def create_scan(body: ScanCreateIn, p: Analyst, db: DB) -> ScanOut:
                             f"{cfg.provider}-{i + 1}", "enabled": cfg.enabled, "auth_method": cfg.auth_method,
                             "settings": s, "credential_ref_id": ref.id if ref else None})
     cfgsvc.ensure_valid_snapshot(entries)
-    check_scan_allowed(db, p.tenant_id, get_entitlement(db, p.tenant_id),
-                       sorted({e["provider"] for e in entries if e.get("enabled", True)}), exclude_scan_id=scan.id)
     scan.configuration_snapshot = {"providers": entries}
     db.add(ScanStatusHistory(scan_id=scan.id, status="queued", phase="queued", message="Scan queued"))
     audit(db, tenant_id=p.tenant_id, user_id=p.user_id, action="scan.create", target_type="scan", target_id=scan.id,
           details={"providers": [e["provider"] for e in entries]})
     db.commit()
+    return dispatch_and_out(db, scan)
+
+
+def dispatch_and_out(db, scan: ScanJob) -> ScanOut:
+    """Queue a committed scan job and return it (shared with the sample-scan endpoint)."""
     from app.workers.dispatcher import dispatch_scan
     try:
         task_id = dispatch_scan(scan.id)
@@ -160,10 +165,19 @@ def create_scan(body: ScanCreateIn, p: Analyst, db: DB) -> ScanOut:
     return _scan_out(scan)
 
 
+def _sample_filter(sample: Annotated[bool, Query(description="true = only SYNTHETIC / DEMO sample scans; "
+                                                               "default lists customer scans only")] = False) -> bool:
+    """Additive filter as a dependency so it follows the existing parameters in the OpenAPI order."""
+    return sample
+
+
 @router.get("/scans", tags=["scans"], summary="List scans")
 def list_scans(p: CurrentUser, db: DB, pg: Paging,
-               status_: Annotated[str | None, Query(alias="status")] = None) -> dict:
-    q = select(ScanJob).where(ScanJob.tenant_id == p.tenant_id)
+               status_: Annotated[str | None, Query(alias="status")] = None,
+               sample: Annotated[bool, Depends(_sample_filter)] = False) -> dict:
+    kind = ScanJob.options["kind"].as_string()
+    q = select(ScanJob).where(ScanJob.tenant_id == p.tenant_id,
+                              kind == "sample" if sample else or_(kind.is_(None), kind != "sample"))
     if status_:
         q = q.where(ScanJob.status == status_)
     total = db.scalar(select(func.count()).select_from(q.subquery()))
@@ -323,7 +337,6 @@ def list_recommendations(scan_id: str, p: CurrentUser, db: DB, pg: Paging, findi
              summary="Generate recommendations (AI when configured, deterministic fallback otherwise)")
 def generate_recs(scan_id: str, body: GenerateRecommendationsIn, p: Analyst, db: DB) -> dict:
     s = get_scan_for_tenant(db, scan_id, p)
-    require_feature(get_entitlement(db, p.tenant_id), "ai_recommendations")
     if s.status not in TERMINAL or s.status == "cancelled":
         raise ConflictError("Recommendations can be generated once the scan has completed.")
     from app.services.recommendation_service import generate_recommendations
@@ -344,7 +357,6 @@ def _require_finished(s: ScanJob) -> None:
 def get_cbom(scan_id: str, p: CurrentUser, db: DB, download: bool = False) -> Response:
     s = get_scan_for_tenant(db, scan_id, p, allow_latest=True)
     _require_finished(s)
-    require_feature(get_entitlement(db, p.tenant_id), "cbom_export")
     rec = db.scalar(select(CbomRecord).where(CbomRecord.scan_id == s.id, CbomRecord.tenant_id == p.tenant_id))
     if rec is None:
         raise NotFoundError("CBOM not available for this scan.")
@@ -387,7 +399,6 @@ def report_json(scan_id: str, p: CurrentUser, db: DB, download: bool = False) ->
                         "Pass download=false to display it inline instead.",
             responses={200: {"content": {"text/html": {}}}})
 def report_html(scan_id: str, p: CurrentUser, db: DB, download: bool = True) -> Response:
-    require_feature(get_entitlement(db, p.tenant_id), "html_reports")
     s = get_scan_for_tenant(db, scan_id, p, allow_latest=True)
     try:
         resp = _report(db, s, p.tenant_id, "html", download)

@@ -3,13 +3,14 @@ from __future__ import annotations
 
 from typing import Annotated
 
-from fastapi import APIRouter, Query, Response
+from fastapi import APIRouter, Query, Response, status
 
 from app.api.deps import DB, Analyst, CurrentUser, Paging, paged
-from app.schemas.api import ValidateCredentialsOut
-from app.schemas.connectors import ConnectorOut, ConnectorTestIn
+from app.schemas.api import ScanOut, ValidateCredentialsOut
+from app.schemas.connectors import ConnectorOut, ConnectorTestIn, SampleScanIn
 from app.schemas.providers import ProviderConfigIn
 from app.services import connector_service as svc
+from app.services import sample_service
 from app.services.audit import audit
 
 router = APIRouter(tags=["connectors"])
@@ -47,6 +48,21 @@ def test_connector(body: ConnectorTestIn, p: Analyst, db: DB) -> ValidateCredent
                                   message=result.message, identity=result.identity,
                                   checks=[{"check": c.check, "passed": c.passed, "detail": c.detail}
                                           for c in result.checks])
+
+
+@router.post("/connectors/sample-scan", response_model=ScanOut, status_code=status.HTTP_202_ACCEPTED,
+             summary="Try Sample Scan: run the real pipeline over bundled SYNTHETIC / DEMO fixtures",
+             description="No credentials and no cloud access. Choose providers (azure, aws, gcp, snowflake); "
+                         "fixture data and settings are pinned server-side. Results are served by the normal scan "
+                         "endpoints, are labelled SYNTHETIC / DEMO DATA and never appear in dashboards, `latest` "
+                         "or `GET /scans` (use `GET /scans?sample=true`).")
+def sample_scan(body: SampleScanIn, p: Analyst, db: DB) -> ScanOut:
+    from app.api.v1.scans import dispatch_and_out
+    scan = sample_service.create_sample_scan(db, p.tenant_id, p.user_id, list(dict.fromkeys(body.providers)))
+    audit(db, tenant_id=p.tenant_id, user_id=p.user_id, action="scan.create", target_type="scan", target_id=scan.id,
+          details={"providers": sorted(set(body.providers)), "kind": "sample"})
+    db.commit()
+    return dispatch_and_out(db, scan)
 
 
 @router.put("/connectors/{connector_id}", response_model=ConnectorOut,

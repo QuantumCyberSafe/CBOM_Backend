@@ -5,9 +5,9 @@ deleted. `create_all` stays limited to dev/test on SQLite, as it is today. Produ
 
 ## Existing tables (unchanged)
 
-`tenants`, `users`, `audit_logs`, `licenses`, `scan_configurations`, `provider_configurations`, `credential_references`, `scan_jobs`,
+`tenants`, `users`, `audit_logs`, `scan_configurations`, `provider_configurations`, `credential_references`, `scan_jobs`,
 `scan_status_history`, `provider_runs`, `discovered_resources`, `collection_errors`, `crypto_assets`, `findings`, `evidence_records`,
-`ai_recommendations`, `cbom_records`, `report_records`.
+`ai_recommendations`, `cbom_records`, `report_records`. (`licenses` was dropped by migration 0007 when licence enforcement was removed.)
 
 The following endpoints need **no** new table: connectors, CBOM, risk, TLS, crypto agility, dashboard statistics, reports and audit logs.
 Each one is a view over the tables above.

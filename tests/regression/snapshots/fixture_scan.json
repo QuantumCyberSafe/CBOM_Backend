@@ -1,6 +1,6 @@
 {
  "scan_status": "partial",
- "asset_count": 183,
+ "asset_count": 187,
  "asset_ids": [
   "ast-0553ca38ad8d92b15c5d",
   "ast-0806861932e79c60b1ac",
@@ -111,6 +111,7 @@
   "ast-9c9086902e55af5d6f3a",
   "ast-a0aa941ec2de7a81900c",
   "ast-a3994b0e33e7ae3a9353",
+  "ast-a3c11c3ed5fca3e3e2cf",
   "ast-a5929d43525a97b63e3b",
   "ast-a6b1a86467fc1c343b81",
   "ast-a74029a8c6545106727b",
@@ -159,6 +160,8 @@
   "ast-da0c133538face7ba9b0",
   "ast-db39a202f14bb1b25d02",
   "ast-dc02c4f17c0edbb8ecd7",
+  "ast-dc0a5280cbedb5c8b04d",
+  "ast-dc5bbd9577c4ccc5d625",
   "ast-dc66fc107eae1397b943",
   "ast-dcc788ad307916dda766",
   "ast-dccf7bced2271a852d16",
@@ -171,6 +174,7 @@
   "ast-ebb11e71b5627d78bc91",
   "ast-ebf52dc5b95f460f8369",
   "ast-ecec3cdaafb80660934d",
+  "ast-ed3063d80c7eedcda9a9",
   "ast-ede07e0a03c86b51bb20",
   "ast-ee7321bd3a9b0f767a47",
   "ast-f0069cc76dc1cc983d6f",
@@ -186,7 +190,7 @@
   "ast-fe5683b95ec768366f31",
   "ast-ff93fa12de6f5590ec35"
  ],
- "finding_count": 194,
+ "finding_count": 197,
  "findings": [
   "CBOM-007D6A76ABA7|informational|informational",
   "CBOM-00BBC23A6B38|informational|informational",
@@ -297,10 +301,12 @@
   "CBOM-913F508A2690|high|confirmed_weakness",
   "CBOM-92C859F34F74|unknown|unknown",
   "CBOM-93BFA1386FB6|medium|confirmed_weakness",
+  "CBOM-95380267C534|informational|informational",
   "CBOM-95EB2C111044|low|potential_risk",
   "CBOM-99E69B02282F|informational|informational",
   "CBOM-9AE07D8D96B2|high|confirmed_weakness",
   "CBOM-9BDB932E2F88|low|confirmed_weakness",
+  "CBOM-9D38F81B2DFA|low|confirmed_weakness",
   "CBOM-9E09BC2F6E37|unknown|unknown",
   "CBOM-9EB53B6248C6|unknown|unknown",
   "CBOM-9ECE39E82D50|informational|informational",
@@ -370,6 +376,7 @@
   "CBOM-EC4E07D40AF1|informational|informational",
   "CBOM-F0B41B2E288D|medium|potential_risk",
   "CBOM-F15D729E37AF|medium|potential_risk",
+  "CBOM-F21BFB16CA79|informational|informational",
   "CBOM-F2C6E2A7A26D|low|confirmed_weakness",
   "CBOM-F30D5E458B8F|informational|informational",
   "CBOM-F3FB0F2F82E3|informational|informational",
@@ -385,23 +392,23 @@
  ],
  "by_severity": {
   "high": 23,
-  "informational": 94,
-  "low": 33,
+  "informational": 96,
+  "low": 34,
   "medium": 34,
   "unknown": 10
  },
  "by_status": {
-  "confirmed_weakness": 55,
-  "informational": 94,
+  "confirmed_weakness": 56,
+  "informational": 96,
   "not_assessed": 3,
   "potential_risk": 35,
   "unknown": 7
  },
  "pq_overall": {
   "status": "assessed",
-  "pq_migration_readiness_pct": 7.5,
-  "quantum_resistant_share_pct": 37.2,
-  "classification_coverage_pct": 87.8,
+  "pq_migration_readiness_pct": 7.4,
+  "quantum_resistant_share_pct": 38.3,
+  "classification_coverage_pct": 88.1,
   "discovery_coverage_pct": 97.7
  }
 }

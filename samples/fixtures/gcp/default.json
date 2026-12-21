@@ -98,6 +98,26 @@
               },
               "primary": null,
               "create_time": "2025-01-10T00:00:00Z"
+            },
+            {
+              "name": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/legacy-webhook-hmac-sha1",
+              "purpose": "MAC",
+              "version_template": {
+                "algorithm": "HMAC_SHA1",
+                "protection_level": "SOFTWARE"
+              },
+              "primary": null,
+              "create_time": "2025-01-10T00:00:00Z"
+            },
+            {
+              "name": "projects/qsafe-demo-prod/locations/global/keyRings/app-keys/cryptoKeys/partner-envelope-rsa2048",
+              "purpose": "ASYMMETRIC_DECRYPT",
+              "version_template": {
+                "algorithm": "RSA_DECRYPT_OAEP_2048_SHA1",
+                "protection_level": "SOFTWARE"
+              },
+              "primary": null,
+              "create_time": "2025-01-10T00:00:00Z"
             }
           ],
           "{'parent': 'projects/qsafe-demo-prod/locations/global/keyRings/pq-pilot'}": [
@@ -168,6 +188,32 @@
                 "protection_level": "SOFTWARE"
               },
               "primary": null,
+              "create_time": "2025-01-10T00:00:00Z"
+            },
+            {
+              "name": "projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/backups-cmek",
+              "purpose": "ENCRYPT_DECRYPT",
+              "version_template": {
+                "algorithm": "GOOGLE_SYMMETRIC_ENCRYPTION",
+                "protection_level": "HSM"
+              },
+              "primary": {
+                "name": "projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/backups-cmek/cryptoKeyVersions/1",
+                "state": "ENABLED"
+              },
+              "create_time": "2025-01-10T00:00:00Z"
+            },
+            {
+              "name": "projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/retired-cmek",
+              "purpose": "ENCRYPT_DECRYPT",
+              "version_template": {
+                "algorithm": "GOOGLE_SYMMETRIC_ENCRYPTION",
+                "protection_level": "SOFTWARE"
+              },
+              "primary": {
+                "name": "projects/qsafe-demo-prod/locations/us-east1/keyRings/data-keys/cryptoKeys/retired-cmek/cryptoKeyVersions/1",
+                "state": "DISABLED"
+              },
               "create_time": "2025-01-10T00:00:00Z"
             }
           ]

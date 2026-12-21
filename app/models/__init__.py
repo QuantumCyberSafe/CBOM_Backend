@@ -4,7 +4,6 @@ from app.models.configuration import CredentialReference, ProviderConfiguration,
 from app.models.evidence import EvidenceRecord
 from app.models.feedback import ContactEnquiry, CustomerFeedback
 from app.models.finding import Finding
-from app.models.license import License
 from app.models.migration import MigrationPlan, MigrationPlanItem
 from app.models.policy import SecurityPolicy, SecurityPolicyVersion
 from app.models.recommendation import AIRecommendation
@@ -15,7 +14,7 @@ from app.models.user import AuditLog, Tenant, User
 
 __all__ = [
     "AIRecommendation", "AuditLog", "CbomRecord", "ContactEnquiry", "CollectionError", "CredentialReference", "CryptoAsset", "CustomerFeedback",
-    "DiscoveredResource", "EvidenceRecord", "Finding", "License", "MigrationPlan", "MigrationPlanItem", "ProviderConfiguration", "ProviderRun", "ReportRecord",
+    "DiscoveredResource", "EvidenceRecord", "Finding", "MigrationPlan", "MigrationPlanItem", "ProviderConfiguration", "ProviderRun", "ReportRecord",
     "ScanConfiguration", "ScanJob", "ScanStatusHistory", "SecurityEventRecord", "SecurityPolicy", "SecurityPolicyVersion",
     "Tenant", "ThreatDetectionRecord", "User",
 ]

@@ -13,3 +13,9 @@ are designed to exercise every collector and rule offline.
   `cbom-findings.json`, `summary.json` and `recommendations.json` (deterministic fallback; no AI key used).
   Scan IDs and timestamps are the real values from that run. The scan status is **partial** on purpose,
   because the fixtures include inaccessible and unsupported resources.
+* `output/sample-<provider>/` (azure, aws, gcp, snowflake) contains one Connectors **Try Sample Scan** per
+  cloud provider (`POST /api/v1/connectors/sample-scan`), with the same six files. Every file is labelled
+  **SYNTHETIC / DEMO DATA**: a CBOM metadata property, `scan.data_label` in the summary, `data_label` in the
+  findings JSON, an extra `data_label` CSV column, and a banner in the HTML report. The AWS sample includes
+  `fixtures/aws/threat.json` (GuardDuty, Security Hub and CloudTrail telemetry). Regenerate the outputs with
+  the same command.

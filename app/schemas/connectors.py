@@ -4,7 +4,9 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any
 
-from pydantic import BaseModel, ConfigDict
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field
 
 from app.schemas.providers import ProviderConfigIn
 
@@ -33,3 +35,11 @@ class ConnectorTestIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     connector_id: str | None = None
     provider_config: ProviderConfigIn | None = None
+
+
+class SampleScanIn(BaseModel):
+    """Try Sample Scan: provider names only. Settings, fixtures and auth are pinned server-side."""
+
+    model_config = ConfigDict(extra="forbid")
+    providers: list[Literal["azure", "aws", "gcp", "snowflake"]] = Field(min_length=1, max_length=4)
+    name: str | None = Field(None, max_length=120)          # accepted for symmetry; the label is always prefixed

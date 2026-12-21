@@ -29,7 +29,8 @@ from app.models.finding import Finding
 from app.models.scan import ProviderRun, ScanJob
 
 FULL_SCAN_STATUSES = ("completed", "partial")
-EXCLUDED_KINDS = frozenset({"tls_scanner"})     # ad-hoc single-endpoint scans (module M4) are not "full" scans
+EXCLUDED_KINDS = frozenset({"tls_scanner",      # ad-hoc single-endpoint scans (module M4) are not "full" scans
+                            "sample"})          # SYNTHETIC / DEMO sample scans never appear as customer results
 SEVERITIES = ("critical", "high", "medium", "low", "informational", "unknown")
 _SEV_RANK = {s: i for i, s in enumerate(reversed(SEVERITIES))}           # unknown=0 … critical=5
 _RISK_FROM_SEVERITY = {"critical": "critical", "high": "high", "medium": "medium", "low": "low",
@@ -245,13 +246,11 @@ def _scans_in_progress(db: Session, tenant_id: str) -> int:
                                                                ScanJob.status.in_(("queued", "running")))) or 0)
 
 
-def system_status(db: Session, tenant_id: str, entitlement: dict[str, Any]) -> dict[str, Any]:
+def system_status(db: Session, tenant_id: str) -> dict[str, Any]:
     latest = latest_full_scan(db, tenant_id)
     return {"app_version": __version__, "api": "ok",
             "last_scan_finished_at": utc(latest.finished_at) if latest else None,
-            "scans_running": _scans_in_progress(db, tenant_id),
-            "license": {"plan": entitlement.get("plan"), "status": entitlement.get("status"),
-                        "expires_at": entitlement.get("expires_at")}}
+            "scans_running": _scans_in_progress(db, tenant_id)}
 
 
 # ---------------------------------------------------------------- statistics --

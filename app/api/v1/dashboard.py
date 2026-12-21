@@ -7,7 +7,6 @@ from fastapi import APIRouter, Query
 
 from app.api.deps import DB, CurrentUser
 from app.services import dashboard_service
-from app.services.licensing import get_entitlement
 
 router = APIRouter(tags=["dashboard"])
 
@@ -29,6 +28,6 @@ def dashboard_statistics(p: CurrentUser, db: DB, scan_id: ScanIdQuery = None,
     return dashboard_service.statistics(db, p.tenant_id, scan_id, trend_limit)
 
 
-@router.get("/system/status", summary="Application, scan and licence status for the UI shell")
+@router.get("/system/status", summary="Application and scan status for the UI shell")
 def system_status(p: CurrentUser, db: DB) -> dict:
-    return dashboard_service.system_status(db, p.tenant_id, get_entitlement(db, p.tenant_id).public())
+    return dashboard_service.system_status(db, p.tenant_id)

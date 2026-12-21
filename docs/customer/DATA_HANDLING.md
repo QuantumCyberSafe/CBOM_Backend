@@ -38,7 +38,7 @@ data grants).
   tenant, and requests for another tenant's objects return "not found".
 * Results include the asset inventory, findings, evidence (observed values, never secrets), the CBOM,
   reports, recommendations, collection errors and an audit log of security-relevant actions (sign-in,
-  configuration changes, scans, deletion, licence activation).
+  configuration changes, scans, deletion).
 
 ## 4. Retention and deletion
 
@@ -69,8 +69,8 @@ each finding:
 * AI output is validated. It cannot add findings, change severity or status, or claim an attack
   happened. Each recommendation is labelled with its source (`groq` or `fallback`), the model and the
   prompt version.
-* Groq processes data under its own terms. The AI feature can be disabled for your tenant (it is a
-  licensed feature) or for the whole deployment (leave `GROQ_API_KEY` empty). Deterministic built-in
+* Groq processes data under its own terms. The AI feature can be disabled for the whole deployment
+  (leave `GROQ_API_KEY` empty). Sample (SYNTHETIC / DEMO) scans never use AI. Deterministic built-in
   recommendations are then used.
 
 ## 6. Security practices

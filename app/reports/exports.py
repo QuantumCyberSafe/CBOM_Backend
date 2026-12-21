@@ -31,14 +31,15 @@ def _cell(v: Any) -> str:
     return s
 
 
-def findings_csv(findings: list[dict[str, Any]]) -> bytes:
+def findings_csv(findings: list[dict[str, Any]], data_classification: str | None = None) -> bytes:
     buf = io.StringIO()
     w = csv.writer(buf, quoting=csv.QUOTE_ALL, lineterminator="\n")
-    w.writerow(CSV_COLUMNS)
+    # sample scans get one extra trailing column so every row is visibly SYNTHETIC / DEMO DATA
+    w.writerow(CSV_COLUMNS + (["data_label"] if data_classification else []))
     for f in findings:
         row = dict(f)
         row["location"] = _compact_location(f.get("location") or {})
-        w.writerow([_cell(row.get(c)) for c in CSV_COLUMNS])
+        w.writerow([_cell(row.get(c)) for c in CSV_COLUMNS] + (["SYNTHETIC / DEMO DATA"] if data_classification else []))
     return ("﻿" + buf.getvalue()).encode("utf-8")   # BOM so Excel opens UTF-8 correctly
 
 
@@ -52,4 +53,6 @@ def findings_json(scan: dict[str, Any], findings: list[dict[str, Any]], generate
         "finding_count": len(findings),
         "findings": findings,
     }
+    if scan.get("data_classification"):
+        doc = {"data_classification": scan["data_classification"], "data_label": "SYNTHETIC / DEMO DATA", **doc}
     return json.dumps(doc, indent=2, default=str).encode("utf-8")
